@@ -41,7 +41,7 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
    - The immediate action ("activate the stroke pathway", "immediate emergency assessment and MRI", "12-lead ECG") is shown directly under the bar. The stroke card can switch between three examples: face + arm + leg, a sudden numb/weak hand without facial symptoms, and cheiro-oral syndrome.
 2. **Four modes**
    - Radiculopathy (C1–S1, right / left / both).
-   - Myelopathy and cauda equina: C3/4, C5/6–6/7, sensory levels T4/T6/T10, cauda equina, plus traumatic central cord syndrome, syringomyelia, Brown-Séquard, anterior spinal artery syndrome, dorsal column syndrome (e.g., B12 deficiency) and conus medullaris. Partial cord syndromes are colored by modality (pain/temperature vs vibration/position).
+   - Myelopathy and cauda equina: C3/4, C5/6–6/7, sensory levels T4/T6/T10, cauda equina, plus traumatic central cord syndrome, syringomyelia, Brown-Séquard, anterior spinal artery syndrome, dorsal column syndrome (e.g., B12 deficiency) and conus medullaris. Partial cord syndromes are colored by modality (pain/temperature vs vibration/position), and a cord cross-section schematic shows which tracts are involved.
    - Peripheral and focal lesions: carpal tunnel, cubital tunnel, Guyon’s canal, radial nerve palsy, lower brachial plexus (thoracic outlet, Pancoast), neuralgic amyotrophy, femoral neuropathy, common peroneal, tarsal tunnel, meralgia paresthetica, greater occipital neuralgia, ACNES, herpes zoster, iliohypogastric/ilioinguinal.
    - Combined and look-alike cases: cervical radiculopathy + carpal tunnel, diabetic neuropathy + lumbar stenosis, diabetic lumbosacral radiculoplexus neuropathy, neurogenic vs vascular claudication, mononeuritis multiplex, and access-limb ischemia in dialysis patients (steal syndrome, ischemic monomelic neuropathy).
    - Each mode remembers its own side setting; cases that are bilateral or have a defined side lock the side buttons.
@@ -53,9 +53,14 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
    - Vertebrae, discs and foramina are drawn in order, with each root at the level where it leaves the canal (C1–C7 above their vertebra, C8 at C7/T1, T1–L5 below their vertebra).
    - Tapping a disc selects the root that disc typically affects; tapping a root label selects that root. The lumbar herniation toggle keeps the disc fixed and switches the root: at L4/5, a posterolateral herniation typically affects L5, whereas a foraminal or far-lateral herniation typically affects L4.
    - For a thoracic sensory level, the spine view does not light a single vertebra. It shades the part of the cord where the lesion could be (at or above that segment, including the cervical cord), because cord segments lie higher than the vertebrae of the same number.
-5. **Clinical cards**
+5. **Localize from findings (🔎 Localize from findings)**
+   - Mark strength (about a dozen muscles per limb), sensation and tendon reflexes as normal or reduced, and the app ranks root, plexus and peripheral nerve candidates by fit. Normal findings help narrow the list too.
+   - Each candidate shows the findings it explains, the findings that do not fit and a tip for telling it apart, and the app lists the next findings that would separate the top candidates (e.g., foot inversion and hip abduction to separate L5 from peroneal palsy in foot drop).
+   - One-tap examples such as "Foot drop: L5 or peroneal?". Checking a red flag (saddle sensory loss, brisk reflexes, etc.) shows a warning and where to go before the candidates.
+   - A simple teaching model that weights each finding as typical, possible or spared for each candidate.
+6. **Clinical cards**
    - Sensory area and key point, key muscles, reflexes, tests, pitfalls, a one-tap switch to the main differential diagnosis, and a card on conditions to consider if symptoms are bilateral at that level. Referred visceral pain warnings are shown where they matter (C4, C8/T1, thoracic roots, L1).
-6. **Bilingual interface (`JP / EN`)**
+7. **Bilingual interface (`JP / EN`)**
    - All screens and clinical text are available in both languages. `?lang=en` or `?lang=ja` in the URL selects the language.
 
 ---
@@ -67,7 +72,7 @@ Several educational tools overlap with parts of this project. Each has different
 | Tool | What it offers | Difference from this project |
 |---|---|---|
 | [Orthoverse — Dermatomes vs Peripheral Nerves](https://orthoverse.org/simulators/dermatome-map/) (web, free) | Compares C2–S4-5 dermatomes and peripheral nerve territories on the same body map, with ASIA sensory key points and root-or-nerve practice questions | Focused on sensory-map comparison, and its root-vs-nerve comparison is more direct than ours. No spine schematic with disc levels and exiting/traversing roots, no cord-syndrome diagrams, no red-flag triage screen |
-| [Nerve Whiz](https://apps.apple.com/us/app/nerve-whiz/id380714187) (iOS, free) | Suggests root, plexus or peripheral nerve localizations from weak muscles or areas of sensory loss, with plexus diagrams | Finding-based localization is a strength this project does not have. Does not cover myelopathy, disc lesions or red flags |
+| [Nerve Whiz](https://apps.apple.com/us/app/nerve-whiz/id380714187) (iOS, free) | Suggests root, plexus or peripheral nerve localizations from weak muscles or areas of sensory loss, with plexus diagrams | A detailed muscle-by-muscle localizer with plexus diagrams. Does not cover myelopathy, disc lesions or red flags |
 | [Anatomy 3D: Clinical & Rehab](https://apps.apple.com/us/app/anatomy-3d-clinical-rehab/id6840547473) (iPhone, partly paid) | Links roots, nerves, muscles, reflexes and ASIA key points on a 3D model, with root/plexus/nerve lesion simulation and finding-based localization (Pro) | Covers 3D anatomy, muscles and rehabilitation broadly. This project focuses on quick browser-based localization and red-flag differentiation |
 | [Dermatomes (Codev Ltd)](https://apps.apple.com/us/app/id371093098) (iOS) | A zoomable reference map of anterior and posterior dermatomes and cutaneous nerve distributions | A reference map without differential diagnosis or a linked spine schematic |
 | [EMSCI ISNCSCI Calculator](https://calculator.emsci.org/), [ISNCSCI Algorithm (Praxis Spinal Cord Institute)](https://praxisinstitute.org/research-care/professional-resources/isncsci-algorithm/) (web) | Calculate neurological level, AIS grade and zones of partial preservation from ISNCSCI examination data (sensory and motor scores, anorectal findings) | Intended for formal spinal cord injury classification. The ISNCSCI sensory key points in this project are anatomical teaching references and do not produce an AIS grade |

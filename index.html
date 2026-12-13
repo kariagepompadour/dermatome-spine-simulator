@@ -174,6 +174,46 @@
     .xsec-legend { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 6px; font-size: 10.8px; color: var(--text-muted); }
     .xsec-legend > span { display: inline-flex; align-items: center; gap: 6px; }
     .xs-sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; flex: none; }
+    .mode-tab.active-loc { background: #0f172a; color: #fff; box-shadow: var(--shadow); }
+    .loc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .loc-now { margin: 8px 0 2px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .loc-link { border: none; background: none; color: #0369a1; font-size: 11.5px; font-weight: 700; padding: 2px 4px; text-decoration: underline; }
+    .loc-sec-title { font-size: 11.5px; font-weight: 800; color: var(--text); margin: 12px 0 4px; padding-top: 6px; border-top: 1px solid var(--border-light); }
+    .loc-examples { display: flex; flex-wrap: wrap; gap: 4px; }
+    .loc-flags { display: flex; flex-direction: column; gap: 4px; }
+    .loc-flag { font-size: 12px; display: flex; gap: 6px; align-items: flex-start; color: #991b1b; }
+    .loc-flag input { margin-top: 3px; }
+    .loc-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 0; border-bottom: 1px dashed var(--border-light); }
+    .loc-lbl { font-size: 12px; line-height: 1.35; min-width: 0; }
+    .loc-seg { display: inline-flex; flex: none; border: 1px solid var(--border-light); border-radius: 8px; overflow: hidden; background: var(--bg); }
+    .loc-st { border: none; background: transparent; font-size: 11px; padding: 4px 7px; min-height: 30px; min-width: 34px; color: var(--text-soft); border-radius: 0; }
+    .loc-st + .loc-st { border-left: 1px solid var(--border-light); }
+    .loc-st.on.loc-st-u { background: #e2e8f0; color: var(--text); }
+    .loc-st.on.loc-st-n { background: #0f766e; color: #fff; }
+    .loc-st.on.loc-st-x { background: #dc2626; color: #fff; }
+    .loc-st.on.loc-st-h { background: #7c2d12; color: #fff; }
+    .loc-results { background: #fff; }
+    .loc-empty { font-size: 12px; color: var(--text-muted); margin: 8px 0 2px; }
+    .loc-alert { margin: 8px 0; border: 1px solid #fecaca; background: #fef2f2; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #7f1d1d; }
+    .loc-alert p { margin: 4px 0 6px; }
+    .loc-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .loc-item { border: 1px solid var(--border-light); border-radius: 8px; padding: 7px 9px; background: var(--surface-alt); }
+    .loc-item.focus { border-color: #0f172a; box-shadow: 0 0 0 1px #0f172a inset; background: #fff; }
+    .loc-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .loc-rank { width: 20px; height: 20px; border-radius: 50%; background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .loc-kind { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+    .loc-kind-root { background: #ffe4e6; color: #be123c; } .loc-kind-plexus { background: #e0f2fe; color: #0369a1; } .loc-kind-nerve { background: #ede9fe; color: #6d28d9; }
+    .loc-name { font-size: 13px; }
+    .loc-fit { font-size: 11px; color: var(--text-soft); margin-left: auto; }
+    .loc-bar { height: 5px; background: #e2e8f0; border-radius: 3px; margin: 5px 0 4px; overflow: hidden; }
+    .loc-bar span { display: block; height: 100%; background: #0f766e; border-radius: 3px; }
+    .loc-detail { margin: 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--text); }
+    .loc-against { color: #b91c1c; }
+    .loc-hint { color: var(--text-muted); }
+    .loc-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+    .loc-next { margin-top: 8px; border: 1px dashed #94a3b8; border-radius: 8px; padding: 7px 10px; background: #f8fafc; }
+    .loc-next ul { margin: 0; padding-left: 18px; font-size: 11.5px; line-height: 1.55; }
+    @media (max-width: 640px) { .loc-lbl { font-size: 11.5px; } .loc-st { padding: 4px 5px; min-width: 30px; font-size: 10.5px; } }
     .insets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
     @media (max-width: 560px) { .insets-grid { grid-template-columns: 1fr 1fr; } .inset-saddle { grid-column: 1 / -1; } }
     .inset-card { border: 1px solid var(--border-light); border-radius: 9px; background: var(--surface-alt); padding: 6px; text-align: center; min-width: 0; }
@@ -328,6 +368,7 @@
         <button id="mode-myelopathy" class="mode-tab" onclick="setMode('myelopathy')" data-i18n="modeMye"></button>
         <button id="mode-peripheral" class="mode-tab" onclick="setMode('peripheral')" data-i18n="modePer"></button>
         <button id="mode-combined" class="mode-tab" onclick="setMode('combined')" data-i18n="modeCmb"></button>
+        <button id="mode-localizer" class="mode-tab" onclick="setMode('localizer')"><span aria-hidden="true">🔎 </span><span data-i18n="modeLoc"></span></button>
       </div>
       </div>
       <div class="controls-group">
@@ -445,6 +486,8 @@
         <button class="summary-jump" onclick="scrollToDetail()" data-i18n="toDetail"></button>
       </div>
 
+      <div id="loc-results" class="xsec-card loc-results hidden" aria-live="polite"></div>
+
       <div id="xsec-card" class="xsec-card hidden">
         <p id="xsec-title" class="xsec-title"></p>
         <p id="xsec-orient" class="xsec-orient"></p>
@@ -481,6 +524,8 @@
     </section>
 
     <!-- 臨床解説 -->
+    <aside id="loc-panel" class="card col-detail hidden"><div id="loc-panel-body"></div></aside>
+
     <aside id="detail-panel" class="card col-detail">
       <div class="detail-header">
         <div class="badges-row">
@@ -1945,10 +1990,13 @@
       modeRad: 'Radiculopathy', modeMye: 'Myelopathy / sensory level / cauda', modePer: 'Peripheral / focal', modeCmb: 'Combined & look-alikes'
     });
 
+    I18N.ja.modeLoc = '所見から候補を出す';
+    I18N.en.modeLoc = 'Localize from findings';
+
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-13c';
+    const APP_VERSION = 'v2026-12-14a';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
@@ -1961,7 +2009,7 @@
         const ua = navigator.userAgent;
         const device = /iPhone|iPad|Android|Mobile/i.test(ua) ? 'スマホ/タブレット' : 'PC';
         const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Firefox\//.test(ua) ? 'Firefox' : 'その他';
-        const sel = { radiculopathy: state.selectedRoot, myelopathy: state.selectedMyelopathy, peripheral: state.selectedPeripheral, combined: state.selectedCombined, triage: state.selectedTriage + (state.selectedTriage === 'stroke' ? '/' + state.strokeVariant : '') }[state.mode];
+        const sel = { radiculopathy: state.selectedRoot, myelopathy: state.selectedMyelopathy, peripheral: state.selectedPeripheral, combined: state.selectedCombined, triage: state.selectedTriage + (state.selectedTriage === 'stroke' ? '/' + state.strokeVariant : ''), localizer: LOC.region + ':' + Object.entries(LOC.f).map(([k, v]) => k + '=' + v).join(',') }[state.mode];
         text = [
           `脊椎・神経根高位＆デルマトーム連動シミュレーター ${APP_VERSION}`,
           `言語: ${state.lang} / モード: ${state.mode} / 選択: ${sel} / 患側: ${getSide() || '-'} / ヘルニア型: ${state.hern} / 表示: ${state.bodyView}`,
@@ -1985,8 +2033,8 @@
     let state = {
       lang: 'ja',
       mode: 'radiculopathy',
-      side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right' },
-      lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right' },
+      side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
+      lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
       selectedRoot: 'C6',
       selectedMyelopathy: 'C5_6_cord',
       selectedPeripheral: 'cts',
@@ -2439,6 +2487,7 @@
     function sideCtx() {
       const m = state.mode;
       if (m === 'radiculopathy' || m === 'peripheral') return { key: m, allowed: ['right', 'left', 'both'] };
+      if (m === 'localizer') return { key: 'localizer', allowed: ['right', 'left'] };
       if (m === 'triage' && state.selectedTriage === 'stroke') return { key: 'stroke', allowed: ['right', 'left'], note: t('sideStroke') };
       if (m === 'combined') {
         const lat = CLINICAL_DATA.combined[state.selectedCombined].laterality;
@@ -2526,7 +2575,8 @@
 
     function handleBodyClick(root, side) {
       if (side === 'right' || side === 'left') {
-        ['radiculopathy', 'peripheral'].forEach(m => { if (state.mode === m && state.side[m] !== 'both') { state.side[m] = side; state.lastUni[m] = side; } });
+        ['radiculopathy', 'peripheral', 'localizer'].forEach(m => { if (state.mode === m && state.side[m] !== 'both') { state.side[m] = side; state.lastUni[m] = side; } });
+        if (state.mode === 'localizer') { renderAll(); return; }
         if (state.mode === 'triage' && state.selectedTriage === 'stroke') { state.side.stroke = side; state.lastUni.stroke = side; renderAll(); return; }
       }
       if (state.mode === 'peripheral') {
@@ -2602,7 +2652,7 @@
     function resetSelection() {
       hideBanner();
       Object.assign(state, {
-        mode: 'radiculopathy', side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right' }, lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right' },
+        mode: 'radiculopathy', side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' }, lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
         selectedRoot: 'C6', selectedMyelopathy: 'C5_6_cord', selectedPeripheral: 'cts', selectedCombined: 'double_crush',
         selectedTriage: 'stroke', strokeVariant: 'full', hern: 'pl', showLabels: true, showIsncsci: true
       });
@@ -2618,6 +2668,7 @@
       if (state.mode === 'myelopathy') return D.myelopathy[state.selectedMyelopathy];
       if (state.mode === 'peripheral') return D.peripheral[state.selectedPeripheral];
       if (state.mode === 'combined') return D.combined[state.selectedCombined];
+      if (state.mode === 'localizer') return null;
       return D.triage[state.selectedTriage];
     }
 
@@ -2980,7 +3031,7 @@
         const on = (state.mode === 'triage' && state.selectedTriage === id) || (id === 'cauda_equina' && state.mode === 'myelopathy' && state.selectedMyelopathy === 'cauda_equina');
         $(`triage-btn-${id}`).className = on ? `triage-btn ${cls}` : 'triage-btn';
       });
-      const tabCls = { radiculopathy: 'active-rad', myelopathy: 'active-mye', peripheral: 'active-per', combined: 'active-cmb' };
+      const tabCls = { radiculopathy: 'active-rad', myelopathy: 'active-mye', peripheral: 'active-per', combined: 'active-cmb', localizer: 'active-loc' };
       Object.entries(tabCls).forEach(([m, cls]) => { $(`mode-${m}`).className = state.mode === m ? `mode-tab ${cls}` : 'mode-tab'; });
 
       const ctx = sideCtx();
@@ -3016,6 +3067,19 @@
       else if (m === 'peripheral') highlightPeripheral(state.selectedPeripheral);
       else if (m === 'combined') highlightCombined(state.selectedCombined);
       else if (m === 'triage') highlightTriage(state.selectedTriage);
+      const isLoc = m === 'localizer';
+      $('detail-panel').classList.toggle('hidden', isLoc);
+      $('loc-panel').classList.toggle('hidden', !isLoc);
+      $('loc-results').classList.toggle('hidden', !isLoc);
+      $('summary-strip').classList.toggle('hidden', isLoc);
+      if (isLoc) {
+        renderLocalizer();
+        const on = document.querySelector('#human-body-svg .is-on, #human-body-svg .periph-zone:not(.hidden)');
+        $('body-svg-wrapper').classList.toggle('dim', !!on);
+        $('step0-alert').classList.add('hidden');
+        updateHernUI();
+        return;
+      }
       const data = getCurrentClinicalData();
       const anyOn = document.querySelector('#human-body-svg .is-on, #human-body-svg .overlay:not(.hidden), #human-body-svg .periph-zone:not(.hidden)');
       $('body-svg-wrapper').classList.toggle('dim', !!anyOn);
@@ -3269,6 +3333,404 @@
       $('xsec-legend').innerHTML = xsLegendHtml(c.kind);
       card.classList.remove('hidden');
     }
+
+    // =========================================================================
+    // 所見から局在の候補を出す（Nerve Whiz型の局在ツール）
+    // 各候補が「その所見をふつう障害するか」を 1（典型）・0.5（ときに）・0（保たれる）で持ち、
+    // 入力された所見（低下／正常）との一致で順位をつける。教育用の単純なモデル。
+    // =========================================================================
+    const LOC_TEXT = {
+      tab: { ja: '所見から候補を出す', en: 'Localize from findings' },
+      title: { ja: '所見から局在の候補を出す', en: 'Localize from findings' },
+      intro: { ja: '低下している所見だけでなく「正常」も入れると、候補が絞れます。片側の所見として入力します（右・左は上のボタンで切り替え）。', en: 'Mark normal findings as well as abnormal ones; normal findings narrow the list. Enter findings for one side (switch right/left above).' },
+      arm: { ja: '上肢', en: 'Arm' },
+      leg: { ja: '下肢', en: 'Leg' },
+      examples: { ja: '例を入れる', en: 'Load an example' },
+      reset: { ja: '入力をすべて消す', en: 'Clear all' },
+      motor: { ja: '筋力', en: 'Strength' },
+      sensory: { ja: '感覚（しびれ・感覚低下）', en: 'Sensation (numbness, sensory loss)' },
+      reflex: { ja: '腱反射', en: 'Tendon reflexes' },
+      flags: { ja: '危険なサイン（あればまずこちら）', en: 'Red flags (check these first)' },
+      st: { u: { ja: '未', en: '–' }, n: { ja: '正常', en: 'Normal' }, w: { ja: '低下', en: 'Weak' }, s: { ja: '低下', en: 'Reduced' }, d: { ja: '低下', en: 'Reduced' }, h: { ja: '亢進', en: 'Brisk' } },
+      resultsTitle: { ja: '局在の候補（入力した所見との一致順）', en: 'Possible localizations (ranked by fit)' },
+      resultsSub: { ja: '教育用の単純なモデルです。実際の診断には経過・画像・電気生理検査を合わせて判断してください。', en: 'A simple teaching model. Real diagnosis also relies on the history, imaging and electrodiagnostic tests.' },
+      empty: { ja: '右のパネル（スマホでは下）で「低下」の所見を1つ以上入れると、候補が表示されます。', en: 'Mark at least one abnormal finding in the panel (below on phones) to see candidates.' },
+      none: { ja: '入力した所見をまとめて説明できる単一の根・神経が見つかりません。複数の病変、多発ニューロパチー、脊髄・脳の病変も考えてください。', en: 'No single root or nerve explains these findings. Consider multiple lesions, polyneuropathy, or a cord or brain lesion.' },
+      explained: { ja: '説明できる所見', en: 'Explained' },
+      against: { ja: '合わない所見', en: 'Does not fit' },
+      fit: (a, b) => ({ ja: `低下 ${a}/${b} を説明`, en: `explains ${a}/${b} abnormal` }),
+      show: { ja: '図で見る', en: 'Show on map' },
+      card: { ja: 'カードを開く →', en: 'Open card →' },
+      nextTitle: { ja: '次に確かめるとよい所見', en: 'Findings that would separate the top candidates' },
+      nextAff: { ja: '低下しやすい', en: 'weak/reduced in' },
+      nextSpared: { ja: '保たれる', en: 'spared in' },
+      topNow: { ja: '現在の第1候補', en: 'Top candidate now' },
+      toResults: { ja: '候補を見る ↑', en: 'See candidates ↑' },
+      noMap: { ja: '（この神経の感覚領域図はないため、関係する根を薄く表示）', en: '(No territory map for this nerve; related roots are shown faintly)' },
+      kindRoot: { ja: '神経根', en: 'Root' },
+      kindPlexus: { ja: '神経叢', en: 'Plexus' },
+      kindNerve: { ja: '末梢神経', en: 'Nerve' }
+    };
+
+    // 所見の定義（region: arm/leg、kind: m=筋力, s=感覚, r=反射）
+    const LOC_FINDINGS = [
+      { id: 'a_abd', region: 'arm', kind: 'm', ja: '肩の外転（三角筋）', en: 'Shoulder abduction (deltoid)' },
+      { id: 'a_er', region: 'arm', kind: 'm', ja: '肩の外旋（棘下筋）', en: 'Shoulder external rotation (infraspinatus)' },
+      { id: 'a_elbf', region: 'arm', kind: 'm', ja: '肘の屈曲（上腕二頭筋）', en: 'Elbow flexion (biceps)' },
+      { id: 'a_br', region: 'arm', kind: 'm', ja: '肘の屈曲・前腕中間位（腕橈骨筋）', en: 'Elbow flexion, mid-prone (brachioradialis)' },
+      { id: 'a_wext', region: 'arm', kind: 'm', ja: '手関節の背屈（橈側手根伸筋）', en: 'Wrist extension (extensor carpi radialis)' },
+      { id: 'a_pron', region: 'arm', kind: 'm', ja: '前腕の回内（円回内筋）', en: 'Forearm pronation (pronator teres)' },
+      { id: 'a_elbe', region: 'arm', kind: 'm', ja: '肘の伸展（上腕三頭筋）', en: 'Elbow extension (triceps)' },
+      { id: 'a_fext', region: 'arm', kind: 'm', ja: '指の伸展（総指伸筋）', en: 'Finger extension (extensor digitorum)' },
+      { id: 'a_fdp2', region: 'arm', kind: 'm', ja: '示指DIPの屈曲（深指屈筋・示指）', en: 'Index DIP flexion (FDP to index)' },
+      { id: 'a_fdp5', region: 'arm', kind: 'm', ja: '小指DIPの屈曲（深指屈筋・小指）', en: 'Little finger DIP flexion (FDP to little finger)' },
+      { id: 'a_apb', region: 'arm', kind: 'm', ja: '母指の掌側外転（短母指外転筋）', en: 'Thumb abduction (abductor pollicis brevis)' },
+      { id: 'a_fdi', region: 'arm', kind: 'm', ja: '示指の外転（第1背側骨間筋）', en: 'Index abduction (first dorsal interosseous)' },
+      { id: 'as_shoulder', region: 'arm', kind: 's', ja: '肩の外側（三角筋の上）', en: 'Lateral shoulder (over deltoid)' },
+      { id: 'as_latfa', region: 'arm', kind: 's', ja: '前腕の外側（橈側）', en: 'Lateral (radial) forearm' },
+      { id: 'as_thumb', region: 'arm', kind: 's', ja: '母指（手のひら側）', en: 'Thumb (palmar)' },
+      { id: 'as_mid', region: 'arm', kind: 's', ja: '示指・中指（手のひら側）', en: 'Index and middle fingers (palmar)' },
+      { id: 'as_ulnar', region: 'arm', kind: 's', ja: '環指の小指側半分・小指', en: 'Ulnar half of ring finger and little finger' },
+      { id: 'as_dorsrad', region: 'arm', kind: 's', ja: '手背の母指側（第1指間）', en: 'Back of hand, thumb side (first web space)' },
+      { id: 'as_dorsuln', region: 'arm', kind: 's', ja: '手背の小指側', en: 'Back of hand, little-finger side' },
+      { id: 'as_medfa', region: 'arm', kind: 's', ja: '前腕の内側', en: 'Medial forearm' },
+      { id: 'r_biceps', region: 'arm', kind: 'r', ja: '上腕二頭筋反射（C5・C6）', en: 'Biceps reflex (C5, C6)' },
+      { id: 'r_br', region: 'arm', kind: 'r', ja: '腕橈骨筋反射（C5・C6）', en: 'Brachioradialis reflex (C5, C6)' },
+      { id: 'r_triceps', region: 'arm', kind: 'r', ja: '上腕三頭筋反射（C7）', en: 'Triceps reflex (C7)' },
+
+      { id: 'l_hipf', region: 'leg', kind: 'm', ja: '股関節の屈曲（腸腰筋）', en: 'Hip flexion (iliopsoas)' },
+      { id: 'l_hipadd', region: 'leg', kind: 'm', ja: '股関節の内転（内転筋群）', en: 'Hip adduction (adductors)' },
+      { id: 'l_kneee', region: 'leg', kind: 'm', ja: '膝の伸展（大腿四頭筋）', en: 'Knee extension (quadriceps)' },
+      { id: 'l_hipabd', region: 'leg', kind: 'm', ja: '股関節の外転（中殿筋）', en: 'Hip abduction (gluteus medius)' },
+      { id: 'l_dors', region: 'leg', kind: 'm', ja: '足関節の背屈（前脛骨筋）', en: 'Ankle dorsiflexion (tibialis anterior)' },
+      { id: 'l_ehl', region: 'leg', kind: 'm', ja: '母趾の背屈（長母趾伸筋）', en: 'Great toe extension (extensor hallucis longus)' },
+      { id: 'l_inv', region: 'leg', kind: 'm', ja: '足の内がえし（後脛骨筋）', en: 'Foot inversion (tibialis posterior)' },
+      { id: 'l_ev', region: 'leg', kind: 'm', ja: '足の外がえし（腓骨筋）', en: 'Foot eversion (peronei)' },
+      { id: 'l_kneef', region: 'leg', kind: 'm', ja: '膝の屈曲（ハムストリング）', en: 'Knee flexion (hamstrings)' },
+      { id: 'l_hipext', region: 'leg', kind: 'm', ja: '股関節の伸展（大殿筋）', en: 'Hip extension (gluteus maximus)' },
+      { id: 'l_plant', region: 'leg', kind: 'm', ja: '足関節の底屈（腓腹筋・ヒラメ筋）', en: 'Ankle plantar flexion (gastrocnemius, soleus)' },
+      { id: 'ls_latthigh', region: 'leg', kind: 's', ja: '大腿の外側', en: 'Lateral thigh' },
+      { id: 'ls_antthigh', region: 'leg', kind: 's', ja: '大腿の前面〜膝の内側', en: 'Front of thigh to medial knee' },
+      { id: 'ls_medleg', region: 'leg', kind: 's', ja: '下腿の内側〜内くるぶし', en: 'Medial leg to medial malleolus' },
+      { id: 'ls_latleg', region: 'leg', kind: 's', ja: '下腿の外側〜足背', en: 'Lateral leg and top of foot' },
+      { id: 'ls_web', region: 'leg', kind: 's', ja: '第1・2趾の間（足背）', en: 'First web space (top of foot)' },
+      { id: 'ls_sole', region: 'leg', kind: 's', ja: '足底', en: 'Sole' },
+      { id: 'ls_latfoot', region: 'leg', kind: 's', ja: '足の外側縁・小趾', en: 'Lateral border of foot and little toe' },
+      { id: 'r_patellar', region: 'leg', kind: 'r', ja: '膝蓋腱反射（L3・L4）', en: 'Knee jerk (L3, L4)' },
+      { id: 'r_achilles', region: 'leg', kind: 'r', ja: 'アキレス腱反射（S1）', en: 'Ankle jerk (S1)' }
+    ];
+
+    // 候補：p = 所見ごとの障害されやすさ（1＝典型、0.5＝ときに、記載なし＝保たれる）
+    // link：既存カードへの移動先、show：図での表示方法、hint：候補を区別するための追加のヒント
+    const LOC_CANDS = [
+      { id: 'C5', region: 'arm', kind: 'root', name: { ja: 'C5神経根', en: 'C5 root' }, link: { type: 'radiculopathy', id: 'C5' },
+        p: { a_abd: 1, a_er: 1, a_elbf: 1, a_br: 1, as_shoulder: 1, as_latfa: 0.5, r_biceps: 1, r_br: 0.5 },
+        hint: { ja: '上部体幹神経叢・腋窩神経との区別：菱形筋・前鋸筋（根では障害されうる）、傍脊柱筋の針筋電図', en: 'vs upper trunk / axillary nerve: rhomboids and serratus anterior (can be weak in root lesions), paraspinal needle EMG' } },
+      { id: 'C6', region: 'arm', kind: 'root', name: { ja: 'C6神経根', en: 'C6 root' }, link: { type: 'radiculopathy', id: 'C6' },
+        p: { a_abd: 0.5, a_er: 0.5, a_elbf: 1, a_br: 1, a_wext: 1, a_pron: 1, as_latfa: 1, as_thumb: 1, as_mid: 0.5, as_dorsrad: 1, r_biceps: 1, r_br: 1 },
+        hint: { ja: '手根管症候群との区別：円回内筋・腕橈骨筋の筋力、上腕二頭筋・腕橈骨筋反射（手根管では正常）', en: 'vs carpal tunnel: pronator teres and brachioradialis strength, biceps and brachioradialis reflexes (normal in carpal tunnel)' } },
+      { id: 'C7', region: 'arm', kind: 'root', name: { ja: 'C7神経根', en: 'C7 root' }, link: { type: 'radiculopathy', id: 'C7' },
+        p: { a_wext: 0.5, a_pron: 1, a_elbe: 1, a_fext: 1, as_mid: 1, r_triceps: 1 },
+        hint: { ja: '橈骨神経麻痺との区別：上腕三頭筋・円回内筋（C7では弱く、橈骨神経の螺旋溝部では三頭筋は保たれ、円回内筋は正中神経なので正常）', en: 'vs radial nerve palsy: triceps and pronator teres (weak in C7; spared at the spiral groove, and pronator teres is median-innervated)' } },
+      { id: 'C8', region: 'arm', kind: 'root', name: { ja: 'C8神経根', en: 'C8 root' }, link: { type: 'radiculopathy', id: 'C8' },
+        p: { a_fext: 0.5, a_elbe: 0.5, a_fdp2: 1, a_fdp5: 1, a_apb: 0.5, a_fdi: 1, as_ulnar: 1, as_dorsuln: 1, as_medfa: 0.5, r_triceps: 0.5 },
+        hint: { ja: '肘部管症候群との区別：示指の深指屈筋・短母指外転筋（正中神経支配で、尺骨神経障害では正常）、前腕内側の感覚', en: 'vs ulnar neuropathy: FDP to index and APB (median-innervated, normal in ulnar lesions), medial forearm sensation' } },
+      { id: 'T1', region: 'arm', kind: 'root', name: { ja: 'T1神経根', en: 'T1 root' }, link: { type: 'radiculopathy', id: 'T1' },
+        p: { a_apb: 1, a_fdi: 1, a_fdp2: 0.5, a_fdp5: 0.5, as_medfa: 1 },
+        hint: { ja: 'Horner症候群があれば肺尖部腫瘍（Pancoast）を考える', en: 'Horner syndrome suggests an apical lung tumor (Pancoast)' } },
+      { id: 'upper_trunk', region: 'arm', kind: 'plexus', name: { ja: '腕神経叢・上神経幹（C5・C6）', en: 'Brachial plexus, upper trunk (C5–6)' }, link: { type: 'peripheral', id: 'neuralgic' },
+        show: { roots: ['C5', 'C6'] },
+        p: { a_abd: 1, a_er: 1, a_elbf: 1, a_br: 1, a_wext: 0.5, a_pron: 0.5, as_shoulder: 1, as_latfa: 1, as_thumb: 0.5, r_biceps: 1, r_br: 1 },
+        hint: { ja: 'C5・C6根との区別：菱形筋・前鋸筋（神経叢では保たれる）、針筋電図。急な激痛のあとに筋力低下なら神経痛性筋萎縮症', en: 'vs C5/C6 roots: rhomboids and serratus anterior (spared in plexus lesions), needle EMG. Severe pain followed by weakness suggests neuralgic amyotrophy' } },
+      { id: 'lower_trunk', region: 'arm', kind: 'plexus', name: { ja: '腕神経叢・下神経幹（C8・T1）', en: 'Brachial plexus, lower trunk (C8–T1)' }, link: { type: 'peripheral', id: 'lower_plexus' },
+        p: { a_fdp2: 1, a_fdp5: 1, a_apb: 1, a_fdi: 1, a_fext: 0.5, as_ulnar: 1, as_dorsuln: 1, as_medfa: 1 },
+        hint: { ja: 'C8・T1根との区別は診察だけでは難しく、感覚神経活動電位（神経叢では低下、根では保たれる）が手がかり', en: 'Hard to separate from C8/T1 roots clinically; sensory nerve action potentials (reduced in plexus, preserved in root lesions) help' } },
+      { id: 'axillary', region: 'arm', kind: 'nerve', name: { ja: '腋窩神経', en: 'Axillary nerve' }, show: { roots: ['C5'] },
+        p: { a_abd: 1, as_shoulder: 1 },
+        hint: { ja: '肩関節脱臼・上腕骨頸部骨折のあとに多い。肩の外旋（棘下筋）・肘の屈曲は保たれる', en: 'Common after shoulder dislocation or humeral neck fracture. External rotation (infraspinatus) and elbow flexion are spared' } },
+      { id: 'suprascapular', region: 'arm', kind: 'nerve', name: { ja: '肩甲上神経', en: 'Suprascapular nerve' }, show: { roots: ['C5'] },
+        p: { a_er: 1, a_abd: 0.5 },
+        hint: { ja: '感覚障害はない。棘下筋の萎縮、ガングリオンによる圧迫（棘窩切痕）が手がかり', en: 'No sensory loss. Look for infraspinatus wasting and a ganglion at the spinoglenoid notch' } },
+      { id: 'musculocutaneous', region: 'arm', kind: 'nerve', name: { ja: '筋皮神経', en: 'Musculocutaneous nerve' }, show: { roots: ['C6'] },
+        p: { a_elbf: 1, as_latfa: 1, r_biceps: 1 },
+        hint: { ja: 'C5・C6根との区別：腕橈骨筋と腕橈骨筋反射（筋皮神経障害では保たれる）', en: 'vs C5/C6 roots: brachioradialis strength and reflex (spared in musculocutaneous lesions)' } },
+      { id: 'radial', region: 'arm', kind: 'nerve', name: { ja: '橈骨神経（上腕の螺旋溝）', en: 'Radial nerve (spiral groove)' }, link: { type: 'peripheral', id: 'radial' },
+        p: { a_br: 1, a_wext: 1, a_fext: 1, as_dorsrad: 1, r_br: 1 },
+        hint: { ja: 'C7根との区別：上腕三頭筋と三頭筋反射（螺旋溝では保たれる）、円回内筋（C7では弱い）', en: 'vs C7 root: triceps strength and reflex (spared at the spiral groove), pronator teres (weak in C7)' } },
+      { id: 'pin', region: 'arm', kind: 'nerve', name: { ja: '後骨間神経', en: 'Posterior interosseous nerve' }, show: { roots: ['C7'] },
+        p: { a_fext: 1 },
+        hint: { ja: '感覚障害がなく、手関節の背屈は保たれる（橈側へ偏る）。腕橈骨筋も正常', en: 'No sensory loss; wrist extension is preserved (with radial deviation). Brachioradialis is normal' } },
+      { id: 'cts', region: 'arm', kind: 'nerve', name: { ja: '正中神経（手根管）', en: 'Median nerve (carpal tunnel)' }, link: { type: 'peripheral', id: 'cts' },
+        p: { a_apb: 1, as_thumb: 1, as_mid: 1 },
+        hint: { ja: 'C6・C7根との区別：円回内筋・示指の深指屈筋は保たれる。手のひらの付け根（母指球の皮膚）の感覚は保たれる', en: 'vs C6/C7 roots: pronator teres and FDP to index are spared, and sensation over the thenar eminence is preserved' } },
+      { id: 'cubital', region: 'arm', kind: 'nerve', name: { ja: '尺骨神経（肘部管）', en: 'Ulnar nerve (elbow)' }, link: { type: 'peripheral', id: 'cubital' },
+        p: { a_fdi: 1, a_fdp5: 0.5, as_ulnar: 1, as_dorsuln: 1 },
+        hint: { ja: 'C8根・下神経幹との区別：前腕内側の感覚と短母指外転筋（尺骨神経障害では正常）', en: 'vs C8 root / lower trunk: medial forearm sensation and APB (normal in ulnar lesions)' } },
+      { id: 'guyon', region: 'arm', kind: 'nerve', name: { ja: '尺骨神経（手首のGuyon管）', en: 'Ulnar nerve (Guyon canal)' }, link: { type: 'peripheral', id: 'guyon' },
+        p: { a_fdi: 1, as_ulnar: 0.5 },
+        hint: { ja: '肘部管との区別：手背の小指側の感覚（Guyon管では保たれる）と小指の深指屈筋', en: 'vs elbow lesion: sensation on the back of the hand, little-finger side (spared in Guyon canal), and FDP to little finger' } },
+
+      { id: 'L2', region: 'leg', kind: 'root', name: { ja: 'L2神経根', en: 'L2 root' }, link: { type: 'radiculopathy', id: 'L2' },
+        p: { l_hipf: 1, l_hipadd: 0.5, l_kneee: 0.5, ls_antthigh: 1, ls_latthigh: 0.5 },
+        hint: { ja: '上位腰椎の根障害は少なく、後腹膜（腸腰筋血腫・腫瘍）や糖尿病性腰仙部神経根神経叢障害も考える', en: 'Upper lumbar root lesions are uncommon; consider retroperitoneal causes (iliopsoas hematoma, tumor) and diabetic lumbosacral radiculoplexus neuropathy' } },
+      { id: 'L3', region: 'leg', kind: 'root', name: { ja: 'L3神経根', en: 'L3 root' }, link: { type: 'radiculopathy', id: 'L3' },
+        p: { l_hipf: 0.5, l_hipadd: 1, l_kneee: 1, ls_antthigh: 1, ls_latthigh: 0.5, r_patellar: 1 },
+        hint: { ja: '大腿神経障害との区別：股関節の内転（閉鎖神経支配で、大腿神経障害では保たれる）', en: 'vs femoral neuropathy: hip adduction (obturator-innervated, spared in femoral lesions)' } },
+      { id: 'L4', region: 'leg', kind: 'root', name: { ja: 'L4神経根', en: 'L4 root' }, link: { type: 'radiculopathy', id: 'L4' },
+        p: { l_kneee: 1, l_dors: 1, l_hipadd: 0.5, l_inv: 0.5, ls_medleg: 1, r_patellar: 1 },
+        hint: { ja: '大腿神経障害との区別：股関節の内転・足関節の背屈（大腿神経障害では保たれる）', en: 'vs femoral neuropathy: hip adduction and ankle dorsiflexion (spared in femoral lesions)' } },
+      { id: 'L5', region: 'leg', kind: 'root', name: { ja: 'L5神経根', en: 'L5 root' }, link: { type: 'radiculopathy', id: 'L5' },
+        p: { l_dors: 1, l_ehl: 1, l_inv: 1, l_ev: 1, l_hipabd: 1, l_kneef: 0.5, ls_latleg: 1, ls_web: 1 },
+        hint: { ja: '腓骨神経麻痺との区別：足の内がえし（後脛骨筋）と股関節の外転（中殿筋）。L5ではどちらも弱くなりうるが、腓骨神経麻痺では保たれる', en: 'vs peroneal palsy: foot inversion (tibialis posterior) and hip abduction (gluteus medius) can be weak in L5 but are spared in peroneal palsy' } },
+      { id: 'S1', region: 'leg', kind: 'root', name: { ja: 'S1神経根', en: 'S1 root' }, link: { type: 'radiculopathy', id: 'S1' },
+        p: { l_plant: 1, l_ev: 1, l_kneef: 1, l_hipext: 1, ls_latfoot: 1, ls_sole: 1, r_achilles: 1 },
+        hint: { ja: '足根管症候群との区別：底屈の筋力とアキレス腱反射（足根管では正常）', en: 'vs tarsal tunnel: plantar flexion strength and ankle jerk (normal in tarsal tunnel)' } },
+      { id: 'meralgia', region: 'leg', kind: 'nerve', name: { ja: '外側大腿皮神経（感覚異常性大腿痛）', en: 'Lateral femoral cutaneous nerve (meralgia paresthetica)' }, link: { type: 'peripheral', id: 'meralgia' },
+        p: { ls_latthigh: 1 },
+        hint: { ja: '純粋な感覚神経なので、筋力低下や反射の変化があれば別の病変を考える', en: 'A purely sensory nerve: weakness or reflex change points elsewhere' } },
+      { id: 'femoral', region: 'leg', kind: 'nerve', name: { ja: '大腿神経', en: 'Femoral nerve' }, link: { type: 'peripheral', id: 'femoral' },
+        p: { l_kneee: 1, l_hipf: 0.5, ls_antthigh: 1, ls_medleg: 1, r_patellar: 1 },
+        hint: { ja: 'L3・L4根との区別：股関節の内転（閉鎖神経）は保たれる。腸腰筋血腫（抗凝固薬内服中）に注意', en: 'vs L3/L4 roots: hip adduction (obturator) is spared. Beware iliopsoas hematoma in anticoagulated patients' } },
+      { id: 'obturator', region: 'leg', kind: 'nerve', name: { ja: '閉鎖神経', en: 'Obturator nerve' }, show: { roots: ['L3'] },
+        p: { l_hipadd: 1 },
+        hint: { ja: '骨盤手術・出産・閉鎖孔ヘルニアのあとに起こる。感覚障害は大腿内側の狭い範囲', en: 'Follows pelvic surgery, childbirth or obturator hernia. Sensory loss is limited to a small area of the medial thigh' } },
+      { id: 'sciatic', region: 'leg', kind: 'nerve', name: { ja: '坐骨神経', en: 'Sciatic nerve' }, show: { roots: ['L5', 'S1'] },
+        p: { l_kneef: 1, l_dors: 1, l_ehl: 1, l_ev: 1, l_inv: 1, l_plant: 1, ls_latleg: 1, ls_web: 1, ls_sole: 1, ls_latfoot: 1, r_achilles: 1 },
+        hint: { ja: 'L5・S1根との区別：股関節の外転（中殿筋）・伸展（大殿筋）は保たれる。股関節手術・筋肉内注射・長時間の圧迫のあとに多く、腓骨神経成分が強く障害されやすい', en: 'vs L5/S1 roots: hip abduction and extension are spared. Often after hip surgery, gluteal injection or prolonged compression; the peroneal division is usually hit hardest' } },
+      { id: 'peroneal', region: 'leg', kind: 'nerve', name: { ja: '総腓骨神経（腓骨頭）', en: 'Common peroneal nerve (fibular head)' }, link: { type: 'peripheral', id: 'peroneal' },
+        p: { l_dors: 1, l_ehl: 1, l_ev: 1, ls_latleg: 1, ls_web: 1 },
+        hint: { ja: 'L5根との区別：足の内がえし・股関節の外転は保たれる。脚を組む・急な体重減少・長期臥床・ギプスが誘因', en: 'vs L5 root: foot inversion and hip abduction are spared. Triggers: leg crossing, rapid weight loss, prolonged bed rest, casts' } },
+      { id: 'deep_peroneal', region: 'leg', kind: 'nerve', name: { ja: '深腓骨神経', en: 'Deep peroneal nerve' }, show: { roots: ['L5'] },
+        p: { l_dors: 1, l_ehl: 1, ls_web: 1 },
+        hint: { ja: '総腓骨神経との区別：足の外がえし（浅腓骨神経）と下腿外側〜足背の感覚が保たれる', en: 'vs common peroneal: eversion (superficial peroneal) and sensation over the lateral leg and top of foot are spared' } },
+      { id: 'tarsal', region: 'leg', kind: 'nerve', name: { ja: '脛骨神経（足根管）', en: 'Tibial nerve (tarsal tunnel)' }, link: { type: 'peripheral', id: 'tarsal' },
+        p: { ls_sole: 1 },
+        hint: { ja: 'S1根との区別：底屈の筋力とアキレス腱反射は正常。両側の足底なら多発ニューロパチーを先に考える', en: 'vs S1 root: plantar flexion and ankle jerk are normal. Bilateral sole symptoms suggest polyneuropathy first' } }
+    ];
+
+    // 危険なサイン：チェックすると候補より先に注意を出す
+    const LOC_FLAGS = [
+      { id: 'saddle', ja: 'サドル領域の感覚低下・新しい排尿や排便の障害', en: 'Saddle sensory loss or new bladder/bowel dysfunction',
+        msg: { ja: '馬尾症候群・脊髄円錐症候群を疑います。根や末梢神経の候補を考える前に、緊急MRIを手配してください。', en: 'Suspect cauda equina or conus syndrome. Arrange urgent MRI before working through root or nerve candidates.' },
+        btn: { ja: '馬尾症候群（STEP 0）を見る', en: 'See cauda equina (STEP 0)' }, go: () => selectTriage('cauda_equina') },
+      { id: 'umn', ja: '反射の亢進・Babinski徴候・クローヌス', en: 'Brisk reflexes, Babinski sign or clonus',
+        msg: { ja: '上位運動ニューロン（脊髄・脳）の障害を示します。根や末梢神経の候補だけで説明しないでください。頸椎症性脊髄症では、圧迫された高さで反射が低下し、それより下で亢進します。', en: 'These point to an upper motor neuron (cord or brain) lesion; do not explain them with root or nerve candidates alone. In cervical myelopathy, reflexes can be reduced at the compressed level and brisk below it.' },
+        btn: { ja: '脊髄障害のモードを見る', en: 'Open myelopathy mode' }, go: () => setMode('myelopathy') },
+      { id: 'rapid', ja: '両側で数日〜数週に急速に進む筋力低下', en: 'Weakness on both sides progressing over days to weeks',
+        msg: { ja: 'Guillain-Barré症候群や急性の脊髄障害を除外します。呼吸・嚥下の評価を急いでください。', en: 'Rule out Guillain-Barré syndrome and acute myelopathy. Assess breathing and swallowing urgently.' },
+        btn: { ja: 'GBS（STEP 0）を見る', en: 'See GBS (STEP 0)' }, go: () => selectTriage('gbs') },
+      { id: 'symmetric', ja: '左右対称で、足先から始まったしびれ', en: 'Symmetric numbness that started in the toes',
+        msg: { ja: '単一の根や神経より、長さ依存性の多発ニューロパチー（糖尿病・ビタミンB12欠乏・アルコールなど）を先に考えます。', en: 'Think first of a length-dependent polyneuropathy (diabetes, B12 deficiency, alcohol) rather than a single root or nerve.' },
+        btn: { ja: '多発ニューロパチーを見る', en: 'See polyneuropathy' }, go: () => selectTriage('polyneuropathy') }
+    ];
+
+    const LOC_EXAMPLES = {
+      arm: [
+        { label: { ja: '手のしびれ：手根管？ C6？', en: 'Numb hand: carpal tunnel or C6?' }, f: { as_thumb: 'x', as_mid: 'x', a_apb: 'x' } },
+        { label: { ja: '小指のしびれ：肘部管？ C8？', en: 'Numb little finger: ulnar or C8?' }, f: { as_ulnar: 'x', a_fdi: 'x' } },
+        { label: { ja: '下垂手：橈骨神経？ C7？', en: 'Wrist drop: radial nerve or C7?' }, f: { a_wext: 'x', a_fext: 'x' } },
+        { label: { ja: '腕が上がらない：C5？ 腋窩神経？', en: 'Cannot lift the arm: C5 or axillary?' }, f: { a_abd: 'x', as_shoulder: 'x' } }
+      ],
+      leg: [
+        { label: { ja: '下垂足：L5？ 腓骨神経？', en: 'Foot drop: L5 or peroneal?' }, f: { l_dors: 'x', l_ehl: 'x', ls_web: 'x' } },
+        { label: { ja: '膝折れ・大腿前面のしびれ：大腿神経？ L3・L4？', en: 'Knee buckling, numb front of thigh: femoral or L3/L4?' }, f: { l_kneee: 'x', ls_antthigh: 'x', r_patellar: 'x' } },
+        { label: { ja: '足の外側のしびれ：S1？', en: 'Numb lateral foot: S1?' }, f: { ls_latfoot: 'x', r_achilles: 'x' } },
+        { label: { ja: '大腿外側のしびれだけ', en: 'Numb lateral thigh only' }, f: { ls_latthigh: 'x' } }
+      ]
+    };
+
+    // 入力状態：値は 'n'（正常）・'x'（低下）・'h'（反射亢進）。未入力はキーなし
+    const LOC = { region: 'arm', f: {}, flags: {}, focus: null };
+
+    // 同点のときの並び：よくある病態を先に、次に説明の範囲が狭い（余計な障害を予測しない）候補を先に
+    const LOC_PRIOR = { cts: 3, cubital: 3, peroneal: 3, L5: 3, S1: 3, C6: 2, C7: 2, L4: 2, radial: 2, meralgia: 2, C5: 1, C8: 1, L3: 1, femoral: 1 };
+    const locSpan = c => Object.values(c.p).reduce((a, b) => a + b, 0);
+    const locFinding = id => LOC_FINDINGS.find(f => f.id === id);
+    const locCand = id => LOC_CANDS.find(c => c.id === id);
+    const locName = c => L(c.name);
+    const locSep = () => state.lang === 'ja' ? '、' : ', ';
+    const locColon = () => state.lang === 'ja' ? '：' : ': ';
+
+    function locScore() {
+      const region = LOC.region;
+      const abn = Object.entries(LOC.f).filter(([id, v]) => v === 'x' && locFinding(id).region === region).map(([id]) => id);
+      const nor = Object.entries(LOC.f).filter(([id, v]) => v === 'n' && locFinding(id).region === region).map(([id]) => id);
+      if (!abn.length) return { abnCount: 0, list: [] };
+      const list = LOC_CANDS.filter(c => c.region === region).map(c => {
+        let score = 0;
+        const explained = [], against = [];
+        abn.forEach(id => {
+          const e = c.p[id] || 0;
+          if (e >= 1) { score += 2; explained.push(id); }
+          else if (e > 0) { score += 1; explained.push(id); }
+          else { score -= 2; against.push({ id, why: 'x' }); }
+        });
+        nor.forEach(id => {
+          const e = c.p[id] || 0;
+          if (e >= 1) { score -= 1.5; against.push({ id, why: 'n' }); }
+          else if (e > 0) score -= 0.5;
+        });
+        return { c, score, explained, against };
+      }).filter(r => r.explained.length > 0 && r.score > 0)
+        .sort((a, b) => b.score - a.score || a.against.length - b.against.length || (LOC_PRIOR[b.c.id] || 0) - (LOC_PRIOR[a.c.id] || 0) || locSpan(a.c) - locSpan(b.c));
+      return { abnCount: abn.length, list };
+    }
+
+    // 上位候補のあいだで予測が分かれる、まだ入力していない所見
+    function locNextTests(list) {
+      const top = list.slice(0, 3).map(r => r.c);
+      if (top.length < 2) return [];
+      return LOC_FINDINGS.filter(f => f.region === LOC.region && !LOC.f[f.id]).map(f => {
+        const vals = top.map(c => c.p[f.id] || 0);
+        const spread = Math.max(...vals) - Math.min(...vals);
+        return { f, spread, aff: top.filter(c => (c.p[f.id] || 0) >= 0.5), spared: top.filter(c => !(c.p[f.id] || 0)) };
+      }).filter(x => x.spread >= 1 && x.aff.length && x.spared.length)
+        .sort((a, b) => (b.aff.length === 1) - (a.aff.length === 1) || b.spread - a.spread)
+        .slice(0, 4);
+    }
+
+    function locFocusCandidate(list) {
+      if (LOC.focus) { const r = list.find(r => r.c.id === LOC.focus); if (r) return r.c; }
+      return list.length ? list[0].c : null;
+    }
+
+    // ---- 入力パネル（右の列）----
+    function locStateBtns(f) {
+      const cur = LOC.f[f.id] || 'u';
+      const opts = f.kind === 'r' ? ['u', 'n', 'x', 'h'] : ['u', 'n', 'x'];
+      return opts.map(v => {
+        const label = v === 'x' ? L(LOC_TEXT.st[f.kind === 'm' ? 'w' : 's']) : L(LOC_TEXT.st[v]);
+        return `<button class="loc-st loc-st-${v}${cur === v ? ' on' : ''}" aria-pressed="${cur === v}" onclick="locSet('${f.id}','${v}')">${label}</button>`;
+      }).join('');
+    }
+
+    function renderLocPanel() {
+      const region = LOC.region;
+      const sec = kind => LOC_FINDINGS.filter(f => f.region === region && f.kind === kind)
+        .map(f => `<div class="loc-row"><span class="loc-lbl">${L(f)}</span><span class="loc-seg">${locStateBtns(f)}</span></div>`).join('');
+      const flags = LOC_FLAGS.map(fl => `<label class="loc-flag"><input type="checkbox" ${LOC.flags[fl.id] ? 'checked' : ''} onchange="locFlag('${fl.id}', this.checked)"> ${L(fl)}</label>`).join('');
+      const ex = LOC_EXAMPLES[region].map((e, i) => `<button class="sub-pill" onclick="locExample(${i})">${L(e.label)}</button>`).join('');
+      const { list } = locScore();
+      const top = list[0];
+      $('loc-panel-body').innerHTML = `
+        <h2 class="detail-title" style="margin-top:0;">${L(LOC_TEXT.title)}</h2>
+        <p class="card-sub" style="margin:2px 0 8px;">${L(LOC_TEXT.intro)}</p>
+        <div class="loc-top">
+          <div class="seg-group">
+            <button class="seg-btn${region === 'arm' ? ' active' : ''}" onclick="locRegion('arm')">${L(LOC_TEXT.arm)}</button>
+            <button class="seg-btn${region === 'leg' ? ' active' : ''}" onclick="locRegion('leg')">${L(LOC_TEXT.leg)}</button>
+          </div>
+          <button class="small-btn" onclick="locReset()">${L(LOC_TEXT.reset)}</button>
+        </div>
+        <div class="loc-now">${L(LOC_TEXT.topNow)}${locColon()}<strong>${top ? locName(top.c) : '—'}</strong>
+          <button class="loc-link" onclick="locScrollResults()">${L(LOC_TEXT.toResults)}</button></div>
+        <div class="loc-sec-title">${L(LOC_TEXT.examples)}</div>
+        <div class="loc-examples">${ex}</div>
+        <div class="loc-sec-title">${L(LOC_TEXT.flags)}</div>
+        <div class="loc-flags">${flags}</div>
+        <div class="loc-sec-title">${L(LOC_TEXT.motor)}</div>${sec('m')}
+        <div class="loc-sec-title">${L(LOC_TEXT.sensory)}</div>${sec('s')}
+        <div class="loc-sec-title">${L(LOC_TEXT.reflex)}</div>${sec('r')}`;
+    }
+
+    // ---- 結果（人体図の下）----
+    function renderLocResults() {
+      const box = $('loc-results');
+      const { abnCount, list } = locScore();
+      const flagOn = LOC_FLAGS.filter(fl => LOC.flags[fl.id] || (fl.id === 'umn' && Object.entries(LOC.f).some(([id, v]) => v === 'h' && locFinding(id).region === LOC.region)));
+      let h = `<p class="xsec-title">${L(LOC_TEXT.resultsTitle)}</p><p class="xsec-orient">${L(LOC_TEXT.resultsSub)}</p>`;
+      flagOn.forEach(fl => {
+        h += `<div class="loc-alert"><strong>⚠ ${L(fl)}</strong><p>${L(fl.msg)}</p><button class="action-btn" onclick="locFlagGo('${fl.id}')">${L(fl.btn)} →</button></div>`;
+      });
+      if (!abnCount) {
+        h += `<p class="loc-empty">${L(LOC_TEXT.empty)}</p>`;
+      } else if (!list.length) {
+        h += `<p class="loc-empty">${L(LOC_TEXT.none)}</p>`;
+      } else {
+        const focus = locFocusCandidate(list);
+        const maxScore = abnCount * 2;
+        const next = locNextTests(list);
+        if (next.length) {
+          h += `<div class="loc-next"><p class="loc-sec-title" style="margin-top:0;border-top:none;padding-top:0;">${L(LOC_TEXT.nextTitle)}</p><ul>` + next.map(x =>
+            `<li><b>${L(x.f)}</b> — ${L(LOC_TEXT.nextAff)}${locColon()}${x.aff.map(locName).join(locSep())} ／ ${L(LOC_TEXT.nextSpared)}${locColon()}${x.spared.map(locName).join(locSep())}</li>`).join('') + '</ul></div>';
+        }
+        h += '<ol class="loc-list">' + list.slice(0, 5).map((r, i) => {
+          const c = r.c;
+          const pct = Math.max(4, Math.min(100, Math.round(r.score / maxScore * 100)));
+          const kind = L(LOC_TEXT[c.kind === 'root' ? 'kindRoot' : c.kind === 'plexus' ? 'kindPlexus' : 'kindNerve']);
+          const expl = r.explained.map(id => L(locFinding(id))).join(locSep());
+          const ag = r.against.map(a => L(locFinding(a.id)) + (a.why === 'n' ? (state.lang === 'ja' ? '（正常のはず→障害されやすい）' : ' (normal, but usually affected)') : (state.lang === 'ja' ? '（この候補では起こりにくい）' : ' (not expected here)'))).join(locSep());
+          const n = r.explained.length;
+          return `<li class="loc-item${focus && focus.id === c.id ? ' focus' : ''}">
+            <div class="loc-item-head">
+              <span class="loc-rank">${i + 1}</span>
+              <span class="loc-kind loc-kind-${c.kind}">${kind}</span>
+              <strong class="loc-name">${locName(c)}</strong>
+              <span class="loc-fit">${L(LOC_TEXT.fit(n, abnCount))}</span>
+            </div>
+            <div class="loc-bar"><span style="width:${pct}%"></span></div>
+            <p class="loc-detail"><b>${L(LOC_TEXT.explained)}${locColon()}</b>${expl}</p>
+            ${ag ? `<p class="loc-detail loc-against"><b>${L(LOC_TEXT.against)}${locColon()}</b>${ag}</p>` : ''}
+            <p class="loc-detail loc-hint">💡 ${L(c.hint)}</p>
+            <div class="loc-actions">
+              <button class="small-btn" onclick="locFocus('${c.id}')">${L(LOC_TEXT.show)}</button>
+              ${c.link ? `<button class="small-btn" onclick="locOpen('${c.id}')">${L(LOC_TEXT.card)}</button>` : ''}
+            </div>
+          </li>`;
+        }).join('') + '</ol>';
+        if (focus && focus.show) h += `<p class="xsec-orient">${locName(focus)} ${L(LOC_TEXT.noMap)}</p>`;
+      }
+      box.innerHTML = h;
+    }
+
+    function highlightLocalizer() {
+      const { list } = locScore();
+      const c = locFocusCandidate(list);
+      if (!c) return;
+      const side = getSide();
+      if (c.kind === 'root') { highlightRadiculopathy(c.id); return; }
+      if (c.show && c.show.roots) {
+        c.show.roots.forEach(r => zonesOf(r, [side]).forEach(el => mark(el, 'derm-active-myelopathy-soft')));
+        if (c.kind === 'plexus') c.show.roots.forEach(r => highlightSpineRoot(r, { rootOnly: true }));
+        return;
+      }
+      if (c.link && c.link.type === 'peripheral') highlightPeripheral(c.link.id);
+      if (c.id === 'lower_trunk') ['C8', 'T1'].forEach(r => highlightSpineRoot(r, { rootOnly: true }));
+    }
+
+    function renderLocalizer() {
+      renderLocPanel();
+      renderLocResults();
+      highlightLocalizer();
+    }
+
+    // ---- 操作 ----
+    function locSet(id, v) {
+      if (v === 'u') delete LOC.f[id]; else LOC.f[id] = v;
+      LOC.focus = null;
+      renderAll();
+    }
+    function locRegion(r) { LOC.region = r; LOC.focus = null; renderAll(); }
+    function locReset() { LOC.f = {}; LOC.flags = {}; LOC.focus = null; renderAll(); }
+    function locFlag(id, on) { LOC.flags[id] = on; renderAll(); }
+    function locFlagGo(id) { const fl = LOC_FLAGS.find(f => f.id === id); if (fl) fl.go(); }
+    function locExample(i) {
+      const ex = LOC_EXAMPLES[LOC.region][i];
+      LOC_FINDINGS.filter(f => f.region === LOC.region).forEach(f => { delete LOC.f[f.id]; });
+      Object.assign(LOC.f, ex.f);
+      LOC.focus = null;
+      renderAll();
+    }
+    function locFocus(id) { LOC.focus = id; renderAll(); $('body-svg-wrapper').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    function locOpen(id) {
+      const c = locCand(id);
+      if (!c || !c.link) return;
+      const side = getSide();
+      if (c.link.type === 'radiculopathy') { state.side.radiculopathy = side; state.lastUni.radiculopathy = side; }
+      if (c.link.type === 'peripheral') { state.side.peripheral = side; state.lastUni.peripheral = side; }
+      jumpTo(c.link);
+    }
+    function locScrollResults() { $('loc-results').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
 
   </script>
 </body>
