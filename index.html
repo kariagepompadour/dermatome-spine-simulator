@@ -192,6 +192,13 @@
     .loc-st.on.loc-st-n { background: #0f766e; color: #fff; }
     .loc-st.on.loc-st-x { background: #dc2626; color: #fff; }
     .loc-st.on.loc-st-h { background: #7c2d12; color: #fff; }
+    .loc-suggest { background: #fefce8; }
+    .loc-suggest .loc-lbl { font-weight: 700; }
+    .loc-cmp { margin-top: 6px; border: 1px solid #99f6e4; background: #f0fdfa; border-radius: 8px; padding: 7px 10px; font-size: 11.8px; line-height: 1.55; }
+    .loc-cmp p { margin: 2px 0; }
+    .loc-cmp-note { color: var(--text-muted); }
+    .loc-flag.pattern { color: #92400e; }
+    .loc-alert.pattern { border-color: #fde68a; background: #fffbeb; color: #78350f; }
     .loc-results { background: #fff; }
     .loc-empty { font-size: 12px; color: var(--text-muted); margin: 8px 0 2px; }
     .loc-alert { margin: 8px 0; border: 1px solid #fecaca; background: #fef2f2; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #7f1d1d; }
@@ -1996,7 +2003,7 @@
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-14a';
+    const APP_VERSION = 'v2026-12-14b';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
@@ -3369,13 +3376,21 @@
       noMap: { ja: '（この神経の感覚領域図はないため、関係する根を薄く表示）', en: '(No territory map for this nerve; related roots are shown faintly)' },
       kindRoot: { ja: '神経根', en: 'Root' },
       kindPlexus: { ja: '神経叢', en: 'Plexus' },
-      kindNerve: { ja: '末梢神経', en: 'Nerve' }
+      kindNerve: { ja: '末梢神経', en: 'Nerve' },
+      tests: { ja: '誘発テスト', en: 'Provocative tests' },
+      stT: { n: { ja: '陰性', en: 'Neg' }, x: { ja: '陽性', en: 'Pos' } },
+      complaints: { ja: '困りごとから選ぶ', en: 'Start from the complaint' },
+      cmpArea: { ja: '考えやすい部位', en: 'Likely sites' },
+      cmpCheck: { ja: '下の★印の所見を確かめてください（自動では入力しません）。', en: 'Check the findings marked ★ below (nothing is entered automatically).' },
+      flagsPattern: { ja: '単一の根・神経では説明しにくいパターン', en: 'Patterns a single root or nerve does not explain' }
     };
 
     // 所見の定義（region: arm/leg、kind: m=筋力, s=感覚, r=反射）
     const LOC_FINDINGS = [
       { id: 'a_abd', region: 'arm', kind: 'm', ja: '肩の外転（三角筋）', en: 'Shoulder abduction (deltoid)' },
       { id: 'a_er', region: 'arm', kind: 'm', ja: '肩の外旋（棘下筋）', en: 'Shoulder external rotation (infraspinatus)' },
+      { id: 'a_serr', region: 'arm', kind: 'm', ja: '肩甲骨の安定（前鋸筋：壁を押すと肩甲骨が浮く＝翼状肩甲）', en: 'Scapular stability (serratus anterior: winging when pushing against a wall)' },
+      { id: 'a_rhomb', region: 'arm', kind: 'm', ja: '肩甲骨を背骨へ寄せる（菱形筋）', en: 'Pulling the scapula toward the spine (rhomboids)' },
       { id: 'a_elbf', region: 'arm', kind: 'm', ja: '肘の屈曲（上腕二頭筋）', en: 'Elbow flexion (biceps)' },
       { id: 'a_br', region: 'arm', kind: 'm', ja: '肘の屈曲・前腕中間位（腕橈骨筋）', en: 'Elbow flexion, mid-prone (brachioradialis)' },
       { id: 'a_wext', region: 'arm', kind: 'm', ja: '手関節の背屈（橈側手根伸筋）', en: 'Wrist extension (extensor carpi radialis)' },
@@ -3397,6 +3412,9 @@
       { id: 'r_biceps', region: 'arm', kind: 'r', ja: '上腕二頭筋反射（C5・C6）', en: 'Biceps reflex (C5, C6)' },
       { id: 'r_br', region: 'arm', kind: 'r', ja: '腕橈骨筋反射（C5・C6）', en: 'Brachioradialis reflex (C5, C6)' },
       { id: 'r_triceps', region: 'arm', kind: 'r', ja: '上腕三頭筋反射（C7）', en: 'Triceps reflex (C7)' },
+      { id: 'a_spurling', region: 'arm', kind: 't', ja: 'Spurlingテスト（首を患側へ傾けて押すと腕へ放散痛）', en: 'Spurling test (neck tilted to the affected side and pressed: pain radiating into the arm)' },
+      { id: 'a_tinel', region: 'arm', kind: 't', ja: '手首のTinel徴候・Phalenテスト（指にしびれが響く）', en: 'Tinel sign / Phalen test at the wrist (tingling into the fingers)' },
+      { id: 'a_tinel_elbow', region: 'arm', kind: 't', ja: '肘のTinel徴候（肘の内側を叩くと小指へ響く）', en: 'Tinel sign at the elbow (tapping the medial elbow tingles into the little finger)' },
 
       { id: 'l_hipf', region: 'leg', kind: 'm', ja: '股関節の屈曲（腸腰筋）', en: 'Hip flexion (iliopsoas)' },
       { id: 'l_hipadd', region: 'leg', kind: 'm', ja: '股関節の内転（内転筋群）', en: 'Hip adduction (adductors)' },
@@ -3417,23 +3435,24 @@
       { id: 'ls_sole', region: 'leg', kind: 's', ja: '足底', en: 'Sole' },
       { id: 'ls_latfoot', region: 'leg', kind: 's', ja: '足の外側縁・小趾', en: 'Lateral border of foot and little toe' },
       { id: 'r_patellar', region: 'leg', kind: 'r', ja: '膝蓋腱反射（L3・L4）', en: 'Knee jerk (L3, L4)' },
-      { id: 'r_achilles', region: 'leg', kind: 'r', ja: 'アキレス腱反射（S1）', en: 'Ankle jerk (S1)' }
+      { id: 'r_achilles', region: 'leg', kind: 'r', ja: 'アキレス腱反射（S1）', en: 'Ankle jerk (S1)' },
+      { id: 'l_slr', region: 'leg', kind: 't', ja: 'SLR（下肢伸展挙上）テスト・Lasègue徴候', en: 'Straight leg raise (Lasègue sign)' }
     ];
 
     // 候補：p = 所見ごとの障害されやすさ（1＝典型、0.5＝ときに、記載なし＝保たれる）
     // link：既存カードへの移動先、show：図での表示方法、hint：候補を区別するための追加のヒント
     const LOC_CANDS = [
       { id: 'C5', region: 'arm', kind: 'root', name: { ja: 'C5神経根', en: 'C5 root' }, link: { type: 'radiculopathy', id: 'C5' },
-        p: { a_abd: 1, a_er: 1, a_elbf: 1, a_br: 1, as_shoulder: 1, as_latfa: 0.5, r_biceps: 1, r_br: 0.5 },
+        p: { a_abd: 1, a_er: 1, a_serr: 0.5, a_rhomb: 0.5, a_elbf: 1, a_br: 1, as_shoulder: 1, as_latfa: 0.5, r_biceps: 1, r_br: 0.5, a_spurling: 0.5 },
         hint: { ja: '上部体幹神経叢・腋窩神経との区別：菱形筋・前鋸筋（根では障害されうる）、傍脊柱筋の針筋電図', en: 'vs upper trunk / axillary nerve: rhomboids and serratus anterior (can be weak in root lesions), paraspinal needle EMG' } },
       { id: 'C6', region: 'arm', kind: 'root', name: { ja: 'C6神経根', en: 'C6 root' }, link: { type: 'radiculopathy', id: 'C6' },
-        p: { a_abd: 0.5, a_er: 0.5, a_elbf: 1, a_br: 1, a_wext: 1, a_pron: 1, as_latfa: 1, as_thumb: 1, as_mid: 0.5, as_dorsrad: 1, r_biceps: 1, r_br: 1 },
+        p: { a_abd: 0.5, a_er: 0.5, a_serr: 0.5, a_elbf: 1, a_br: 1, a_wext: 1, a_pron: 1, as_latfa: 1, as_thumb: 1, as_mid: 0.5, as_dorsrad: 1, r_biceps: 1, r_br: 1, a_spurling: 0.5 },
         hint: { ja: '手根管症候群との区別：円回内筋・腕橈骨筋の筋力、上腕二頭筋・腕橈骨筋反射（手根管では正常）', en: 'vs carpal tunnel: pronator teres and brachioradialis strength, biceps and brachioradialis reflexes (normal in carpal tunnel)' } },
       { id: 'C7', region: 'arm', kind: 'root', name: { ja: 'C7神経根', en: 'C7 root' }, link: { type: 'radiculopathy', id: 'C7' },
-        p: { a_wext: 0.5, a_pron: 1, a_elbe: 1, a_fext: 1, as_mid: 1, r_triceps: 1 },
+        p: { a_wext: 0.5, a_pron: 1, a_elbe: 1, a_fext: 1, a_serr: 0.5, as_mid: 1, r_triceps: 1, a_spurling: 0.5 },
         hint: { ja: '橈骨神経麻痺との区別：上腕三頭筋・円回内筋（C7では弱く、橈骨神経の螺旋溝部では三頭筋は保たれ、円回内筋は正中神経なので正常）', en: 'vs radial nerve palsy: triceps and pronator teres (weak in C7; spared at the spiral groove, and pronator teres is median-innervated)' } },
       { id: 'C8', region: 'arm', kind: 'root', name: { ja: 'C8神経根', en: 'C8 root' }, link: { type: 'radiculopathy', id: 'C8' },
-        p: { a_fext: 0.5, a_elbe: 0.5, a_fdp2: 1, a_fdp5: 1, a_apb: 0.5, a_fdi: 1, as_ulnar: 1, as_dorsuln: 1, as_medfa: 0.5, r_triceps: 0.5 },
+        p: { a_fext: 0.5, a_elbe: 0.5, a_fdp2: 1, a_fdp5: 1, a_apb: 0.5, a_fdi: 1, as_ulnar: 1, as_dorsuln: 1, as_medfa: 0.5, r_triceps: 0.5, a_spurling: 0.5 },
         hint: { ja: '肘部管症候群との区別：示指の深指屈筋・短母指外転筋（正中神経支配で、尺骨神経障害では正常）、前腕内側の感覚', en: 'vs ulnar neuropathy: FDP to index and APB (median-innervated, normal in ulnar lesions), medial forearm sensation' } },
       { id: 'T1', region: 'arm', kind: 'root', name: { ja: 'T1神経根', en: 'T1 root' }, link: { type: 'radiculopathy', id: 'T1' },
         p: { a_apb: 1, a_fdi: 1, a_fdp2: 0.5, a_fdp5: 0.5, as_medfa: 1 },
@@ -3451,6 +3470,9 @@
       { id: 'suprascapular', region: 'arm', kind: 'nerve', name: { ja: '肩甲上神経', en: 'Suprascapular nerve' }, show: { roots: ['C5'] },
         p: { a_er: 1, a_abd: 0.5 },
         hint: { ja: '感覚障害はない。棘下筋の萎縮、ガングリオンによる圧迫（棘窩切痕）が手がかり', en: 'No sensory loss. Look for infraspinatus wasting and a ganglion at the spinoglenoid notch' } },
+      { id: 'long_thoracic', region: 'arm', kind: 'nerve', name: { ja: '長胸神経', en: 'Long thoracic nerve' }, show: { roots: ['C5', 'C6', 'C7'] },
+        p: { a_serr: 1, a_abd: 0.5 },
+        hint: { ja: '感覚障害はない。腕を前に上げにくく、壁を押すと肩甲骨の内側縁が浮く。重い荷物・リュック、腋窩や乳房の手術、神経痛性筋萎縮症のあとに多い', en: 'No sensory loss. Forward elevation is weak and the medial border of the scapula lifts when pushing against a wall. Often follows heavy loads or backpacks, axillary or breast surgery, or neuralgic amyotrophy' } },
       { id: 'musculocutaneous', region: 'arm', kind: 'nerve', name: { ja: '筋皮神経', en: 'Musculocutaneous nerve' }, show: { roots: ['C6'] },
         p: { a_elbf: 1, as_latfa: 1, r_biceps: 1 },
         hint: { ja: 'C5・C6根との区別：腕橈骨筋と腕橈骨筋反射（筋皮神経障害では保たれる）', en: 'vs C5/C6 roots: brachioradialis strength and reflex (spared in musculocutaneous lesions)' } },
@@ -3461,10 +3483,10 @@
         p: { a_fext: 1 },
         hint: { ja: '感覚障害がなく、手関節の背屈は保たれる（橈側へ偏る）。腕橈骨筋も正常', en: 'No sensory loss; wrist extension is preserved (with radial deviation). Brachioradialis is normal' } },
       { id: 'cts', region: 'arm', kind: 'nerve', name: { ja: '正中神経（手根管）', en: 'Median nerve (carpal tunnel)' }, link: { type: 'peripheral', id: 'cts' },
-        p: { a_apb: 1, as_thumb: 1, as_mid: 1 },
+        p: { a_apb: 1, as_thumb: 1, as_mid: 1, a_tinel: 0.5 },
         hint: { ja: 'C6・C7根との区別：円回内筋・示指の深指屈筋は保たれる。手のひらの付け根（母指球の皮膚）の感覚は保たれる', en: 'vs C6/C7 roots: pronator teres and FDP to index are spared, and sensation over the thenar eminence is preserved' } },
       { id: 'cubital', region: 'arm', kind: 'nerve', name: { ja: '尺骨神経（肘部管）', en: 'Ulnar nerve (elbow)' }, link: { type: 'peripheral', id: 'cubital' },
-        p: { a_fdi: 1, a_fdp5: 0.5, as_ulnar: 1, as_dorsuln: 1 },
+        p: { a_fdi: 1, a_fdp5: 0.5, as_ulnar: 1, as_dorsuln: 1, a_tinel_elbow: 0.5 },
         hint: { ja: 'C8根・下神経幹との区別：前腕内側の感覚と短母指外転筋（尺骨神経障害では正常）', en: 'vs C8 root / lower trunk: medial forearm sensation and APB (normal in ulnar lesions)' } },
       { id: 'guyon', region: 'arm', kind: 'nerve', name: { ja: '尺骨神経（手首のGuyon管）', en: 'Ulnar nerve (Guyon canal)' }, link: { type: 'peripheral', id: 'guyon' },
         p: { a_fdi: 1, as_ulnar: 0.5 },
@@ -3477,13 +3499,13 @@
         p: { l_hipf: 0.5, l_hipadd: 1, l_kneee: 1, ls_antthigh: 1, ls_latthigh: 0.5, r_patellar: 1 },
         hint: { ja: '大腿神経障害との区別：股関節の内転（閉鎖神経支配で、大腿神経障害では保たれる）', en: 'vs femoral neuropathy: hip adduction (obturator-innervated, spared in femoral lesions)' } },
       { id: 'L4', region: 'leg', kind: 'root', name: { ja: 'L4神経根', en: 'L4 root' }, link: { type: 'radiculopathy', id: 'L4' },
-        p: { l_kneee: 1, l_dors: 1, l_hipadd: 0.5, l_inv: 0.5, ls_medleg: 1, r_patellar: 1 },
+        p: { l_kneee: 1, l_dors: 1, l_hipadd: 0.5, l_inv: 0.5, ls_medleg: 1, r_patellar: 1, l_slr: 0.5 },
         hint: { ja: '大腿神経障害との区別：股関節の内転・足関節の背屈（大腿神経障害では保たれる）', en: 'vs femoral neuropathy: hip adduction and ankle dorsiflexion (spared in femoral lesions)' } },
       { id: 'L5', region: 'leg', kind: 'root', name: { ja: 'L5神経根', en: 'L5 root' }, link: { type: 'radiculopathy', id: 'L5' },
-        p: { l_dors: 1, l_ehl: 1, l_inv: 1, l_ev: 1, l_hipabd: 1, l_kneef: 0.5, ls_latleg: 1, ls_web: 1 },
+        p: { l_dors: 1, l_ehl: 1, l_inv: 1, l_ev: 1, l_hipabd: 1, l_kneef: 0.5, ls_latleg: 1, ls_web: 1, l_slr: 0.5 },
         hint: { ja: '腓骨神経麻痺との区別：足の内がえし（後脛骨筋）と股関節の外転（中殿筋）。L5ではどちらも弱くなりうるが、腓骨神経麻痺では保たれる', en: 'vs peroneal palsy: foot inversion (tibialis posterior) and hip abduction (gluteus medius) can be weak in L5 but are spared in peroneal palsy' } },
       { id: 'S1', region: 'leg', kind: 'root', name: { ja: 'S1神経根', en: 'S1 root' }, link: { type: 'radiculopathy', id: 'S1' },
-        p: { l_plant: 1, l_ev: 1, l_kneef: 1, l_hipext: 1, ls_latfoot: 1, ls_sole: 1, r_achilles: 1 },
+        p: { l_plant: 1, l_ev: 1, l_kneef: 1, l_hipext: 1, ls_latfoot: 1, ls_sole: 1, r_achilles: 1, l_slr: 0.5 },
         hint: { ja: '足根管症候群との区別：底屈の筋力とアキレス腱反射（足根管では正常）', en: 'vs tarsal tunnel: plantar flexion strength and ankle jerk (normal in tarsal tunnel)' } },
       { id: 'meralgia', region: 'leg', kind: 'nerve', name: { ja: '外側大腿皮神経（感覚異常性大腿痛）', en: 'Lateral femoral cutaneous nerve (meralgia paresthetica)' }, link: { type: 'peripheral', id: 'meralgia' },
         p: { ls_latthigh: 1 },
@@ -3495,7 +3517,7 @@
         p: { l_hipadd: 1 },
         hint: { ja: '骨盤手術・出産・閉鎖孔ヘルニアのあとに起こる。感覚障害は大腿内側の狭い範囲', en: 'Follows pelvic surgery, childbirth or obturator hernia. Sensory loss is limited to a small area of the medial thigh' } },
       { id: 'sciatic', region: 'leg', kind: 'nerve', name: { ja: '坐骨神経', en: 'Sciatic nerve' }, show: { roots: ['L5', 'S1'] },
-        p: { l_kneef: 1, l_dors: 1, l_ehl: 1, l_ev: 1, l_inv: 1, l_plant: 1, ls_latleg: 1, ls_web: 1, ls_sole: 1, ls_latfoot: 1, r_achilles: 1 },
+        p: { l_kneef: 1, l_dors: 1, l_ehl: 1, l_ev: 1, l_inv: 1, l_plant: 1, ls_latleg: 1, ls_web: 1, ls_sole: 1, ls_latfoot: 1, r_achilles: 1, l_slr: 0.5 },
         hint: { ja: 'L5・S1根との区別：股関節の外転（中殿筋）・伸展（大殿筋）は保たれる。股関節手術・筋肉内注射・長時間の圧迫のあとに多く、腓骨神経成分が強く障害されやすい', en: 'vs L5/S1 roots: hip abduction and extension are spared. Often after hip surgery, gluteal injection or prolonged compression; the peroneal division is usually hit hardest' } },
       { id: 'peroneal', region: 'leg', kind: 'nerve', name: { ja: '総腓骨神経（腓骨頭）', en: 'Common peroneal nerve (fibular head)' }, link: { type: 'peripheral', id: 'peroneal' },
         p: { l_dors: 1, l_ehl: 1, l_ev: 1, ls_latleg: 1, ls_web: 1 },
@@ -3510,19 +3532,68 @@
 
     // 危険なサイン：チェックすると候補より先に注意を出す
     const LOC_FLAGS = [
-      { id: 'saddle', ja: 'サドル領域の感覚低下・新しい排尿や排便の障害', en: 'Saddle sensory loss or new bladder/bowel dysfunction',
+      { id: 'saddle', group: 'red', ja: 'サドル領域の感覚低下・新しい排尿や排便の障害', en: 'Saddle sensory loss or new bladder/bowel dysfunction',
         msg: { ja: '馬尾症候群・脊髄円錐症候群を疑います。根や末梢神経の候補を考える前に、緊急MRIを手配してください。', en: 'Suspect cauda equina or conus syndrome. Arrange urgent MRI before working through root or nerve candidates.' },
         btn: { ja: '馬尾症候群（STEP 0）を見る', en: 'See cauda equina (STEP 0)' }, go: () => selectTriage('cauda_equina') },
-      { id: 'umn', ja: '反射の亢進・Babinski徴候・クローヌス', en: 'Brisk reflexes, Babinski sign or clonus',
+      { id: 'umn', group: 'red', ja: '反射の亢進・Babinski徴候・クローヌス', en: 'Brisk reflexes, Babinski sign or clonus',
         msg: { ja: '上位運動ニューロン（脊髄・脳）の障害を示します。根や末梢神経の候補だけで説明しないでください。頸椎症性脊髄症では、圧迫された高さで反射が低下し、それより下で亢進します。', en: 'These point to an upper motor neuron (cord or brain) lesion; do not explain them with root or nerve candidates alone. In cervical myelopathy, reflexes can be reduced at the compressed level and brisk below it.' },
         btn: { ja: '脊髄障害のモードを見る', en: 'Open myelopathy mode' }, go: () => setMode('myelopathy') },
-      { id: 'rapid', ja: '両側で数日〜数週に急速に進む筋力低下', en: 'Weakness on both sides progressing over days to weeks',
+      { id: 'rapid', group: 'red', ja: '両側で数日〜数週に急速に進む筋力低下', en: 'Weakness on both sides progressing over days to weeks',
         msg: { ja: 'Guillain-Barré症候群や急性の脊髄障害を除外します。呼吸・嚥下の評価を急いでください。', en: 'Rule out Guillain-Barré syndrome and acute myelopathy. Assess breathing and swallowing urgently.' },
         btn: { ja: 'GBS（STEP 0）を見る', en: 'See GBS (STEP 0)' }, go: () => selectTriage('gbs') },
-      { id: 'symmetric', ja: '左右対称で、足先から始まったしびれ', en: 'Symmetric numbness that started in the toes',
+      { id: 'symmetric', group: 'pattern', ja: '左右対称で、足先から始まったしびれ', en: 'Symmetric numbness that started in the toes',
         msg: { ja: '単一の根や神経より、長さ依存性の多発ニューロパチー（糖尿病・ビタミンB12欠乏・アルコールなど）を先に考えます。', en: 'Think first of a length-dependent polyneuropathy (diabetes, B12 deficiency, alcohol) rather than a single root or nerve.' },
-        btn: { ja: '多発ニューロパチーを見る', en: 'See polyneuropathy' }, go: () => selectTriage('polyneuropathy') }
+        btn: { ja: '多発ニューロパチーを見る', en: 'See polyneuropathy' }, go: () => selectTriage('polyneuropathy') },
+      { id: 'myo', group: 'pattern', ja: '左右対称で近位筋優位の筋力低下、感覚は正常', en: 'Symmetric, proximal-predominant weakness with normal sensation',
+        msg: { ja: '単一の根や神経より、筋疾患（多発筋炎・皮膚筋炎、甲状腺疾患や薬剤による筋障害など）や神経筋接合部の病気（重症筋無力症など）を考えます。血清CK、疲れやすさ・日内変動、眼瞼下垂や複視の有無を確かめます。', en: 'Think of muscle disease (polymyositis/dermatomyositis, thyroid or drug-induced myopathy) or neuromuscular junction disease (e.g., myasthenia gravis) rather than a single root or nerve. Check CK, fatigability and diurnal variation, ptosis and diplopia.' } },
+      { id: 'limb', group: 'pattern', ja: '皮膚分節にも神経の領域にも沿わない、腕全体・脚全体のしびれや脱力', en: 'Numbness or weakness of a whole limb that follows no dermatome or nerve territory',
+        msg: { ja: '中枢神経（脳・脊髄）の病変を考えます。突然起きたなら脳卒中としてSTEP 0へ。顔面に症状がなくても否定できません。', en: 'Consider a central (brain or cord) lesion. If it started suddenly, treat it as a stroke (STEP 0); the absence of facial symptoms does not rule it out.' },
+        btn: { ja: '脳卒中（STEP 0）を見る', en: 'See stroke (STEP 0)' }, go: () => selectTriage('stroke') },
+      { id: 'lhermitte', group: 'pattern', ja: '首を前に曲げると背中から手足へ電気が走る（Lhermitte徴候）', en: 'Electric shock down the back into the limbs on neck flexion (Lhermitte sign)',
+        msg: { ja: '頸髄の病変（頸椎症性脊髄症、多発性硬化症、ビタミンB12欠乏など）を示します。片腕に放散する神経根痛とは区別します。', en: 'Points to a cervical cord lesion (spondylotic myelopathy, multiple sclerosis, B12 deficiency). Distinguish it from radicular pain radiating into one arm.' },
+        btn: { ja: '脊髄障害のモードを見る', en: 'Open myelopathy mode' }, go: () => setMode('myelopathy') }
     ];
+
+    // 日常生活の困りごとから、確かめる所見に印をつける（自動入力はしない）
+    const LOC_COMPLAINTS = {
+      arm: [
+        { label: { ja: '高い所の物が取れない・腕が上がらない', en: 'Cannot reach a high shelf or lift the arm' },
+          area: { ja: '肩まわり・上腕の近位筋（C5・C6、腋窩神経・肩甲上神経・長胸神経、上神経幹）', en: 'Proximal arm muscles (C5–C6; axillary, suprascapular and long thoracic nerves; upper trunk)' },
+          check: ['a_abd', 'a_er', 'a_serr', 'a_rhomb', 'a_elbf', 'as_shoulder', 'r_biceps', 'a_spurling'],
+          note: { ja: '両腕とも上がりにくく感覚が正常なら、筋疾患や重症筋無力症も考えます（下の「近位筋優位」）。肩の痛みで動かせないだけ（腱板断裂・肩関節周囲炎）とも区別します。', en: 'If both arms are weak with normal sensation, also consider myopathy or myasthenia gravis (see the proximal-weakness pattern below). Distinguish it from movement limited by shoulder pain (rotator cuff tear, frozen shoulder).' } },
+        { label: { ja: 'ペットボトルのふたが開けにくい・箸やボタンが使いにくい', en: 'Hard to open a bottle cap, use chopsticks or do buttons' },
+          area: { ja: '手の筋（C8・T1、正中神経・尺骨神経、下神経幹）', en: 'Hand muscles (C8–T1; median and ulnar nerves; lower trunk)' },
+          check: ['a_apb', 'a_fdi', 'a_fdp2', 'a_fdp5', 'a_fext', 'as_thumb', 'as_mid', 'as_ulnar', 'as_medfa'],
+          note: { ja: '両手の細かい動作が下手になり、足もふらつくなら、頸椎症性脊髄症（いわゆる myelopathy hand）を考え、反射亢進がないか確かめます。', en: 'If both hands are clumsy and walking is unsteady, consider cervical spondylotic myelopathy ("myelopathy hand") and look for brisk reflexes.' } },
+        { label: { ja: '手首が垂れる・指が伸ばせない', en: 'Wrist drop or cannot straighten the fingers' },
+          area: { ja: '手首と指の伸筋（C7、橈骨神経・後骨間神経）', en: 'Wrist and finger extensors (C7; radial and posterior interosseous nerves)' },
+          check: ['a_wext', 'a_fext', 'a_br', 'a_elbe', 'a_pron', 'as_dorsrad', 'r_triceps', 'r_br'],
+          note: { ja: '腕枕や深酒のあとの朝に気づいたなら、上腕での橈骨神経の圧迫が典型です。', en: 'Noticed on waking after sleeping on the arm or heavy drinking: typical of radial nerve compression in the upper arm.' } },
+        { label: { ja: '指先がしびれて物を落とす', en: 'Numb fingertips, dropping things' },
+          area: { ja: '手の感覚（C6〜C8、正中神経・尺骨神経）', en: 'Hand sensation (C6–C8; median and ulnar nerves)' },
+          check: ['as_thumb', 'as_mid', 'as_ulnar', 'as_dorsrad', 'as_dorsuln', 'as_medfa', 'a_apb', 'a_fdi', 'a_tinel', 'a_tinel_elbow', 'a_spurling'],
+          note: { ja: '夜間や明け方にしびれで目が覚め、手を振ると楽になるなら手根管症候群が典型です。足先もしびれていれば多発ニューロパチーを先に考えます。', en: 'Waking at night with numbness relieved by shaking the hand is typical of carpal tunnel syndrome. If the toes are numb too, think of polyneuropathy first.' } }
+      ],
+      leg: [
+        { label: { ja: '椅子や洋式トイレから立ち上がりにくい・階段を上りにくい', en: 'Hard to rise from a chair or toilet, or to climb stairs' },
+          area: { ja: '下肢の近位筋（L2〜L4・S1、大腿神経・閉鎖神経）', en: 'Proximal leg muscles (L2–L4, S1; femoral and obturator nerves)' },
+          check: ['l_hipf', 'l_kneee', 'l_hipext', 'l_hipadd', 'l_hipabd', 'ls_antthigh', 'r_patellar'],
+          note: { ja: '両側で感覚が正常なら筋疾患を考えます（下の「近位筋優位」）。片側の膝折れなら大腿神経とL3・L4を比べます。', en: 'Bilateral weakness with normal sensation suggests myopathy (see the proximal-weakness pattern below). One-sided knee buckling: compare the femoral nerve with L3/L4.' } },
+        { label: { ja: 'スリッパが脱げる・つま先が引っかかってつまずく', en: 'Slippers fall off, toes catch and trip' },
+          area: { ja: '下肢の遠位筋（L4〜S1、総腓骨神経・坐骨神経）', en: 'Distal leg muscles (L4–S1; common peroneal and sciatic nerves)' },
+          check: ['l_dors', 'l_ehl', 'l_ev', 'l_inv', 'l_hipabd', 'ls_latleg', 'ls_web', 'r_achilles', 'l_slr'],
+          note: { ja: '両側で足先から上へ広がってきたなら、多発ニューロパチーを先に考えます。', en: 'If it is bilateral and spreading up from the toes, think of polyneuropathy first.' } },
+        { label: { ja: 'つま先立ちができない・蹴り出しが弱い', en: 'Cannot stand on tiptoe, weak push-off' },
+          area: { ja: '足の底屈筋（S1・S2、脛骨神経・坐骨神経）', en: 'Plantar flexors (S1–S2; tibial and sciatic nerves)' },
+          check: ['l_plant', 'l_ev', 'l_kneef', 'l_hipext', 'ls_sole', 'ls_latfoot', 'r_achilles', 'l_slr'],
+          note: { ja: '片足ずつ10回ほどつま先立ちを繰り返させると、軽い筋力低下も見つかります。', en: 'Repeated single-leg heel raises (about 10) reveal mild weakness.' } },
+        { label: { ja: '暗い所や目を閉じるとふらつく・階段を下りるのが怖い', en: 'Unsteady in the dark or with eyes closed, afraid to go downstairs' },
+          area: { ja: '深部感覚（後索・末梢神経）、または痙性（脊髄・脳）', en: 'Proprioception (dorsal columns, peripheral nerves) or spasticity (cord, brain)' },
+          check: ['ls_sole', 'r_achilles', 'r_patellar'],
+          note: { ja: '単一の根や神経より、後索障害（ビタミンB12欠乏など）、多発ニューロパチー、脊髄症を考えます。Romberg徴候と振動覚を確かめ、反射が亢進していれば上の「反射の亢進」にチェックします。', en: 'Think of dorsal column disease (e.g., B12 deficiency), polyneuropathy or myelopathy rather than a single root or nerve. Check the Romberg sign and vibration; if reflexes are brisk, tick "brisk reflexes" above.' },
+          btn: { ja: '後索障害のカードを見る', en: 'See dorsal column card' }, go: () => selectMyelopathy('posterior_column') }
+      ]
+    };
 
     const LOC_EXAMPLES = {
       arm: [
@@ -3540,7 +3611,7 @@
     };
 
     // 入力状態：値は 'n'（正常）・'x'（低下）・'h'（反射亢進）。未入力はキーなし
-    const LOC = { region: 'arm', f: {}, flags: {}, focus: null };
+    const LOC = { region: 'arm', f: {}, flags: {}, focus: null, complaint: null };
 
     // 同点のときの並び：よくある病態を先に、次に説明の範囲が狭い（余計な障害を予測しない）候補を先に
     const LOC_PRIOR = { cts: 3, cubital: 3, peroneal: 3, L5: 3, S1: 3, C6: 2, C7: 2, L4: 2, radial: 2, meralgia: 2, C5: 1, C8: 1, L3: 1, femoral: 1 };
@@ -3563,7 +3634,7 @@
           const e = c.p[id] || 0;
           if (e >= 1) { score += 2; explained.push(id); }
           else if (e > 0) { score += 1; explained.push(id); }
-          else { score -= 2; against.push({ id, why: 'x' }); }
+          else { score -= locFinding(id).kind === 't' ? 0.5 : 2; against.push({ id, why: 'x' }); }
         });
         nor.forEach(id => {
           const e = c.p[id] || 0;
@@ -3584,9 +3655,9 @@
         const vals = top.map(c => c.p[f.id] || 0);
         const spread = Math.max(...vals) - Math.min(...vals);
         return { f, spread, aff: top.filter(c => (c.p[f.id] || 0) >= 0.5), spared: top.filter(c => !(c.p[f.id] || 0)) };
-      }).filter(x => x.spread >= 1 && x.aff.length && x.spared.length)
-        .sort((a, b) => (b.aff.length === 1) - (a.aff.length === 1) || b.spread - a.spread)
-        .slice(0, 4);
+      }).filter(x => x.spread >= 0.5 && x.aff.length && x.spared.length)
+        .sort((a, b) => (b.spread + (b.aff.length === 1 ? 0.25 : 0)) - (a.spread + (a.aff.length === 1 ? 0.25 : 0)))
+        .slice(0, 5);
     }
 
     function locFocusCandidate(list) {
@@ -3599,16 +3670,23 @@
       const cur = LOC.f[f.id] || 'u';
       const opts = f.kind === 'r' ? ['u', 'n', 'x', 'h'] : ['u', 'n', 'x'];
       return opts.map(v => {
-        const label = v === 'x' ? L(LOC_TEXT.st[f.kind === 'm' ? 'w' : 's']) : L(LOC_TEXT.st[v]);
+        const label = f.kind === 't' && v !== 'u' ? L(LOC_TEXT.stT[v]) : v === 'x' ? L(LOC_TEXT.st[f.kind === 'm' ? 'w' : 's']) : L(LOC_TEXT.st[v]);
         return `<button class="loc-st loc-st-${v}${cur === v ? ' on' : ''}" aria-pressed="${cur === v}" onclick="locSet('${f.id}','${v}')">${label}</button>`;
       }).join('');
     }
 
     function renderLocPanel() {
       const region = LOC.region;
+      const cmpList = LOC_COMPLAINTS[region];
+      const cmp = LOC.complaint != null ? cmpList[LOC.complaint] : null;
+      const sug = new Set(cmp ? cmp.check : []);
       const sec = kind => LOC_FINDINGS.filter(f => f.region === region && f.kind === kind)
-        .map(f => `<div class="loc-row"><span class="loc-lbl">${L(f)}</span><span class="loc-seg">${locStateBtns(f)}</span></div>`).join('');
-      const flags = LOC_FLAGS.map(fl => `<label class="loc-flag"><input type="checkbox" ${LOC.flags[fl.id] ? 'checked' : ''} onchange="locFlag('${fl.id}', this.checked)"> ${L(fl)}</label>`).join('');
+        .map(f => `<div class="loc-row${sug.has(f.id) ? ' loc-suggest' : ''}"><span class="loc-lbl">${sug.has(f.id) ? '★ ' : ''}${L(f)}</span><span class="loc-seg">${locStateBtns(f)}</span></div>`).join('');
+      const flagRow = fl => `<label class="loc-flag${fl.group === 'pattern' ? ' pattern' : ''}"><input type="checkbox" ${LOC.flags[fl.id] ? 'checked' : ''} onchange="locFlag('${fl.id}', this.checked)"> ${L(fl)}</label>`;
+      const flags = LOC_FLAGS.filter(fl => fl.group === 'red').map(flagRow).join('');
+      const patterns = LOC_FLAGS.filter(fl => fl.group === 'pattern').map(flagRow).join('');
+      const cmpChips = cmpList.map((c, i) => `<button class="sub-pill${LOC.complaint === i ? ' active-teal' : ''}" aria-pressed="${LOC.complaint === i}" onclick="locComplaint(${i})">${L(c.label)}</button>`).join('');
+      const cmpBox = cmp ? `<div class="loc-cmp"><p><b>${L(LOC_TEXT.cmpArea)}${locColon()}</b>${L(cmp.area)}</p><p>${L(LOC_TEXT.cmpCheck)}</p><p class="loc-cmp-note">💡 ${L(cmp.note)}</p>${cmp.btn ? `<button class="small-btn" onclick="locComplaintGo()">${L(cmp.btn)} →</button>` : ''}</div>` : '';
       const ex = LOC_EXAMPLES[region].map((e, i) => `<button class="sub-pill" onclick="locExample(${i})">${L(e.label)}</button>`).join('');
       const { list } = locScore();
       const top = list[0];
@@ -3624,13 +3702,18 @@
         </div>
         <div class="loc-now">${L(LOC_TEXT.topNow)}${locColon()}<strong>${top ? locName(top.c) : '—'}</strong>
           <button class="loc-link" onclick="locScrollResults()">${L(LOC_TEXT.toResults)}</button></div>
+        <div class="loc-sec-title">${L(LOC_TEXT.complaints)}</div>
+        <div class="loc-examples">${cmpChips}</div>${cmpBox}
         <div class="loc-sec-title">${L(LOC_TEXT.examples)}</div>
         <div class="loc-examples">${ex}</div>
         <div class="loc-sec-title">${L(LOC_TEXT.flags)}</div>
         <div class="loc-flags">${flags}</div>
+        <div class="loc-sec-title">${L(LOC_TEXT.flagsPattern)}</div>
+        <div class="loc-flags">${patterns}</div>
         <div class="loc-sec-title">${L(LOC_TEXT.motor)}</div>${sec('m')}
         <div class="loc-sec-title">${L(LOC_TEXT.sensory)}</div>${sec('s')}
-        <div class="loc-sec-title">${L(LOC_TEXT.reflex)}</div>${sec('r')}`;
+        <div class="loc-sec-title">${L(LOC_TEXT.reflex)}</div>${sec('r')}
+        <div class="loc-sec-title">${L(LOC_TEXT.tests)}</div>${sec('t')}`;
     }
 
     // ---- 結果（人体図の下）----
@@ -3640,7 +3723,7 @@
       const flagOn = LOC_FLAGS.filter(fl => LOC.flags[fl.id] || (fl.id === 'umn' && Object.entries(LOC.f).some(([id, v]) => v === 'h' && locFinding(id).region === LOC.region)));
       let h = `<p class="xsec-title">${L(LOC_TEXT.resultsTitle)}</p><p class="xsec-orient">${L(LOC_TEXT.resultsSub)}</p>`;
       flagOn.forEach(fl => {
-        h += `<div class="loc-alert"><strong>⚠ ${L(fl)}</strong><p>${L(fl.msg)}</p><button class="action-btn" onclick="locFlagGo('${fl.id}')">${L(fl.btn)} →</button></div>`;
+        h += `<div class="loc-alert${fl.group === 'pattern' ? ' pattern' : ''}"><strong>${fl.group === 'pattern' ? '🧭' : '⚠'} ${L(fl)}</strong><p>${L(fl.msg)}</p>${fl.btn ? `<button class="action-btn" onclick="locFlagGo('${fl.id}')">${L(fl.btn)} →</button>` : ''}</div>`;
       });
       if (!abnCount) {
         h += `<p class="loc-empty">${L(LOC_TEXT.empty)}</p>`;
@@ -3710,8 +3793,10 @@
       LOC.focus = null;
       renderAll();
     }
-    function locRegion(r) { LOC.region = r; LOC.focus = null; renderAll(); }
-    function locReset() { LOC.f = {}; LOC.flags = {}; LOC.focus = null; renderAll(); }
+    function locRegion(r) { LOC.region = r; LOC.focus = null; LOC.complaint = null; renderAll(); }
+    function locReset() { LOC.f = {}; LOC.flags = {}; LOC.focus = null; LOC.complaint = null; renderAll(); }
+    function locComplaint(i) { LOC.complaint = LOC.complaint === i ? null : i; renderAll(); }
+    function locComplaintGo() { const c = LOC_COMPLAINTS[LOC.region][LOC.complaint]; if (c && c.go) c.go(); }
     function locFlag(id, on) { LOC.flags[id] = on; renderAll(); }
     function locFlagGo(id) { const fl = LOC_FLAGS.find(f => f.id === id); if (fl) fl.go(); }
     function locExample(i) {

@@ -54,9 +54,11 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
    - Tapping a disc selects the root that disc typically affects; tapping a root label selects that root. The lumbar herniation toggle keeps the disc fixed and switches the root: at L4/5, a posterolateral herniation typically affects L5, whereas a foraminal or far-lateral herniation typically affects L4.
    - For a thoracic sensory level, the spine view does not light a single vertebra. It shades the part of the cord where the lesion could be (at or above that segment, including the cervical cord), because cord segments lie higher than the vertebrae of the same number.
 5. **Localize from findings (🔎 Localize from findings)**
-   - Mark strength (about a dozen muscles per limb), sensation and tendon reflexes as normal or reduced, and the app ranks root, plexus and peripheral nerve candidates by fit. Normal findings help narrow the list too.
+   - Mark strength (about a dozen muscles per limb), sensation, tendon reflexes and provocative tests (Spurling, Tinel at the wrist and elbow, straight leg raise) as normal/reduced or negative/positive, and the app ranks root, plexus and peripheral nerve candidates by fit. Normal findings help narrow the list too.
    - Each candidate shows the findings it explains, the findings that do not fit and a tip for telling it apart, and the app lists the next findings that would separate the top candidates (e.g., foot inversion and hip abduction to separate L5 from peroneal palsy in foot drop).
    - One-tap examples such as "Foot drop: L5 or peroneal?". Checking a red flag (saddle sensory loss, brisk reflexes, etc.) shows a warning and where to go before the candidates.
+   - Start from an everyday complaint ("cannot reach a high shelf", "hard to open a bottle cap", "slippers fall off", "unsteady in the dark"): the app names the likely sites and marks the findings to check with ★ (nothing is entered automatically).
+   - Patterns that a single root or nerve does not explain are flagged too: symmetric proximal weakness with normal sensation (muscle or neuromuscular junction), whole-limb symptoms that follow no dermatome (central lesion), and the Lhermitte sign (cervical cord).
    - A simple teaching model that weights each finding as typical, possible or spared for each candidate.
 6. **Clinical cards**
    - Sensory area and key point, key muscles, reflexes, tests, pitfalls, a one-tap switch to the main differential diagnosis, and a card on conditions to consider if symptoms are bilateral at that level. Referred visceral pain warnings are shown where they matter (C4, C8/T1, thoracic roots, L1).
@@ -90,6 +92,9 @@ Tool descriptions are based on publicly available information reviewed in Decemb
 - Rupp R, Biering-Sørensen F, Burns SP, et al. International Standards for Neurological Classification of Spinal Cord Injury: Revised 2019. *Top Spinal Cord Inj Rehabil.* 2021;27(2):1–22.
 - Lee MWL, McPhee RW, Stringer MD. An evidence-based approach to human dermatomes. *Clin Anat.* 2008;21(5):363–373.
 - [NICE guideline NG127: Suspected neurological conditions — recognition and referral](https://www.nice.org.uk/guidance/ng127)
+- Nakajima H. *The Three-Minute Neurological Examination* (in Japanese). Sogo Igakusha; 2011. (Everyday complaints mapped to lesion sites; patterns of weakness.)
+- Goldberg S. *The Four-Minute Neurologic Exam.* MedMaster; 1984.
+- Goldberg S. *Clinical Neuroanatomy Made Ridiculously Simple.* 2nd ed. MedMaster.
 
 ---
 
