@@ -61,15 +61,21 @@ C1〜S1の26神経根とS2〜S5のサドル領域を扱い、単一の神経根�
 
 ---
 
-## 類似のツール
+## 類似・関連ツールとの違い
 
-目的の異なる関連ツールとして次のものがあります。
+一部の機能が重なる教育用ツールがあります。得意分野が異なるので、目的に応じて使い分けてください。
 
-- [Dermatomes（Codev Ltd、iOS）](https://apps.apple.com/us/app/id371093098)：前面・背面のデルマトームと皮神経の分布を拡大して見られる参照用の地図。
-- [Nerve Whiz（iOS）](https://apps.apple.com/nz/app/nerve-whiz/id380714187)：筋の一覧と、筋力低下のある筋から神経根・神経叢・末梢神経の候補を挙げる「Muscle Localizer」。
-- [ISNCSCI Algorithm（Praxis Spinal Cord Institute）](https://praxisinstitute.org/research-care/professional-resources/isncsci-algorithm/)、[EMSCI ISNCSCI calculator](https://ais.emsci.org)：ISNCSCIの診察結果から脊髄損傷のレベルと重症度を判定する計算ツール。
+| ツール | 主な内容 | このアプリとの違い |
+|---|---|---|
+| [Orthoverse — Dermatomes vs Peripheral Nerves](https://orthoverse.org/simulators/dermatome-map/)（Web・無料） | C2〜S4-5のデルマトームと末梢神経の感覚領域を同じ体表図で比べられるシミュレーター。ASIA感覚キーポイント、根か末梢神経かを当てる問題つき | 感覚分布の比較が中心で、根と神経を見比べる操作はこちらより直感的。椎間板高位・出口根と通過根の脊椎図、脊髄症候群の図示、Red Flagのトリアージ画面はない |
+| [Nerve Whiz](https://apps.apple.com/us/app/nerve-whiz/id380714187)（iOS・無料） | 筋力低下のある筋や感覚障害の部位から、神経根・神経叢・末梢神経の候補を挙げる局在アプリ。神経叢の経路図つき | 所見を入力して局在を絞り込む機能は、このアプリにない強み。脊髄症・椎間板病変・Red Flagは扱わない |
+| [Anatomy 3D: Clinical & Rehab](https://apps.apple.com/us/app/anatomy-3d-clinical-rehab/id6840547473)（iPhone・一部有料） | 3D人体モデルで神経根・神経・筋・反射・ASIAキーポイントを連動表示。根・神経叢・末梢神経の障害シミュレーションと、所見からの局在（有料版）を収録 | 3D解剖・筋・リハビリテーションまで広く扱う。このアプリはブラウザーで手早く局在とRed Flagを確かめることに絞っている |
+| [Dermatomes（Codev Ltd）](https://apps.apple.com/us/app/id371093098)（iOS） | 前面・背面のデルマトームと皮神経の分布を拡大して見られる参照用の地図 | 参照用の地図で、鑑別や脊椎図との連動はない |
+| [EMSCI ISNCSCI Calculator](https://calculator.emsci.org/)、[ISNCSCI Algorithm（Praxis Spinal Cord Institute）](https://praxisinstitute.org/research-care/professional-resources/isncsci-algorithm/)（Web） | ISNCSCIの診察結果（感覚・運動スコア、肛門・仙髄機能）から、神経学的高位、AIS、部分温存帯を判定する計算ツール | 脊髄損傷の正式な分類が目的。このアプリのISNCSCI感覚キーポイントは体表解剖を学ぶための参考表示で、AISの判定はしない |
 
-デルマトームの地図、出口根と通過根がわかる脊椎図、Red Flagのトリアージを1つの画面で連動させる無料のツールは、調べた範囲では見つかりませんでした。
+このアプリは、3D解剖アトラスやISNCSCIの分類ツールの代わりではありません。症状の場所から出発して、神経根・椎間板・脊髄・末梢神経・救急疾患までを一続きに考える流れを、1つの画面で学ぶための教材です。
+
+各ツールの内容は、2026年12月に確認した公開情報によります。機能・対応環境・料金は変わることがあります。
 
 ## 参考・関連シミュレーター
 - [動かしてわかる心電図 (ECG in Motion)](https://github.com/kariagepompadour/ecg-vector-projection)

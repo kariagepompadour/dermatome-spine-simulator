@@ -60,15 +60,21 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
 
 ---
 
-## Similar Tools
+## Similar and Complementary Tools
 
-Related tools with different purposes:
+Several educational tools overlap with parts of this project. Each has different strengths, so choose the one that fits your goal.
 
-- [Dermatomes (Codev Ltd, iOS)](https://apps.apple.com/us/app/id371093098): a zoomable reference map of anterior and posterior dermatomes and cutaneous nerve distributions.
-- [Nerve Whiz (iOS)](https://apps.apple.com/nz/app/nerve-whiz/id380714187): muscle charts and a "muscle localizer" that lists possible root, plexus or nerve localizations from weak muscles.
-- [ISNCSCI Algorithm (Praxis Spinal Cord Institute)](https://praxisinstitute.org/research-care/professional-resources/isncsci-algorithm/) and the [EMSCI ISNCSCI calculator](https://ais.emsci.org): calculators that classify spinal cord injury from ISNCSCI examination scores.
+| Tool | What it offers | Difference from this project |
+|---|---|---|
+| [Orthoverse — Dermatomes vs Peripheral Nerves](https://orthoverse.org/simulators/dermatome-map/) (web, free) | Compares C2–S4-5 dermatomes and peripheral nerve territories on the same body map, with ASIA sensory key points and root-or-nerve practice questions | Focused on sensory-map comparison, and its root-vs-nerve comparison is more direct than ours. No spine schematic with disc levels and exiting/traversing roots, no cord-syndrome diagrams, no red-flag triage screen |
+| [Nerve Whiz](https://apps.apple.com/us/app/nerve-whiz/id380714187) (iOS, free) | Suggests root, plexus or peripheral nerve localizations from weak muscles or areas of sensory loss, with plexus diagrams | Finding-based localization is a strength this project does not have. Does not cover myelopathy, disc lesions or red flags |
+| [Anatomy 3D: Clinical & Rehab](https://apps.apple.com/us/app/anatomy-3d-clinical-rehab/id6840547473) (iPhone, partly paid) | Links roots, nerves, muscles, reflexes and ASIA key points on a 3D model, with root/plexus/nerve lesion simulation and finding-based localization (Pro) | Covers 3D anatomy, muscles and rehabilitation broadly. This project focuses on quick browser-based localization and red-flag differentiation |
+| [Dermatomes (Codev Ltd)](https://apps.apple.com/us/app/id371093098) (iOS) | A zoomable reference map of anterior and posterior dermatomes and cutaneous nerve distributions | A reference map without differential diagnosis or a linked spine schematic |
+| [EMSCI ISNCSCI Calculator](https://calculator.emsci.org/), [ISNCSCI Algorithm (Praxis Spinal Cord Institute)](https://praxisinstitute.org/research-care/professional-resources/isncsci-algorithm/) (web) | Calculate neurological level, AIS grade and zones of partial preservation from ISNCSCI examination data (sensory and motor scores, anorectal findings) | Intended for formal spinal cord injury classification. The ISNCSCI sensory key points in this project are anatomical teaching references and do not produce an AIS grade |
 
-As far as we could find, there is no free tool that links a dermatome map, a spine schematic with exiting/traversing roots, and red-flag triage on one screen.
+This project is not a replacement for a 3D anatomy atlas or an ISNCSCI classification tool. It is a teaching app for one clinical reasoning flow on a single screen: start from where the symptoms are, then think through nerve roots, discs, the spinal cord, peripheral nerves and emergencies.
+
+Tool descriptions are based on publicly available information reviewed in December 2026. Features, platform support and pricing may change.
 
 ## Related Educational Tools
 - [ECG in Motion (動かしてわかる心電図)](https://github.com/kariagepompadour/ecg-vector-projection)
