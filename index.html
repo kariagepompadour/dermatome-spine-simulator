@@ -36,6 +36,22 @@
     a { color: inherit; }
 
     /* ===== STEP 0 ===== */
+    .step-tabs { max-width: 1640px; margin: 10px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .step-tab { display: flex; align-items: center; gap: 7px; justify-content: flex-start; text-align: left; padding: 9px 12px; min-height: 44px; border-radius: 10px 10px 0 0; border: 1px solid var(--border-light); border-bottom: none; background: var(--surface-alt); color: var(--text-muted); font-size: 13px; font-weight: 800; }
+    .step-tab .step-tab-text { min-width: 0; }
+    .step-tab .step-tab-now { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #e2e8f0; color: var(--text-muted); display: none; white-space: nowrap; }
+    .step-tab.showing .step-tab-now { display: inline; }
+    .step-tab-0.open { background: #0f172a; color: #f8fafc; border-color: #0f172a; }
+    .step-tab-0:not(.open) { border-color: #fecaca; color: #b91c1c; }
+    .step-tab-1.open { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .step-panel { max-width: 1640px; margin: 0 auto; padding: 8px 10px 10px; border-radius: 0 0 10px 10px; }
+    .step-panel-0 { background: #0f172a; color: #f8fafc; }
+    .step-panel-1 { background: #f0fdfa; border: 1px solid #99f6e4; border-top: none; }
+    .step-panel-1 .subbar { border-top-color: #99f6e4; }
+    .step-panel-desc { margin: 0 0 6px; font-size: 11.5px; color: #cbd5e1; }
+    .step-panel-desc.dark { color: var(--text-muted); }
+    .step-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+    @media (max-width: 640px) { .step-tab { font-size: 12px; padding: 8px 9px; gap: 5px; } .step-tab .step-tab-now { display: none !important; } .step-tab.showing::after { content: '●'; margin-left: auto; font-size: 10px; } .step-tab-0.showing::after { color: #f87171; } .step-tab-1.showing::after { color: #0f766e; } }
     .triage-bar { background: #0f172a; color: #f8fafc; padding: 8px 14px; }
     .triage-inner { max-width: 1640px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
     .triage-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
@@ -308,7 +324,6 @@
     .tooltip-s { color: #cbd5e1; font-size: 11px; margin-top: 2px; }
 
     @media (max-width: 640px) {
-      .triage-label .triage-desc { display: none; }
       .triage-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
       .triage-btn .lbl-long { display: none; }
       .triage-btn .lbl-short { display: inline; }
@@ -325,36 +340,6 @@
     <div id="tooltip-sub" class="tooltip-s"></div>
   </div>
 
-  <!-- STEP 0：外来トリアージ・緊急除外 -->
-  <div class="triage-bar">
-    <div class="triage-inner">
-      <div class="triage-label">
-        <span class="badge-step0" data-i18n="step0Badge"></span>
-        <span class="triage-desc" data-i18n="step0Desc"></span>
-      </div>
-      <div class="triage-btns">
-        <button id="triage-btn-stroke" class="triage-btn" onclick="selectTriage('stroke')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tStrokeL"></span><span class="lbl-short" data-i18n="tStrokeS"></span></button>
-        <button id="triage-btn-cauda_equina" class="triage-btn" onclick="selectTriage('cauda_equina')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tCaudaL"></span><span class="lbl-short" data-i18n="tCaudaS"></span></button>
-        <button id="triage-btn-chest" class="triage-btn" onclick="selectTriage('chest')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tChestL"></span><span class="lbl-short" data-i18n="tChestS"></span></button>
-        <button id="triage-btn-acute_cord" class="triage-btn" onclick="selectTriage('acute_cord')"><span class="dot dot-amber"></span><span class="lbl-long" data-i18n="tCordL"></span><span class="lbl-short" data-i18n="tCordS"></span></button>
-        <button id="triage-btn-gbs" class="triage-btn" onclick="selectTriage('gbs')"><span class="dot dot-amber"></span><span class="lbl-long" data-i18n="tGbsL"></span><span class="lbl-short" data-i18n="tGbsS"></span></button>
-        <button id="triage-btn-polyneuropathy" class="triage-btn" onclick="selectTriage('polyneuropathy')"><span class="dot dot-sky"></span><span class="lbl-long" data-i18n="tPolyL"></span><span class="lbl-short" data-i18n="tPolyS"></span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 0 直下：緊急行動（スクロールせずに読める位置） -->
-  <div id="step0-alert" class="step0-alert hidden" role="alert">
-    <div class="step0-alert-inner">
-      <div class="step0-alert-main">
-        <p id="step0-alert-title" class="step0-alert-title"></p>
-        <p id="step0-alert-text" class="step0-alert-text"></p>
-        <div id="step0-alert-actions" class="step0-alert-actions"></div>
-      </div>
-      <div id="step0-alert-figure" class="alert-figure hidden"></div>
-    </div>
-  </div>
-
   <header class="app-header">
     <div class="header-inner">
       <div>
@@ -367,9 +352,27 @@
         <a id="feedback-link" class="link-btn feedback" target="_blank" rel="noopener" onclick="return openFeedbackForm(event)" data-i18n="feedback"></a>
       </div>
     </div>
-    <div class="header-inner" style="margin-top:8px;">
-      <div class="step1-wrap">
-      <span class="step-label"><span class="badge-step badge-step1">STEP 1</span><span data-i18n="step1Desc"></span></span>
+    <nav class="step-tabs" aria-label="steps">
+      <button id="step-tab-0" class="step-tab step-tab-0" onclick="openStep(0)" aria-controls="step-panel-0">
+        <span class="badge-step0">STEP 0</span><span class="step-tab-text" data-i18n="step0Tab"></span><span class="step-tab-now" data-i18n="stepNow"></span>
+      </button>
+      <button id="step-tab-1" class="step-tab step-tab-1" onclick="openStep(1)" aria-controls="step-panel-1">
+        <span class="badge-step badge-step1">STEP 1</span><span class="step-tab-text" data-i18n="step1Desc"></span><span class="step-tab-now" data-i18n="stepNow"></span>
+      </button>
+    </nav>
+    <div id="step-panel-0" class="step-panel step-panel-0">
+      <p class="step-panel-desc" data-i18n="step0Desc"></p>
+      <div class="triage-btns">
+        <button id="triage-btn-stroke" class="triage-btn" onclick="selectTriage('stroke')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tStrokeL"></span><span class="lbl-short" data-i18n="tStrokeS"></span></button>
+        <button id="triage-btn-cauda_equina" class="triage-btn" onclick="selectTriage('cauda_equina')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tCaudaL"></span><span class="lbl-short" data-i18n="tCaudaS"></span></button>
+        <button id="triage-btn-chest" class="triage-btn" onclick="selectTriage('chest')"><span class="dot dot-red"></span><span class="lbl-long" data-i18n="tChestL"></span><span class="lbl-short" data-i18n="tChestS"></span></button>
+        <button id="triage-btn-acute_cord" class="triage-btn" onclick="selectTriage('acute_cord')"><span class="dot dot-amber"></span><span class="lbl-long" data-i18n="tCordL"></span><span class="lbl-short" data-i18n="tCordS"></span></button>
+        <button id="triage-btn-gbs" class="triage-btn" onclick="selectTriage('gbs')"><span class="dot dot-amber"></span><span class="lbl-long" data-i18n="tGbsL"></span><span class="lbl-short" data-i18n="tGbsS"></span></button>
+        <button id="triage-btn-polyneuropathy" class="triage-btn" onclick="selectTriage('polyneuropathy')"><span class="dot dot-sky"></span><span class="lbl-long" data-i18n="tPolyL"></span><span class="lbl-short" data-i18n="tPolyS"></span></button>
+      </div>
+    </div>
+    <div id="step-panel-1" class="step-panel step-panel-1 hidden">
+      <p class="step-panel-desc dark" data-i18n="step1Hint"></p>
       <div class="mode-tabs" aria-label="mode">
         <button id="mode-radiculopathy" class="mode-tab" onclick="setMode('radiculopathy')" data-i18n="modeRad"></button>
         <button id="mode-myelopathy" class="mode-tab" onclick="setMode('myelopathy')" data-i18n="modeMye"></button>
@@ -377,20 +380,6 @@
         <button id="mode-combined" class="mode-tab" onclick="setMode('combined')" data-i18n="modeCmb"></button>
         <button id="mode-localizer" class="mode-tab" onclick="setMode('localizer')"><span aria-hidden="true">🔎 </span><span data-i18n="modeLoc"></span></button>
       </div>
-      </div>
-      <div class="controls-group">
-        <div class="seg-group" aria-label="side">
-          <button id="side-btn-right" class="seg-btn" onclick="setLaterality('right')" data-i18n="sideRight"></button>
-          <button id="side-btn-left" class="seg-btn" onclick="setLaterality('left')" data-i18n="sideLeft"></button>
-          <button id="side-btn-both" class="seg-btn" onclick="setLaterality('both')" data-i18n="sideBoth"></button>
-        </div>
-        <span id="side-note" class="side-note"></span>
-        <button id="toggle-isncsci-btn" onclick="toggleIsncsci()" aria-pressed="true"></button>
-        <button id="toggle-labels-btn" onclick="toggleLabels()" aria-pressed="true"></button>
-        <button onclick="resetSelection()" data-i18n="reset"></button>
-      </div>
-    </div>
-
     <div id="myelopathy-subbar" class="subbar hidden">
       <strong data-i18n="subMye"></strong>
       <button id="myelo-btn-C3_4_cord" class="sub-pill" onclick="selectMyelopathy('C3_4_cord')" data-i18n="myC34"></button>
@@ -433,7 +422,21 @@
       <button id="cmb-btn-mononeuritis" class="sub-pill" onclick="selectCombined('mononeuritis')" data-i18n="cMono"></button>
       <button id="cmb-btn-shunt_ischemia" class="sub-pill" onclick="selectCombined('shunt_ischemia')" data-i18n="cShunt"></button>
     </div>
+    </div>
   </header>
+
+  <!-- STEP 0 直下：緊急行動（スクロールせずに読める位置） -->
+  <div id="step0-alert" class="step0-alert hidden" role="alert">
+    <div class="step0-alert-inner">
+      <div class="step0-alert-main">
+        <p id="step0-alert-title" class="step0-alert-title"></p>
+        <p id="step0-alert-text" class="step0-alert-text"></p>
+        <div id="step0-alert-actions" class="step0-alert-actions"></div>
+      </div>
+      <div id="step0-alert-figure" class="alert-figure hidden"></div>
+    </div>
+  </div>
+
 
   <div id="status-banner" class="status-banner hidden">
     <div class="status-banner-inner">
@@ -447,6 +450,17 @@
 
   <div class="step-strip">
     <span class="step-label"><span class="badge-step badge-step2">STEP 2</span><span data-i18n="step2Desc"></span></span>
+      <div class="controls-group">
+        <div class="seg-group" aria-label="side">
+          <button id="side-btn-right" class="seg-btn" onclick="setLaterality('right')" data-i18n="sideRight"></button>
+          <button id="side-btn-left" class="seg-btn" onclick="setLaterality('left')" data-i18n="sideLeft"></button>
+          <button id="side-btn-both" class="seg-btn" onclick="setLaterality('both')" data-i18n="sideBoth"></button>
+        </div>
+        <span id="side-note" class="side-note"></span>
+        <button id="toggle-isncsci-btn" onclick="toggleIsncsci()" aria-pressed="true"></button>
+        <button id="toggle-labels-btn" onclick="toggleLabels()" aria-pressed="true"></button>
+        <button onclick="resetSelection()" data-i18n="reset"></button>
+      </div>
   </div>
 
   <main class="main-grid" style="padding-top:8px;">
@@ -2000,10 +2014,13 @@
     I18N.ja.modeLoc = '所見から候補を出す';
     I18N.en.modeLoc = 'Localize from findings';
 
+    Object.assign(I18N.ja, { step0Tab: '救急を除外', stepNow: '表示中', step1Hint: 'グループを選ぶと、その中の病態が下に出てきます。' });
+    Object.assign(I18N.en, { step0Tab: 'Rule out emergencies', stepNow: 'Showing', step1Hint: 'Pick a group to see the conditions in it.' });
+
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-14b';
+    const APP_VERSION = 'v2026-12-14c';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
@@ -2052,7 +2069,8 @@
       bodyView: 'both',
       showLabels: true,
       showIsncsci: true,
-      pendingBannerAction: null
+      pendingBannerAction: null,
+      uiStep: 0
     };
 
     const t = key => {
@@ -2513,8 +2531,27 @@
       renderAll();
     }
 
+    // STEP 0 / STEP 1 のタブ：開くだけで、表示中の病態は変えない
+    function openStep(n) { state.uiStep = n; updateStepUI(); }
+    function displayStep() {
+      if (state.mode === 'triage') return 0;
+      if (state.mode === 'myelopathy' && state.selectedMyelopathy === 'cauda_equina' && state.uiStep === 0) return 0;
+      return 1;
+    }
+    function updateStepUI() {
+      const shown = displayStep();
+      [0, 1].forEach(n => {
+        const tab = $(`step-tab-${n}`);
+        tab.classList.toggle('open', state.uiStep === n);
+        tab.classList.toggle('showing', shown === n);
+        tab.setAttribute('aria-expanded', String(state.uiStep === n));
+        $(`step-panel-${n}`).classList.toggle('hidden', state.uiStep !== n);
+      });
+    }
+
     function setMode(m) {
       hideBanner();
+      state.uiStep = 1;
       state.mode = m;
       if (m === 'myelopathy') scrollSpineForMyelopathy(state.selectedMyelopathy);
       if (m === 'radiculopathy') scrollSpineTo(state.selectedRoot);
@@ -2523,7 +2560,8 @@
 
     function selectTriage(id) {
       hideBanner();
-      if (id === 'cauda_equina') { selectMyelopathy('cauda_equina'); return; }
+      state.uiStep = 0;
+      if (id === 'cauda_equina') { selectMyelopathy('cauda_equina', true); return; }
       state.mode = 'triage';
       state.selectedTriage = id;
       if (id === 'acute_cord') scrollSpineTo('cervical');
@@ -2535,6 +2573,7 @@
 
     function selectRoot(root) {
       hideBanner();
+      state.uiStep = 1;
       state.mode = 'radiculopathy';
       state.selectedRoot = root;
       scrollSpineTo(root);
@@ -2552,8 +2591,9 @@
       else scrollSpineTo('cervical');
     }
 
-    function selectMyelopathy(id) {
+    function selectMyelopathy(id, fromTriage) {
       hideBanner();
+      state.uiStep = fromTriage ? 0 : 1;
       state.mode = 'myelopathy';
       state.selectedMyelopathy = id;
       scrollSpineForMyelopathy(id);
@@ -2564,6 +2604,7 @@
 
     function selectPeripheral(pid) {
       hideBanner();
+      state.uiStep = 1;
       state.mode = 'peripheral';
       state.selectedPeripheral = pid;
       if (pid === 'occipital' && state.bodyView === 'front') showBanner(t('bannerOccipital'), t('showBack'), () => setBodyView('back'));
@@ -2573,6 +2614,7 @@
 
     function selectCombined(id) {
       hideBanner();
+      state.uiStep = 1;
       state.mode = 'combined';
       state.selectedCombined = id;
       renderAll();
@@ -2661,7 +2703,7 @@
       Object.assign(state, {
         mode: 'radiculopathy', side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' }, lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
         selectedRoot: 'C6', selectedMyelopathy: 'C5_6_cord', selectedPeripheral: 'cts', selectedCombined: 'double_crush',
-        selectedTriage: 'stroke', strokeVariant: 'full', hern: 'pl', showLabels: true, showIsncsci: true
+        selectedTriage: 'stroke', strokeVariant: 'full', hern: 'pl', showLabels: true, showIsncsci: true, uiStep: 0
       });
       setBodyView(window.innerWidth < 640 ? 'front' : 'both');
       applyToggles();
@@ -3063,6 +3105,7 @@
       document.querySelectorAll('.root-pill').forEach(p => p.setAttribute('aria-pressed', 'false'));
       if (state.mode === 'radiculopathy') $(`pill-${state.selectedRoot}`).setAttribute('aria-pressed', 'true');
       if (state.mode === 'myelopathy' && state.selectedMyelopathy === 'cauda_equina') $('pill-S2_5').setAttribute('aria-pressed', 'true');
+      updateStepUI();
     }
 
     function renderAll() {

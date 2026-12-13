@@ -38,7 +38,7 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
 
 1. **STEP 0: emergencies first**
    - Six entry points: sudden focal symptoms (stroke/TIA — also without facial involvement), cauda equina syndrome, sudden chest/back/epigastric pain (ACS, aortic dissection, PE), acute or rapidly progressive myelopathy, rapidly progressive polyneuropathy (GBS etc.), and chronic glove-and-stocking polyneuropathy.
-   - The immediate action ("activate the stroke pathway", "immediate emergency assessment and MRI", "12-lead ECG") is shown directly under the bar. The stroke card can switch between three examples: face + arm + leg, a sudden numb/weak hand without facial symptoms, and cheiro-oral syndrome.
+   - The immediate action ("activate the stroke pathway", "immediate emergency assessment and MRI", "12-lead ECG") is shown directly under the STEP tabs, whichever tab is open. STEP 0 (rule out emergencies) and STEP 1 (choose the likely lesion site) are tabs; STEP 0 is open when the app starts. The stroke card can switch between three examples: face + arm + leg, a sudden numb/weak hand without facial symptoms, and cheiro-oral syndrome.
 2. **Four modes**
    - Radiculopathy (C1–S1, right / left / both).
    - Myelopathy and cauda equina: C3/4, C5/6–6/7, sensory levels T4/T6/T10, cauda equina, plus traumatic central cord syndrome, syringomyelia, Brown-Séquard, anterior spinal artery syndrome, dorsal column syndrome (e.g., B12 deficiency) and conus medullaris. Partial cord syndromes are colored by modality (pain/temperature vs vibration/position), and a cord cross-section schematic shows which tracts are involved.
