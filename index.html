@@ -77,6 +77,11 @@
     .link-btn.feedback { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
     .lang-btn { background: #0f766e; color: #fff; border-color: #115e59; }
     .lang-btn:hover { background: #115e59; }
+    .badge-step { color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .badge-step1 { background: #0f766e; } .badge-step2 { background: #4338ca; }
+    .step-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--text); }
+    .step1-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .step-strip { max-width: 1640px; margin: 0 auto; padding: 10px 14px 0; }
     .mode-tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border-light); }
     .mode-tab { border: none; background: transparent; color: var(--text-muted); padding: 6px 10px; border-radius: 7px; font-size: 12px; }
     .mode-tab.active-rad { background: var(--surface); color: #be123c; box-shadow: var(--shadow); }
@@ -316,11 +321,14 @@
       </div>
     </div>
     <div class="header-inner" style="margin-top:8px;">
+      <div class="step1-wrap">
+      <span class="step-label"><span class="badge-step badge-step1">STEP 1</span><span data-i18n="step1Desc"></span></span>
       <div class="mode-tabs" aria-label="mode">
         <button id="mode-radiculopathy" class="mode-tab" onclick="setMode('radiculopathy')" data-i18n="modeRad"></button>
         <button id="mode-myelopathy" class="mode-tab" onclick="setMode('myelopathy')" data-i18n="modeMye"></button>
         <button id="mode-peripheral" class="mode-tab" onclick="setMode('peripheral')" data-i18n="modePer"></button>
         <button id="mode-combined" class="mode-tab" onclick="setMode('combined')" data-i18n="modeCmb"></button>
+      </div>
       </div>
       <div class="controls-group">
         <div class="seg-group" aria-label="side">
@@ -389,7 +397,11 @@
     </div>
   </div>
 
-  <main class="main-grid">
+  <div class="step-strip">
+    <span class="step-label"><span class="badge-step badge-step2">STEP 2</span><span data-i18n="step2Desc"></span></span>
+  </div>
+
+  <main class="main-grid" style="padding-top:8px;">
     <!-- 体表デルマトーム -->
     <section class="card col-body">
       <div class="card-header">
@@ -1921,10 +1933,22 @@
       fixSpelling(BILATERAL_EXCEPTIONS);
     })();
 
+    // STEP 0 → 1 → 2 の流れ（モードの番号は手順と紛れるので外す）
+    Object.assign(I18N.ja, {
+      step1Desc: '障害部位の候補を選ぶ',
+      step2Desc: '体表・脊椎・所見で確かめる',
+      modeRad: '神経根症', modeMye: '脊髄症・感覚境界・馬尾', modePer: '末梢神経・局所障害', modeCmb: '合併・紛らわしい例'
+    });
+    Object.assign(I18N.en, {
+      step1Desc: 'Choose the likely lesion site',
+      step2Desc: 'Check it on the body map, spine and findings',
+      modeRad: 'Radiculopathy', modeMye: 'Myelopathy / sensory level / cauda', modePer: 'Peripheral / focal', modeCmb: 'Combined & look-alikes'
+    });
+
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-13b';
+    const APP_VERSION = 'v2026-12-13c';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
