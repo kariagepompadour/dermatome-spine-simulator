@@ -10,7 +10,7 @@
 
 日本語版: [README.ja.md](README.ja.md)
 
-An interactive, browser-based teaching tool that links **the spine, the nerve roots and the skin**. Tap a dermatome, a root button or a level on the spine schematic (or, in radiculopathy mode, an ISNCSCI sensory key point), and all three views update together with the key sensory area, key muscles, reflexes, tests, red flags and look-alike conditions.
+An interactive, browser-based teaching tool that links **the spine, the nerve roots and the skin**. Even without a diagnosis, tap where it hurts or feels numb on the body map to see possible causes and the urgent conditions to rule out first. When looking up a diagnosis, tap a dermatome, a root button or a level on the spine schematic (or, in radiculopathy mode, an ISNCSCI sensory key point), and all three views update together with the key sensory area, key muscles, reflexes, tests, red flags and look-alike conditions.
 
 It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and lets you compare single-root radiculopathy, myelopathy with a sensory level, cauda equina syndrome, peripheral entrapment and combined cases on one screen. A **STEP 0** bar at the top lists the emergencies to rule out before using the local map (stroke/TIA, cauda equina, sudden chest/back pain, acute myelopathy, rapidly progressive polyneuropathy), and shows what to do immediately, right under the bar.
 
@@ -39,27 +39,31 @@ It covers all 26 nerve roots from C1 to S1 plus the S2–S5 saddle area, and let
 1. **STEP 0: emergencies first**
    - Six entry points: sudden focal symptoms (stroke/TIA — also without facial involvement), cauda equina syndrome, sudden chest/back/epigastric pain (ACS, aortic dissection, PE), acute or rapidly progressive myelopathy, rapidly progressive polyneuropathy (GBS etc.), and chronic glove-and-stocking polyneuropathy.
    - The immediate action ("activate the stroke pathway", "immediate emergency assessment and MRI", "12-lead ECG") is shown directly under the STEP tabs, whichever tab is open. STEP 0 (rule out emergencies) and STEP 1 (choose the likely lesion site) are tabs; STEP 0 is open when the app starts. The stroke card can switch between three examples: face + arm + leg, a sudden numb/weak hand without facial symptoms, and cheiro-oral syndrome.
-2. **Four modes**
-   - Radiculopathy (C1–S1, right / left / both).
-   - Myelopathy and cauda equina: C3/4, C5/6–6/7, sensory levels T4/T6/T10, cauda equina, plus traumatic central cord syndrome, syringomyelia, Brown-Séquard, anterior spinal artery syndrome, dorsal column syndrome (e.g., B12 deficiency) and conus medullaris. Partial cord syndromes are colored by modality (pain/temperature vs vibration/position), and a cord cross-section schematic shows which tracts are involved.
-   - Peripheral and focal lesions: carpal tunnel, cubital tunnel, Guyon’s canal, radial nerve palsy, lower brachial plexus (thoracic outlet, Pancoast), neuralgic amyotrophy, femoral neuropathy, common peroneal, tarsal tunnel, meralgia paresthetica, greater occipital neuralgia, ACNES, herpes zoster, iliohypogastric/ilioinguinal.
-   - Combined and look-alike cases: cervical radiculopathy + carpal tunnel, diabetic neuropathy + lumbar stenosis, diabetic lumbosacral radiculoplexus neuropathy, neurogenic vs vascular claudication, mononeuritis multiplex, and access-limb ischemia in dialysis patients (steal syndrome, ischemic monomelic neuropathy).
-   - Each mode remembers its own side setting; cases that are bilateral or have a defined side lock the side buttons.
-3. **Body map built on the ISNCSCI key points**
-   - Front and back figures with C2–S5, including the S2 strip on the posterior thigh and the S3–S5 saddle area. Green dots mark the ISNCSCI sensory key points; in radiculopathy mode, tapping a dot selects that segment (other modes suggest related conditions).
-   - The sensory key points are provided as an educational reference based on ISNCSCI. This simulator does not perform a formal ISNCSCI examination, assign an AIS grade, or establish a diagnosis of radiculopathy.
-   - Insets for the hand (palmar), the foot (dorsum and sole) and the saddle area, which light up with the selection (e.g. the sole for tarsal tunnel, the perineum for cauda equina).
-4. **Spine schematic with exiting and traversing roots**
-   - Vertebrae, discs and foramina are drawn in order, with each root at the level where it leaves the canal (C1–C7 above their vertebra, C8 at C7/T1, T1–L5 below their vertebra).
-   - Tapping a disc selects the root that disc typically affects; tapping a root label selects that root. The lumbar herniation toggle keeps the disc fixed and switches the root: at L4/5, a posterolateral herniation typically affects L5, whereas a foraminal or far-lateral herniation typically affects L4.
-   - For a thoracic sensory level, the spine view does not light a single vertebra. It shades the part of the cord where the lesion could be (at or above that segment, including the cervical cord), because cord segments lie higher than the vertebrae of the same number.
-5. **Localize from findings (🔎 Localize from findings)**
+2. **STEP 1: not sure of the diagnosis (🔍 start from symptoms)**
+   - **The first screen is just this:** STEP 0 (rule out emergencies) and "Tap where it hurts or feels numb" on the body map. No diagnosis needed to start.
+   - Tapping a place lists what can cause symptoms there, grouped as "rule out first (urgent)", "root and nerve candidates", "think of another cause when…" and "also consider joints, muscles and tendons". For example, the thumb brings up carpal tunnel and C6; the chest brings up ACS and aortic dissection first, then thoracic roots and herpes zoster; the calf adds a deep vein thrombosis warning.
+   - In this mode the body map is plain, without dermatome colors or labels. After a tap, only the top candidate's area is shaded and named in words (e.g., "sensory area of the median nerve (carpal tunnel)"); "Show on map" switches the shaded area so you can compare its shape with the numbness. The spine schematic stays hidden until you pick a root candidate with "Show on map", and then it shows the level conditionally ("if the cause is this root"), because the dermatome name and the level of the spinal problem do not always match.
+   - Limb places are entered as numbness (reduced sensation), and you can tap as many as you like. Tapping both sides points to polyneuropathy or a cord lesion first. Adding findings below narrows the candidates.
    - Mark strength (about a dozen muscles per limb), sensation, tendon reflexes and provocative tests (Spurling, Tinel at the wrist and elbow, straight leg raise) as normal/reduced or negative/positive, and the app ranks root, plexus and peripheral nerve candidates by fit. Normal findings help narrow the list too.
    - Each candidate shows the findings it explains, the findings that do not fit and a tip for telling it apart, and the app lists the next findings that would separate the top candidates (e.g., foot inversion and hip abduction to separate L5 from peroneal palsy in foot drop).
    - One-tap examples such as "Foot drop: L5 or peroneal?". Checking a red flag (saddle sensory loss, brisk reflexes, etc.) shows a warning and where to go before the candidates.
    - Start from an everyday complaint ("cannot reach a high shelf", "hard to open a bottle cap", "slippers fall off", "unsteady in the dark"): the app names the likely sites and marks the findings to check with ★ (nothing is entered automatically).
    - Patterns that a single root or nerve does not explain are flagged too: symmetric proximal weakness with normal sensation (muscle or neuromuscular junction), whole-limb symptoms that follow no dermatome (central lesion), and the Lhermitte sign (cervical cord).
    - A simple teaching model that weights each finding as typical, possible or spared for each candidate.
+3. **STEP 1: look up by diagnosis (📖 four groups)**
+   - Radiculopathy (C1–S1, right / left / both).
+   - Myelopathy and cauda equina: C3/4, C5/6–6/7, sensory levels T4/T6/T10, cauda equina, plus traumatic central cord syndrome, syringomyelia, Brown-Séquard, anterior spinal artery syndrome, dorsal column syndrome (e.g., B12 deficiency) and conus medullaris. Partial cord syndromes are colored by modality (pain/temperature vs vibration/position), and a cord cross-section schematic shows which tracts are involved.
+   - Peripheral and focal lesions: carpal tunnel, cubital tunnel, Guyon’s canal, radial nerve palsy, lower brachial plexus (thoracic outlet, Pancoast), neuralgic amyotrophy, femoral neuropathy, common peroneal, tarsal tunnel, meralgia paresthetica, greater occipital neuralgia, ACNES, herpes zoster, iliohypogastric/ilioinguinal.
+   - Combined and look-alike cases: cervical radiculopathy + carpal tunnel, diabetic neuropathy + lumbar stenosis, diabetic lumbosacral radiculoplexus neuropathy, neurogenic vs vascular claudication, mononeuritis multiplex, and access-limb ischemia in dialysis patients (steal syndrome, ischemic monomelic neuropathy).
+   - Each mode remembers its own side setting; cases that are bilateral or have a defined side lock the side buttons.
+4. **Body map built on the ISNCSCI key points**
+   - Front and back figures with C2–S5, including the S2 strip on the posterior thigh and the S3–S5 saddle area. Green dots mark the ISNCSCI sensory key points; in radiculopathy mode, tapping a dot selects that segment (other modes suggest related conditions). In symptom mode the dots are hidden and the map is used for tapping places.
+   - The sensory key points are provided as an educational reference based on ISNCSCI. This simulator does not perform a formal ISNCSCI examination, assign an AIS grade, or establish a diagnosis of radiculopathy.
+   - Insets for the hand (palmar), the foot (dorsum and sole) and the saddle area, which light up with the selection (e.g. the sole for tarsal tunnel, the perineum for cauda equina).
+5. **Spine schematic with exiting and traversing roots**
+   - Vertebrae, discs and foramina are drawn in order, with each root at the level where it leaves the canal (C1–C7 above their vertebra, C8 at C7/T1, T1–L5 below their vertebra).
+   - Tapping a disc selects the root that disc typically affects; tapping a root label selects that root. The lumbar herniation toggle keeps the disc fixed and switches the root: at L4/5, a posterolateral herniation typically affects L5, whereas a foraminal or far-lateral herniation typically affects L4.
+   - For a thoracic sensory level, the spine view does not light a single vertebra. It shades the part of the cord where the lesion could be (at or above that segment, including the cervical cord), because cord segments lie higher than the vertebrae of the same number.
 6. **Clinical cards**
    - Sensory area and key point, key muscles, reflexes, tests, pitfalls, a one-tap switch to the main differential diagnosis, and a card on conditions to consider if symptoms are bilateral at that level. Referred visceral pain warnings are shown where they matter (C4, C8/T1, thoracic roots, L1).
 7. **Bilingual interface (`JP / EN`)**

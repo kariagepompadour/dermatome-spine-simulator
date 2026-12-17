@@ -208,6 +208,47 @@
     .loc-st.on.loc-st-n { background: #0f766e; color: #fff; }
     .loc-st.on.loc-st-x { background: #dc2626; color: #fff; }
     .loc-st.on.loc-st-h { background: #7c2d12; color: #fff; }
+    .entry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .entry-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #99f6e4; background: #fff; color: var(--text); font-size: 13px; font-weight: 800; text-align: left; }
+    .entry-btn.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+    #dis-area { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #99f6e4; }
+    .sym-steps { font-size: 12px; color: var(--text-muted); margin: 2px 0 6px; line-height: 1.6; }
+    .sym-prompt { border: 2px dashed #0f766e; background: #f0fdfa; border-radius: 12px; padding: 14px 14px; text-align: center; }
+    .sym-prompt-main { font-size: 15px; font-weight: 800; color: #0f766e; margin: 0 0 4px; }
+    .sym-prompt-sub { font-size: 12px; color: var(--text-muted); margin: 0; }
+    .sym-place { margin: 8px 0 4px; border: 1px solid #fecaca; background: #fff7f7; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
+    .sym-place-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .sym-note { font-size: 11.5px; color: var(--text-muted); margin: 4px 0 0; line-height: 1.5; }
+    .sym-group { margin: 8px 0; border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+    .sym-group ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .sym-group li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; line-height: 1.5; }
+    .sym-btns { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+    .sym-g-title { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; }
+    .sym-urgent { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+    .sym-nerve { background: #f8fafc; border: 1px solid var(--border-light); }
+    .sym-central { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .sym-msk { background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; }
+    #loc-results:has(.sym-prompt) { padding: 6px; }
+    body.sym-mode .derm-zone:not(.is-on) { fill: #e8edf3 !important; stroke: #e8edf3 !important; }
+    body.sym-mode .schema-label, body.sym-mode .rl, body.sym-mode .inset-btn { display: none; }
+    body.sym-mode .dim .derm-zone:not(.is-on) { opacity: 1; }
+    .sym-map-caption { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: #4c1d95; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 5px 8px; }
+    .sym-map-caption span { color: var(--text-muted); font-weight: 400; }
+    .sym-spine-note { display: none; }
+    body.sym-mode .sym-spine-note { display: block; margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: #7c2d12; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 7px 10px; }
+    body.sym-mode:not(.sym-spine-on) .col-spine { display: none; }
+    @media (min-width: 1280px) { body.sym-mode:not(.sym-spine-on) .main-grid { grid-template-columns: 4.6fr 4fr; } }
+    .loc-plain { margin: 3px 0 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+    .body-head-sym { display: none; }
+    body.sym-mode .body-head-normal { display: none; }
+    body.sym-mode .body-head-sym { display: block; }
+    .sym-hint-main { margin: 0; font-size: 15px; font-weight: 800; color: #0f766e; }
+    .sym-hint-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--text-muted); }
+    body.sym-mode #body-svg-wrapper .isncsci-pt { display: none; }
+    body.sym-mode .step-strip #side-btn-right, body.sym-mode .step-strip #side-btn-left, body.sym-mode .step-strip #side-btn-both,
+    body.sym-mode .step-strip .seg-group[aria-label="side"], body.sym-mode #side-note, body.sym-mode #toggle-isncsci-btn, body.sym-mode #toggle-labels-btn { display: none; }
+    body.sym-mode #body-svg-wrapper { cursor: crosshair; }
+    body.sym-mode .hide-in-sym { display: none; }
     .loc-suggest { background: #fefce8; }
     .loc-suggest .loc-lbl { font-weight: 700; }
     .loc-cmp { margin-top: 6px; border: 1px solid #99f6e4; background: #f0fdfa; border-radius: 8px; padding: 7px 10px; font-size: 11.8px; line-height: 1.55; }
@@ -372,13 +413,17 @@
       </div>
     </div>
     <div id="step-panel-1" class="step-panel step-panel-1 hidden">
+      <div class="entry-row">
+        <button id="entry-sym" class="entry-btn" onclick="setEntry('sym')"><span aria-hidden="true">🔍</span><span data-i18n="entrySym"></span></button>
+        <button id="entry-dis" class="entry-btn" onclick="setEntry('dis')"><span aria-hidden="true">📖</span><span data-i18n="entryDis"></span></button>
+      </div>
+      <div id="dis-area" class="hidden">
       <p class="step-panel-desc dark" data-i18n="step1Hint"></p>
       <div class="mode-tabs" aria-label="mode">
         <button id="mode-radiculopathy" class="mode-tab" onclick="setMode('radiculopathy')" data-i18n="modeRad"></button>
         <button id="mode-myelopathy" class="mode-tab" onclick="setMode('myelopathy')" data-i18n="modeMye"></button>
         <button id="mode-peripheral" class="mode-tab" onclick="setMode('peripheral')" data-i18n="modePer"></button>
         <button id="mode-combined" class="mode-tab" onclick="setMode('combined')" data-i18n="modeCmb"></button>
-        <button id="mode-localizer" class="mode-tab" onclick="setMode('localizer')"><span aria-hidden="true">🔎 </span><span data-i18n="modeLoc"></span></button>
       </div>
     <div id="myelopathy-subbar" class="subbar hidden">
       <strong data-i18n="subMye"></strong>
@@ -422,6 +467,7 @@
       <button id="cmb-btn-mononeuritis" class="sub-pill" onclick="selectCombined('mononeuritis')" data-i18n="cMono"></button>
       <button id="cmb-btn-shunt_ischemia" class="sub-pill" onclick="selectCombined('shunt_ischemia')" data-i18n="cShunt"></button>
     </div>
+      </div>
     </div>
   </header>
 
@@ -467,9 +513,14 @@
     <!-- 体表デルマトーム -->
     <section class="card col-body">
       <div class="card-header">
-        <div>
+        <div class="body-head-normal">
           <h2 class="card-title"><span class="dot dot-teal"></span><span data-i18n="bodyTitle"></span></h2>
           <p class="card-sub" data-i18n="bodySub"></p>
+        </div>
+        <div class="body-head-sym">
+          <p class="sym-hint-main" data-i18n="symHint"></p>
+          <p class="sym-hint-sub" data-i18n="symHintSub"></p>
+          <p id="sym-map-caption" class="sym-map-caption hidden"></p>
         </div>
         <div class="seg-group" aria-label="view">
           <button id="view-both-btn" class="seg-btn" onclick="setBodyView('both')" data-i18n="viewBoth"></button>
@@ -495,7 +546,7 @@
         <span><i class="sw sw-all"></i><span data-i18n="legendAll"></span></span>
       </div>
 
-      <p class="card-sub" style="margin-top:6px;" data-i18n="isncsciNote"></p>
+      <p class="card-sub hide-in-sym" style="margin-top:6px;" data-i18n="isncsciNote"></p>
 
       <div id="summary-strip" class="summary-strip" aria-live="polite">
         <div class="summary-top">
@@ -585,6 +636,7 @@
 
     <!-- 脊椎シェーマ -->
     <section class="card col-spine">
+      <p id="sym-spine-note" class="sym-spine-note"></p>
       <div class="card-header">
         <div>
           <h2 class="card-title"><span class="dot dot-red"></span><span data-i18n="spineTitle"></span></h2>
@@ -2017,10 +2069,16 @@
     Object.assign(I18N.ja, { step0Tab: '救急を除外', stepNow: '表示中', step1Hint: 'グループを選ぶと、その中の病態が下に出てきます。' });
     Object.assign(I18N.en, { step0Tab: 'Rule out emergencies', stepNow: 'Showing', step1Hint: 'Pick a group to see the conditions in it.' });
 
+    Object.assign(I18N.ja, { entrySym: '病名がわからない（症状から探す）', entryDis: '病名から調べる' });
+    Object.assign(I18N.en, { entrySym: 'Not sure of the diagnosis (start from symptoms)', entryDis: 'Look up by diagnosis' });
+
+    Object.assign(I18N.ja, { symHint: '👆 痛い・しびれる場所をタップ', symHintSub: 'いくつ押してもかまいません。手・足・指は下の拡大図でも押せます。' });
+    Object.assign(I18N.en, { symHint: '👆 Tap where it hurts or feels numb', symHintSub: 'Tap as many places as you like. Hands, feet and fingers can also be tapped in the close-ups below.' });
+
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-14c';
+    const APP_VERSION = 'v2026-12-17b';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
@@ -2056,7 +2114,8 @@
 
     let state = {
       lang: 'ja',
-      mode: 'radiculopathy',
+      mode: 'localizer',
+      lastDisMode: 'radiculopathy',
       side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
       lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
       selectedRoot: 'C6',
@@ -2186,7 +2245,7 @@
         <ellipse cx="96" cy="88" rx="8" ry="13" fill="none" stroke="#475569" stroke-dasharray="2 2" pointer-events="none" />
         <g font-size="6.5" font-weight="800" text-anchor="middle" pointer-events="none" fill="#1e293b">
           <text x="43" y="90">${t('handThenar')}</text><text x="96" y="114">${t('handHypo')}</text>
-          <text x="40" y="12">C6</text><text x="60" y="6">C7</text><text x="90" y="24">C8</text>
+          <text class="rl" x="40" y="12">C6</text><text class="rl" x="60" y="6">C7</text><text class="rl" x="90" y="24">C8</text>
           <text x="12" y="108">${t('handThumb')}</text>
         </g>
         ${btn(4, 128, 74, t('btnCts'), "selectPeripheral('cts')", '#7c3aed')}
@@ -2224,8 +2283,8 @@
         </g>
         <ellipse cx="123" cy="110" rx="22" ry="12" fill="none" stroke="#475569" stroke-dasharray="2 2" pointer-events="none" />
         <g font-size="7" font-weight="800" text-anchor="middle" pointer-events="none" fill="#1e293b">
-          <text x="16" y="82">L4</text><text x="37" y="82">L5</text><text x="58" y="82">S1</text>
-          <text x="131" y="74">L5</text><text x="108" y="74">S1</text><text x="146" y="74" font-size="6">L4</text>
+          <text class="rl" x="16" y="82">L4</text><text class="rl" x="37" y="82">L5</text><text class="rl" x="58" y="82">S1</text>
+          <text class="rl" x="131" y="74">L5</text><text class="rl" x="108" y="74">S1</text><text class="rl" x="146" y="74" font-size="6">L4</text>
           <text x="123" y="113" font-size="6.5">${t('footHeel')}</text>
           <text x="37" y="12">${t('footDorsum')}</text><text x="123" y="12">${t('footSole')}</text>
         </g>
@@ -2455,6 +2514,7 @@
       svgEl.addEventListener('pointerleave', hideTooltip);
       svgEl.addEventListener('click', e => {
         if (e.target.closest('.inset-btn')) return;
+        if (state.mode === 'localizer') { hideTooltip(); symTap(e, svgEl); return; }
         const el = e.target.closest('[data-root],[data-periph]');
         if (!el) return;
         hideTooltip();
@@ -2539,6 +2599,13 @@
       return 1;
     }
     function updateStepUI() {
+      if (['radiculopathy', 'myelopathy', 'peripheral', 'combined'].includes(state.mode)) state.lastDisMode = state.mode;
+      const sym = state.mode === 'localizer';
+      $('entry-sym').classList.toggle('active', sym);
+      $('entry-dis').classList.toggle('active', !sym && state.mode !== 'triage');
+      $('entry-sym').setAttribute('aria-pressed', String(sym));
+      $('entry-dis').setAttribute('aria-pressed', String(!sym && state.mode !== 'triage'));
+      $('dis-area').classList.toggle('hidden', sym || state.mode === 'triage');
       const shown = displayStep();
       [0, 1].forEach(n => {
         const tab = $(`step-tab-${n}`);
@@ -2701,10 +2768,11 @@
     function resetSelection() {
       hideBanner();
       Object.assign(state, {
-        mode: 'radiculopathy', side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' }, lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
+        mode: 'localizer', lastDisMode: 'radiculopathy', side: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' }, lastUni: { radiculopathy: 'right', peripheral: 'right', stroke: 'right', localizer: 'right' },
         selectedRoot: 'C6', selectedMyelopathy: 'C5_6_cord', selectedPeripheral: 'cts', selectedCombined: 'double_crush',
         selectedTriage: 'stroke', strokeVariant: 'full', hern: 'pl', showLabels: true, showIsncsci: true, uiStep: 0
       });
+      Object.assign(LOC, { region: 'arm', f: {}, flags: {}, focus: null, complaint: null, place: null, marks: [], expanded: false });
       setBodyView(window.innerWidth < 640 ? 'front' : 'both');
       applyToggles();
       scrollSpineTo('cervical');
@@ -3080,7 +3148,7 @@
         const on = (state.mode === 'triage' && state.selectedTriage === id) || (id === 'cauda_equina' && state.mode === 'myelopathy' && state.selectedMyelopathy === 'cauda_equina');
         $(`triage-btn-${id}`).className = on ? `triage-btn ${cls}` : 'triage-btn';
       });
-      const tabCls = { radiculopathy: 'active-rad', myelopathy: 'active-mye', peripheral: 'active-per', combined: 'active-cmb', localizer: 'active-loc' };
+      const tabCls = { radiculopathy: 'active-rad', myelopathy: 'active-mye', peripheral: 'active-per', combined: 'active-cmb' };
       Object.entries(tabCls).forEach(([m, cls]) => { $(`mode-${m}`).className = state.mode === m ? `mode-tab ${cls}` : 'mode-tab'; });
 
       const ctx = sideCtx();
@@ -3118,6 +3186,7 @@
       else if (m === 'combined') highlightCombined(state.selectedCombined);
       else if (m === 'triage') highlightTriage(state.selectedTriage);
       const isLoc = m === 'localizer';
+      document.body.classList.toggle('sym-mode', isLoc);
       $('detail-panel').classList.toggle('hidden', isLoc);
       $('loc-panel').classList.toggle('hidden', !isLoc);
       $('loc-results').classList.toggle('hidden', !isLoc);
@@ -3654,7 +3723,7 @@
     };
 
     // 入力状態：値は 'n'（正常）・'x'（低下）・'h'（反射亢進）。未入力はキーなし
-    const LOC = { region: 'arm', f: {}, flags: {}, focus: null, complaint: null };
+    const LOC = { region: 'arm', f: {}, flags: {}, focus: null, complaint: null, place: null, marks: [], expanded: false };
 
     // 同点のときの並び：よくある病態を先に、次に説明の範囲が狭い（余計な障害を予測しない）候補を先に
     const LOC_PRIOR = { cts: 3, cubital: 3, peroneal: 3, L5: 3, S1: 3, C6: 2, C7: 2, L4: 2, radial: 2, meralgia: 2, C5: 1, C8: 1, L3: 1, femoral: 1 };
@@ -3733,8 +3802,18 @@
       const ex = LOC_EXAMPLES[region].map((e, i) => `<button class="sub-pill" onclick="locExample(${i})">${L(e.label)}</button>`).join('');
       const { list } = locScore();
       const top = list[0];
-      $('loc-panel-body').innerHTML = `
-        <h2 class="detail-title" style="margin-top:0;">${L(LOC_TEXT.title)}</h2>
+      const head = `<h2 class="detail-title" style="margin-top:0;">${L(SYM_TEXT.title)}</h2>
+        <p class="sym-steps">${L(SYM_TEXT.steps)}</p>`;
+      if (!LOC.expanded && !LOC.place && !Object.keys(LOC.f).length) {
+        $('loc-panel-body').innerHTML = `${head}
+          <div class="loc-sec-title">${L(LOC_TEXT.complaints)}</div>
+          <div class="loc-examples">${cmpChips}</div>
+          <button class="small-btn" style="margin-top:12px;" onclick="LOC.expanded=true;renderAll();">${L(SYM_TEXT.showInputs)} ▾</button>`;
+        return;
+      }
+      const axial = LOC.place && SYM_AREAS[LOC.place.area].region === 'axial';
+      $('loc-panel-body').innerHTML = `${head}
+        ${axial ? `<p class="sym-note" style="margin:6px 0;">${L(SYM_TEXT.axialNote)}</p>` : ''}
         <p class="card-sub" style="margin:2px 0 8px;">${L(LOC_TEXT.intro)}</p>
         <div class="loc-top">
           <div class="seg-group">
@@ -3764,22 +3843,21 @@
       const box = $('loc-results');
       const { abnCount, list } = locScore();
       const flagOn = LOC_FLAGS.filter(fl => LOC.flags[fl.id] || (fl.id === 'umn' && Object.entries(LOC.f).some(([id, v]) => v === 'h' && locFinding(id).region === LOC.region)));
-      let h = `<p class="xsec-title">${L(LOC_TEXT.resultsTitle)}</p><p class="xsec-orient">${L(LOC_TEXT.resultsSub)}</p>`;
+      const sp = symResultsParts();
+      let h = sp.empty ? '' : `<p class="xsec-title">${L(LOC.place ? SYM_TEXT.resultsTitle : LOC_TEXT.resultsTitle)}</p>`;
+      h += sp.top;
       flagOn.forEach(fl => {
         h += `<div class="loc-alert${fl.group === 'pattern' ? ' pattern' : ''}"><strong>${fl.group === 'pattern' ? '🧭' : '⚠'} ${L(fl)}</strong><p>${L(fl.msg)}</p>${fl.btn ? `<button class="action-btn" onclick="locFlagGo('${fl.id}')">${L(fl.btn)} →</button>` : ''}</div>`;
       });
-      if (!abnCount) {
+      if (sp.empty || (sp.axial && !abnCount)) {
+        // 案内だけ（場所未選択）／体幹などは候補一覧のみ
+      } else if (!abnCount) {
         h += `<p class="loc-empty">${L(LOC_TEXT.empty)}</p>`;
       } else if (!list.length) {
         h += `<p class="loc-empty">${L(LOC_TEXT.none)}</p>`;
       } else {
         const focus = locFocusCandidate(list);
         const maxScore = abnCount * 2;
-        const next = locNextTests(list);
-        if (next.length) {
-          h += `<div class="loc-next"><p class="loc-sec-title" style="margin-top:0;border-top:none;padding-top:0;">${L(LOC_TEXT.nextTitle)}</p><ul>` + next.map(x =>
-            `<li><b>${L(x.f)}</b> — ${L(LOC_TEXT.nextAff)}${locColon()}${x.aff.map(locName).join(locSep())} ／ ${L(LOC_TEXT.nextSpared)}${locColon()}${x.spared.map(locName).join(locSep())}</li>`).join('') + '</ul></div>';
-        }
         h += '<ol class="loc-list">' + list.slice(0, 5).map((r, i) => {
           const c = r.c;
           const pct = Math.max(4, Math.min(100, Math.round(r.score / maxScore * 100)));
@@ -3792,42 +3870,59 @@
               <span class="loc-rank">${i + 1}</span>
               <span class="loc-kind loc-kind-${c.kind}">${kind}</span>
               <strong class="loc-name">${locName(c)}</strong>
-              <span class="loc-fit">${L(LOC_TEXT.fit(n, abnCount))}</span>
+              ${abnCount > 1 ? `<span class="loc-fit">${L(LOC_TEXT.fit(n, abnCount))}</span>` : ''}
             </div>
+            ${SYM_PLAIN[c.id] ? `<p class="loc-plain">${L(SYM_PLAIN[c.id])}</p>` : ''}
             <div class="loc-bar"><span style="width:${pct}%"></span></div>
-            <p class="loc-detail"><b>${L(LOC_TEXT.explained)}${locColon()}</b>${expl}</p>
+            ${abnCount > 1 ? `<p class="loc-detail"><b>${L(LOC_TEXT.explained)}${locColon()}</b>${expl}</p>` : ''}
             ${ag ? `<p class="loc-detail loc-against"><b>${L(LOC_TEXT.against)}${locColon()}</b>${ag}</p>` : ''}
             <p class="loc-detail loc-hint">💡 ${L(c.hint)}</p>
             <div class="loc-actions">
               <button class="small-btn" onclick="locFocus('${c.id}')">${L(LOC_TEXT.show)}</button>
               ${c.link ? `<button class="small-btn" onclick="locOpen('${c.id}')">${L(LOC_TEXT.card)}</button>` : ''}
+              ${c.kind === 'root' && LOC.focus === c.id ? `<button class="small-btn" onclick="document.querySelector('.col-spine').scrollIntoView({block:'start',behavior:'smooth'})">${L(SYM_TEXT.spineBtn)}</button>` : ''}
             </div>
           </li>`;
         }).join('') + '</ol>';
+        const next = locNextTests(list);
+        if (next.length) {
+          h += `<div class="loc-next"><p class="loc-sec-title" style="margin-top:0;border-top:none;padding-top:0;">${L(LOC_TEXT.nextTitle)}</p><ul>` + next.slice(0, 3).map(x =>
+            `<li><b>${L(x.f)}</b> — ${L(LOC_TEXT.nextAff)}${locColon()}${x.aff.map(locName).join(locSep())} ／ ${L(LOC_TEXT.nextSpared)}${locColon()}${x.spared.map(locName).join(locSep())}</li>`).join('') + '</ul></div>';
+        }
+        if (LOC.place) h += `<button class="action-btn" style="margin-top:8px;" onclick="document.getElementById('loc-panel').scrollIntoView({block:'start',behavior:'smooth'})">${L(SYM_TEXT.narrow)} ↓</button>`;
         if (focus && focus.show) h += `<p class="xsec-orient">${locName(focus)} ${L(LOC_TEXT.noMap)}</p>`;
       }
+      h += sp.bottom;
+      if (!sp.empty) h += `<p class="xsec-orient" style="margin-top:8px;">${L(LOC_TEXT.resultsSub)}</p>`;
       box.innerHTML = h;
+      box.classList.toggle('hidden', !!sp.empty && !flagOn.length);
     }
 
     function highlightLocalizer() {
       const { list } = locScore();
       const c = locFocusCandidate(list);
+      symSpineState(null);
+      symMapCaption(c);
       if (!c) return;
       const side = getSide();
-      if (c.kind === 'root') { highlightRadiculopathy(c.id); return; }
+      if (c.kind === 'root') {
+        // タップしただけでは脊椎図を光らせない。「図で見る」で選んだときだけ、条件つきで示す
+        if (LOC.focus === c.id) { highlightRadiculopathy(c.id); symSpineState(c.id); }
+        else zonesOf(c.id, [side]).forEach(el => mark(el, 'derm-active'));
+        return;
+      }
       if (c.show && c.show.roots) {
         c.show.roots.forEach(r => zonesOf(r, [side]).forEach(el => mark(el, 'derm-active-myelopathy-soft')));
-        if (c.kind === 'plexus') c.show.roots.forEach(r => highlightSpineRoot(r, { rootOnly: true }));
         return;
       }
       if (c.link && c.link.type === 'peripheral') highlightPeripheral(c.link.id);
-      if (c.id === 'lower_trunk') ['C8', 'T1'].forEach(r => highlightSpineRoot(r, { rootOnly: true }));
     }
 
     function renderLocalizer() {
       renderLocPanel();
       renderLocResults();
       highlightLocalizer();
+      drawTapMarks();
     }
 
     // ---- 操作 ----
@@ -3836,9 +3931,9 @@
       LOC.focus = null;
       renderAll();
     }
-    function locRegion(r) { LOC.region = r; LOC.focus = null; LOC.complaint = null; renderAll(); }
-    function locReset() { LOC.f = {}; LOC.flags = {}; LOC.focus = null; LOC.complaint = null; renderAll(); }
-    function locComplaint(i) { LOC.complaint = LOC.complaint === i ? null : i; renderAll(); }
+    function locRegion(r) { LOC.region = r; LOC.focus = null; LOC.complaint = null; LOC.expanded = true; renderAll(); }
+    function locReset() { LOC.f = {}; LOC.flags = {}; LOC.focus = null; LOC.complaint = null; LOC.place = null; LOC.marks = []; renderAll(); }
+    function locComplaint(i) { LOC.complaint = LOC.complaint === i ? null : i; LOC.expanded = true; renderAll(); }
     function locComplaintGo() { const c = LOC_COMPLAINTS[LOC.region][LOC.complaint]; if (c && c.go) c.go(); }
     function locFlag(id, on) { LOC.flags[id] = on; renderAll(); }
     function locFlagGo(id) { const fl = LOC_FLAGS.find(f => f.id === id); if (fl) fl.go(); }
@@ -3846,6 +3941,7 @@
       const ex = LOC_EXAMPLES[LOC.region][i];
       LOC_FINDINGS.filter(f => f.region === LOC.region).forEach(f => { delete LOC.f[f.id]; });
       Object.assign(LOC.f, ex.f);
+      LOC.place = null; LOC.marks = []; LOC.expanded = true;
       LOC.focus = null;
       renderAll();
     }
@@ -3859,6 +3955,361 @@
       jumpTo(c.link);
     }
     function locScrollResults() { $('loc-results').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+
+    // =========================================================================
+    // 症状から探す：人体図をタップした場所から候補を出す（病名を知らない人の入口）
+    // 手足のしびれは「所見から候補を出す」の感覚所見として入れ、同じ順位づけを使う。
+    // 体幹・首・殿部などは、急ぐ病気・根・神経・関節や筋の痛みを場所ごとに並べる。
+    // =========================================================================
+    const SYM_TEXT = {
+      entrySym: { ja: '病名がわからない（症状から探す）', en: 'Not sure of the diagnosis (start from symptoms)' },
+      entryDis: { ja: '病名から調べる', en: 'Look up by diagnosis' },
+      title: { ja: '症状から探す', en: 'Start from symptoms' },
+      resultsTitle: { ja: 'この場所に症状を出しうる原因', en: 'What can cause symptoms here' },
+      steps: { ja: '① 人体図の痛い・しびれる場所をタップ（いくつでも）　② 候補を見る　③ 必要なら所見で絞り込む', en: '1. Tap where it hurts or feels numb (as many places as you like)  2. See the candidates  3. Narrow down with findings if needed' },
+      prompt: { ja: '👆 痛い・しびれる場所を、人体図でタップしてください', en: '👆 Tap where it hurts or feels numb on the body map' },
+      promptSub: { ja: '手・足・指は下の拡大図でもタップできます。場所の代わりに「困りごと」から始めることもできます（右、スマホでは下）。', en: 'Hands, feet and fingers can also be tapped in the close-ups below. You can also start from a complaint instead (right, or below on phones).' },
+      place: { ja: 'タップした場所', en: 'Tapped place' },
+      right: { ja: '右', en: 'right' },
+      left: { ja: '左', en: 'left' },
+      both: { ja: '左右両側', en: 'both sides' },
+      painNote: { ja: '手足の場所は「感覚低下（しびれ）」として入れました。痛みだけで感覚は正常なら、所見の入力欄で「正常」に直してください。もう一度タップすると取り消せます。', en: 'Limb places are entered as "reduced sensation (numbness)". If there is pain but sensation is normal, change it to "Normal" in the findings panel. Tap again to remove.' },
+      gUrgent: { ja: 'まず除外する急ぐ病気', en: 'Rule out first (urgent)' },
+      gNerve: { ja: '神経根・神経の候補', en: 'Root and nerve candidates' },
+      gCentral: { ja: 'こんなときは別の原因を考える', en: 'Think of another cause when…' },
+      gMsk: { ja: '関節・筋・腱の痛みも考える', en: 'Also consider joints, muscles and tendons' },
+      card: { ja: 'カードを開く →', en: 'Open card →' },
+      clear: { ja: 'タップを取り消す', en: 'Clear taps' },
+      narrow: { ja: '所見を入れて絞り込む', en: 'Narrow down with findings' },
+      showInputs: { ja: '所見を自分で入力する', en: 'Enter findings myself' },
+      spineBtn: { ja: '背骨の高さを見る ↓', en: 'See the spinal level ↓' },
+      capRoot: n => ({ ja: `塗った範囲：${n}の皮膚の担当範囲（皮膚分節）`, en: `Shaded: skin area served by the ${n} (dermatome)` }),
+      capNerve: n => ({ ja: `塗った範囲：${n}の感覚の範囲`, en: `Shaded: sensory area of the ${n}` }),
+      capSoft: n => ({ ja: `${n}：感覚の範囲の図がないため、関係する神経根の範囲を薄く表示`, en: `${n}: no sensory map, so the related roots are shaded faintly` }),
+      capHint: { ja: '候補の「図で見る」で、塗る範囲を切り替えられます。しびれの広がりと形が合うかを比べてください。', en: 'Use "Show on map" on each candidate to switch the shaded area, and compare its shape with where the numbness is.' },
+      spineNote: r => ({ ja: `もし原因が${r}神経根なら、背骨ではこの高さが関係します（模式）。皮膚の分節の名前と、病気のある背骨の高さは、同じ番号になるとは限りません（例：L5神経根はL4/5の椎間板ヘルニアで障害されやすい）。`, en: `If the cause is the ${r} root, this is the spinal level involved (schematic). The dermatome name and the level of the spinal problem do not always share a number (e.g., the L5 root is usually compressed by an L4/5 disc herniation).` }),
+      axialNote: { ja: '体幹・首・殿部は、筋力の所見で根や神経を区別しにくい場所です。左の一覧（スマホでは上）から、急ぐ病気とカードを確かめてください。', en: 'Trunk, neck and buttock symptoms are hard to localize by strength testing. Check the urgent causes and cards in the list (left, or above on phones).' }
+    };
+
+    // 場所の定義：region（arm/leg/axial）と、対応する感覚所見（あれば）
+    const SYM_AREAS = {
+      neck: { region: 'axial', label: { ja: '首', en: 'Neck' } },
+      occiput: { region: 'axial', label: { ja: '後頭部', en: 'Back of the head' } },
+      shouldertop: { region: 'axial', label: { ja: '肩の上・首の付け根', en: 'Top of the shoulder' } },
+      chest: { region: 'axial', label: { ja: '胸', en: 'Chest' } },
+      abdomen: { region: 'axial', label: { ja: 'おなか', en: 'Abdomen' } },
+      back_thoracic: { region: 'axial', label: { ja: '背中', en: 'Upper or mid back' } },
+      lowback: { region: 'axial', label: { ja: '腰', en: 'Low back' } },
+      saddle: { region: 'axial', label: { ja: 'お尻の中央・会陰部（サドル領域）', en: 'Saddle area' } },
+      groin: { region: 'leg', label: { ja: '鼠径部（脚の付け根）', en: 'Groin' } },
+      buttock: { region: 'leg', label: { ja: 'お尻', en: 'Buttock' } },
+      postthigh: { region: 'leg', label: { ja: '太ももの裏', en: 'Back of the thigh' } },
+      calf: { region: 'leg', label: { ja: 'ふくらはぎ', en: 'Calf' } },
+      latthigh: { region: 'leg', finding: 'ls_latthigh' },
+      antthigh: { region: 'leg', finding: 'ls_antthigh' },
+      knee: { region: 'leg', finding: 'ls_antthigh', label: { ja: '膝の内側', en: 'Medial knee' } },
+      medleg: { region: 'leg', finding: 'ls_medleg' },
+      latleg: { region: 'leg', finding: 'ls_latleg' },
+      dorsfoot: { region: 'leg', finding: 'ls_latleg', label: { ja: '足の甲', en: 'Top of the foot' } },
+      web: { region: 'leg', finding: 'ls_web' },
+      latfoot: { region: 'leg', finding: 'ls_latfoot' },
+      sole: { region: 'leg', finding: 'ls_sole' },
+      latarm: { region: 'arm', finding: 'as_shoulder' },
+      forearm_lat: { region: 'arm', finding: 'as_latfa' },
+      forearm: { region: 'arm', label: { ja: '前腕', en: 'Forearm' } },
+      thumb: { region: 'arm', finding: 'as_thumb' },
+      fingers: { region: 'arm', finding: 'as_mid' },
+      ulnarhand: { region: 'arm', finding: 'as_ulnar' },
+      dorsrad: { region: 'arm', finding: 'as_dorsrad' },
+      dorsuln: { region: 'arm', finding: 'as_dorsuln' },
+      medfa: { region: 'arm', finding: 'as_medfa' },
+      medarm: { region: 'arm', label: { ja: '上腕の内側', en: 'Medial upper arm' } }
+    };
+
+    const symHasRootCard = r => !!(CLINICAL_DATA.roots && CLINICAL_DATA.roots[r]);
+    const symRootItem = r => symHasRootCard(r)
+      ? { g: 'nerve', t: { ja: `${r}神経根（この場所の皮膚分節）`, en: `${r} root (dermatome of this place)` }, go: () => selectRoot(r) } : null;
+    const symMsk = (ja, en) => ({ g: 'msk', t: { ja, en } });
+    const SYM_HAND_CENTRAL = [
+      { g: 'central', t: { ja: '左右の両手なら、頸椎症性脊髄症や多発ニューロパチーも考える', en: 'Both hands: also consider cervical myelopathy or polyneuropathy' },
+        btns: [{ l: { ja: '頸髄症', en: 'Cervical myelopathy' }, go: () => selectMyelopathy('C5_6_cord') }, { l: { ja: '多発ニューロパチー', en: 'Polyneuropathy' }, go: () => selectTriage('polyneuropathy') }] },
+      { g: 'central', t: { ja: '手と口の周りが同時に突然しびれたら、手口感覚症候群（脳卒中）', en: 'Sudden numbness of the hand and around the mouth together: cheiro-oral syndrome (stroke)' },
+        go: () => { selectTriage('stroke'); setStrokeVariant('cheiro'); } }
+    ];
+    const SYM_FOOT_CENTRAL = [
+      { g: 'central', t: { ja: '左右の両足の先から始まったなら、多発ニューロパチーを先に考える', en: 'Started in the toes of both feet: think of polyneuropathy first' }, go: () => selectTriage('polyneuropathy') }
+    ];
+    const SYM_URGENT_NECK = { g: 'urgent', t: { ja: '突然の激しい首や後頭部の痛みは、椎骨動脈解離やくも膜下出血を考えて救急へ', en: 'Sudden severe neck or occipital pain: consider vertebral artery dissection or subarachnoid hemorrhage and send to the emergency department' } };
+    const SYM_URGENT_CHEST = { g: 'urgent', t: { ja: '急性冠症候群・大動脈解離・肺塞栓をまず除外', en: 'Rule out acute coronary syndrome, aortic dissection and pulmonary embolism first' }, go: () => selectTriage('chest') };
+    const SYM_URGENT_SADDLE = { g: 'urgent', t: { ja: 'サドル領域のしびれや新しい排尿・排便の障害があれば、馬尾症候群として緊急MRIへ', en: 'Saddle numbness or new bladder/bowel problems: treat as cauda equina syndrome and arrange urgent MRI' }, go: () => selectTriage('cauda_equina') };
+    const SYM_ZOSTER = { g: 'nerve', t: { ja: '帯状疱疹（皮疹が出る前から痛むことがある）', en: 'Herpes zoster (pain can come before the rash)' }, go: () => selectPeripheral('zoster') };
+    const symTnum = r => /^T\d+$/.test(r) ? +r.slice(1) : 0;
+
+    const SYM_EXTRAS = {
+      neck: p => [SYM_URGENT_NECK, symRootItem(p.root), symMsk('首だけの痛みは、首の筋肉や頸椎の変化によるものが多い。腕に痛みやしびれが走るなら、腕もタップしてください', 'Neck pain alone is usually from neck muscles or the cervical spine. If pain or numbness runs into the arm, tap the arm too')],
+      occiput: p => [SYM_URGENT_NECK, { g: 'nerve', t: { ja: '後頭神経痛（後頭部にピリッと走る痛み）', en: 'Occipital neuralgia (shooting pain over the back of the head)' }, go: () => selectPeripheral('occipital') }, symRootItem(p.root)],
+      shouldertop: p => [{ g: 'urgent', t: { ja: '心筋梗塞や、横隔膜・胆のうの病気で、肩に痛みを感じることがある（関連痛）', en: 'Myocardial infarction or diaphragm/gallbladder disease can be felt in the shoulder (referred pain)' }, go: () => selectTriage('chest') }, symRootItem(p.root), symMsk('肩こり・首から肩の筋肉の痛み', 'Muscle pain of the neck and shoulder')],
+      chest: p => [SYM_URGENT_CHEST, symRootItem(p.root), SYM_ZOSTER,
+        { g: 'central', t: { ja: '両側で帯状に感覚が落ち、その下全体がしびれるなら、胸髄の障害（感覚レベル）', en: 'A band of sensory loss on both sides with numbness below it: thoracic cord lesion (sensory level)' }, go: () => selectMyelopathy(symTnum(p.root) <= 5 ? 'T4_cord' : 'T6_cord') },
+        symMsk('肋軟骨炎・肋骨骨折・胸の筋肉の痛み（押すと痛む）', 'Costochondritis, rib fracture, chest wall muscle pain (tender to press)')],
+      abdomen: p => [{ g: 'urgent', t: { ja: 'おなかの急性疾患や大動脈解離をまず除外', en: 'Rule out acute abdominal disease and aortic dissection first' }, go: () => selectTriage('chest') }, symRootItem(p.root), SYM_ZOSTER,
+        symTnum(p.root) >= 7 && symTnum(p.root) <= 11 ? { g: 'nerve', t: { ja: 'ACNES（前皮神経絞扼症候群：腹壁の一点が痛く、腹筋に力を入れると強まる）', en: 'ACNES (anterior cutaneous nerve entrapment: one tender spot on the abdominal wall, worse when tensing the muscles)' }, go: () => selectPeripheral('acnes') } : null,
+        { g: 'central', t: { ja: '両側で帯状に感覚が落ち、その下全体がしびれるなら、胸髄の障害（感覚レベル）', en: 'A band of sensory loss on both sides with numbness below it: thoracic cord lesion (sensory level)' }, go: () => selectMyelopathy('T10_cord') }],
+      back_thoracic: p => [{ g: 'urgent', t: { ja: '突然の激しい背部痛は、大動脈解離をまず除外', en: 'Sudden severe back pain: rule out aortic dissection first' }, go: () => selectTriage('chest') }, symRootItem(p.root), SYM_ZOSTER,
+        symMsk('背中の筋肉の痛み、高齢者や骨粗鬆症なら椎体の圧迫骨折', 'Back muscle pain; vertebral compression fracture in older or osteoporotic patients')],
+      lowback: () => [SYM_URGENT_SADDLE,
+        { g: 'urgent', t: { ja: '発熱・がんの既往・夜も続く痛み・高齢での新しい腰痛では、化膿性脊椎炎・がんの骨転移・腹部大動脈瘤も考える', en: 'Fever, history of cancer, pain at night or new back pain in older age: also consider spinal infection, bone metastasis or abdominal aortic aneurysm' } },
+        { g: 'nerve', t: { ja: '脚に痛みやしびれが走るなら神経根症（L5・S1が多い）。脚もタップしてください', en: 'Pain or numbness running down the leg suggests radiculopathy (often L5 or S1). Tap the leg too' },
+          btns: [{ l: { ja: 'L5', en: 'L5' }, go: () => selectRoot('L5') }, { l: { ja: 'S1', en: 'S1' }, go: () => selectRoot('S1') }] },
+        symMsk('多くは筋肉や椎間関節による腰痛（非特異的腰痛）', 'Most low back pain comes from muscles or facet joints (non-specific low back pain)')],
+      saddle: () => [{ g: 'urgent', t: { ja: '馬尾症候群・脊髄円錐症候群を疑い、緊急MRIへ', en: 'Suspect cauda equina or conus syndrome and arrange urgent MRI' }, go: () => selectTriage('cauda_equina') }],
+      groin: p => [symRootItem(p.root), { g: 'nerve', t: { ja: '腸骨鼠径神経（下腹部・鼠径部の手術のあとに多い）', en: 'Ilioinguinal nerve (common after lower abdominal or groin surgery)' }, go: () => selectPeripheral('ilioinguinal') },
+        symMsk('股関節の痛みは鼠径部に出やすい（変形性股関節症・大腿骨頸部骨折）', 'Hip joint pain is often felt in the groin (hip osteoarthritis, femoral neck fracture)')],
+      buttock: () => [SYM_URGENT_SADDLE,
+        { g: 'nerve', t: { ja: 'お尻から脚に痛みが走るなら坐骨神経痛（L5・S1神経根症が多い）', en: 'Pain running from the buttock down the leg: sciatica (usually L5 or S1 radiculopathy)' },
+          btns: [{ l: { ja: 'L5', en: 'L5' }, go: () => selectRoot('L5') }, { l: { ja: 'S1', en: 'S1' }, go: () => selectRoot('S1') }] },
+        symMsk('殿筋・梨状筋・仙腸関節の痛み', 'Gluteal, piriformis or sacroiliac joint pain')],
+      postthigh: p => [symRootItem(p.root),
+        { g: 'nerve', t: { ja: '太ももの裏に走る痛みは、L5・S1神経根症（坐骨神経痛）が多い', en: 'Pain running down the back of the thigh is usually L5 or S1 radiculopathy (sciatica)' },
+          btns: [{ l: { ja: 'L5', en: 'L5' }, go: () => selectRoot('L5') }, { l: { ja: 'S1', en: 'S1' }, go: () => selectRoot('S1') }] },
+        symMsk('ハムストリングの肉離れ', 'Hamstring strain')],
+      calf: p => [{ g: 'urgent', t: { ja: '片側のふくらはぎの腫れと痛みは、深部静脈血栓症を考える', en: 'One-sided calf swelling and pain: consider deep vein thrombosis' } }, symRootItem(p.root),
+        symMsk('腓腹筋の肉離れ・こむら返り', 'Calf muscle strain, cramps')],
+      forearm: p => [symRootItem(p.root), symMsk('上腕骨外側上顆炎（テニス肘）など、肘まわりの腱の痛み', 'Tendon pain around the elbow, such as lateral epicondylitis (tennis elbow)')],
+      medarm: p => [symRootItem(p.root)],
+      latarm: () => [symMsk('肩関節周囲炎（いわゆる五十肩）・腱板断裂：腕を動かすと痛み、夜も痛む', 'Frozen shoulder or rotator cuff tear: pain on moving the arm and at night')],
+      forearm_lat: () => [symMsk('上腕骨外側上顆炎（テニス肘）など、肘まわりの腱の痛み', 'Tendon pain around the elbow, such as lateral epicondylitis (tennis elbow)')],
+      medfa: () => [symMsk('上腕骨内側上顆炎（ゴルフ肘）など、肘の内側の腱の痛み', 'Medial epicondylitis (golfer\'s elbow)')],
+      thumb: () => [...SYM_HAND_CENTRAL, symMsk('de Quervain腱鞘炎・母指CM関節症・ばね指', 'De Quervain tenosynovitis, thumb base arthritis, trigger finger')],
+      fingers: () => [...SYM_HAND_CENTRAL, symMsk('ばね指・指の変形性関節症', 'Trigger finger, finger osteoarthritis')],
+      ulnarhand: () => [...SYM_HAND_CENTRAL],
+      dorsrad: () => [...SYM_HAND_CENTRAL],
+      dorsuln: () => [...SYM_HAND_CENTRAL],
+      antthigh: () => [symMsk('股関節の病気でも、太ももの前に痛みが出ることがある', 'Hip joint disease can also cause pain in the front of the thigh')],
+      knee: () => [symMsk('変形性膝関節症・鵞足炎（膝の内側の痛み）', 'Knee osteoarthritis, pes anserine bursitis (medial knee pain)')],
+      latleg: () => [...SYM_FOOT_CENTRAL],
+      dorsfoot: () => [...SYM_FOOT_CENTRAL],
+      web: () => [...SYM_FOOT_CENTRAL],
+      latfoot: () => [...SYM_FOOT_CENTRAL],
+      sole: () => [...SYM_FOOT_CENTRAL, symMsk('足底腱膜炎（朝の一歩目にかかとが痛む）', 'Plantar fasciitis (heel pain with the first steps in the morning)')]
+    };
+
+    // ---- タップした位置 → 場所 ----
+    function symAreaFromBody(view, root, lx, ly) {
+      const arm = lx < 84 && ['C5', 'C6', 'C7', 'C8', 'T1', 'T2'].includes(root);
+      const hand = ly >= 294;
+      if (arm) {
+        if (root === 'C5') return 'latarm';
+        if (root === 'C6') return hand ? (view === 'back' ? 'dorsrad' : 'thumb') : 'forearm_lat';
+        if (root === 'C7') return hand ? 'fingers' : 'forearm';
+        if (root === 'C8') return hand ? (view === 'back' ? 'dorsuln' : 'ulnarhand') : 'medfa';
+        if (root === 'T1') return 'medfa';
+        return 'medarm';
+      }
+      if (root === 'C2') return view === 'back' ? 'occiput' : 'neck';
+      if (root === 'C3') return 'neck';
+      if (root === 'C4') return 'shouldertop';
+      if (root === 'S2_5') return 'saddle';
+      if (/^T\d+$/.test(root)) {
+        if (view === 'back') return root === 'T12' ? 'lowback' : 'back_thoracic';
+        return symTnum(root) <= 7 ? 'chest' : 'abdomen';
+      }
+      const inMeralgia = ((lx - 103) / 11) ** 2 + ((ly - 336) / 38) ** 2 <= 1;
+      if (view === 'front') {
+        if (root === 'L1') return 'groin';
+        if ((root === 'L2' || root === 'L3') && inMeralgia) return 'latthigh';
+        if (root === 'L2') return 'antthigh';
+        if (root === 'L3') return ly > 400 ? 'knee' : 'antthigh';
+        if (root === 'L4') return 'medleg';
+        if (root === 'L5') return ly >= 600 ? (lx >= 116 ? 'web' : 'dorsfoot') : 'latleg';
+        if (root === 'S1') return 'latfoot';
+      } else {
+        if (root === 'L1') return 'lowback';
+        if (root === 'L5') return ly >= 455 ? 'latleg' : 'postthigh';
+        if (root === 'S1') return ly >= 592 ? 'latfoot' : ly >= 480 ? 'calf' : ly < 330 ? 'buttock' : 'postthigh';
+        if (root === 'S2') return 'postthigh';
+        if (root === 'L4') return 'medleg';
+      }
+      return null;
+    }
+
+    function symAreaFromInset(insetId, root, el) {
+      const b = el.getBBox();
+      const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      if (insetId === 'inset-saddle') return 'saddle';
+      if (insetId === 'inset-hand') {
+        if (root === 'C6') return cx < 26 ? 'thumb' : cy < 62 ? 'fingers' : 'thumb';
+        if (root === 'C7') return 'fingers';
+        if (root === 'C8') return 'ulnarhand';
+      }
+      if (insetId === 'inset-foot') {
+        const sole = cx >= 90;
+        if (root === 'L4') return 'medleg';
+        if (sole) return 'sole';
+        if (root === 'L5') return (el.tagName === 'circle' && cx <= 31) ? 'web' : 'dorsfoot';
+        if (root === 'S1') return 'latfoot';
+      }
+      return null;
+    }
+
+    // ---- タップの処理 ----
+    function symTap(e, svgEl) {
+      const insetIds = ['inset-hand', 'inset-foot', 'inset-saddle'];
+      let zone = null;
+      if (document.elementsFromPoint) zone = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('derm-zone') && svgEl.contains(n));
+      if (!zone) zone = e.target.closest('.derm-zone');
+      if (!zone) return;
+      const root = zone.dataset.root;
+      let side = zone.dataset.side || '';
+      let area = null, mark = null;
+      if (insetIds.includes(svgEl.id)) {
+        area = symAreaFromInset(svgEl.id, root, zone);
+        if (!side) side = state.side.localizer;
+      } else {
+        const pt = svgEl.createSVGPoint();
+        pt.x = e.clientX; pt.y = e.clientY;
+        const p = pt.matrixTransform(zone.getScreenCTM().inverse());
+        const view = zone.dataset.view;
+        const lx = p.x <= 150 ? p.x : 300 - p.x;
+        area = symAreaFromBody(view, root, lx, p.y);
+        mark = { view, x: p.x, y: p.y };
+      }
+      if (!area) return;
+      if (side === 'right' || side === 'left') { state.side.localizer = side; state.lastUni.localizer = side; }
+      symSetPlace(area, root, side, mark);
+    }
+
+    function symSetPlace(area, root, side, mark) {
+      const def = SYM_AREAS[area];
+      const prev = LOC.place;
+      // 違う部位（腕↔脚↔体幹）に移ったら、手足の入力とタップをやり直す
+      if (prev && SYM_AREAS[prev.area].region !== def.region) { LOC.f = {}; LOC.marks = []; }
+      if (def.finding) {
+        const k = def.finding;
+        const already = LOC.f[k] === 'x' && prev && prev.area === area && prev.side === side;
+        if (already) {
+          delete LOC.f[k];
+          LOC.marks = LOC.marks.filter(m => !(m.area === area && m.side === side));
+          LOC.place = LOC.marks.length ? LOC.marks[LOC.marks.length - 1].place : null;
+          LOC.focus = null; LOC.expanded = true;
+          renderAll();
+          return;
+        }
+        LOC.f[k] = 'x';
+        LOC.region = def.region;
+      }
+      LOC.place = { area, root, side };
+      if (mark) LOC.marks.push({ ...mark, area, side, place: LOC.place });
+      else LOC.marks.push({ area, side, place: LOC.place });
+      LOC.focus = null;
+      LOC.expanded = true;
+      renderAll();
+      if (window.innerWidth < 900) $('loc-results').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    function symClear() { LOC.place = null; LOC.marks = []; LOC.f = {}; LOC.focus = null; renderAll(); }
+
+    function symPlaceLabel(place) {
+      const def = SYM_AREAS[place.area];
+      if (def.label) return L(def.label);
+      return L(locFinding(def.finding));
+    }
+
+    // ---- 表示 ----
+    let SYM_ACTIONS = [];
+    function symGo(i) { const f = SYM_ACTIONS[i]; if (f) f(); }
+    function symBtn(label, fn, cls = 'small-btn') { SYM_ACTIONS.push(fn); return `<button class="${cls}" onclick="symGo(${SYM_ACTIONS.length - 1})">${label}</button>`; }
+
+    function symItemsHtml(items, g) {
+      const list = items.filter(it => it && it.g === g);
+      if (!list.length) return '';
+      return `<div class="sym-group sym-${g}"><p class="sym-g-title">${L(SYM_TEXT['g' + g[0].toUpperCase() + g.slice(1)])}</p><ul>` + list.map(it => {
+        let b = '';
+        if (it.go) b += symBtn(L(SYM_TEXT.card), it.go);
+        if (it.btns) b += it.btns.map(x => symBtn(L(x.l) + ' →', x.go)).join('');
+        return `<li><span>${L(it.t)}</span>${b ? `<span class="sym-btns">${b}</span>` : ''}</li>`;
+      }).join('') + '</ul></div>';
+    }
+
+    // 結果欄の上（場所・急ぐ病気）と下（別の原因・関節や筋）を返す
+    function symResultsParts() {
+      SYM_ACTIONS = [];
+      const place = LOC.place;
+      if (!place) {
+        if (Object.values(LOC.f).some(v => v === 'x' || v === 'h')) return { top: '', bottom: '', axial: false };
+        return { top: `<div class="sym-prompt"><p class="sym-prompt-main">${L(SYM_TEXT.prompt)}</p><p class="sym-prompt-sub">${L(SYM_TEXT.promptSub)}</p></div>`, bottom: '', axial: false, empty: true };
+      }
+      const def = SYM_AREAS[place.area];
+      const sides = new Set(LOC.marks.map(m => m.side).filter(Boolean));
+      const sideLabel = sides.size > 1 ? L(SYM_TEXT.both) : place.side ? L(SYM_TEXT[place.side]) : '';
+      const names = [...new Map(LOC.marks.map(m => [m.area + m.side, m])).values()].map(m => symPlaceLabel(m.place) + (m.side ? `（${L(SYM_TEXT[m.side])}）` : ''));
+      const items = (SYM_EXTRAS[place.area] ? SYM_EXTRAS[place.area](place) : []).filter(Boolean);
+      if (sides.size > 1 && def.region !== 'axial') {
+        items.unshift({ g: 'central', t: { ja: '左右の両側に症状があるなら、単一の根や神経より、多発ニューロパチーや脊髄の病気を先に考える', en: 'Symptoms on both sides: think of polyneuropathy or a cord lesion before a single root or nerve' },
+          btns: [{ l: { ja: '多発ニューロパチー', en: 'Polyneuropathy' }, go: () => selectTriage('polyneuropathy') }, { l: { ja: '脊髄障害', en: 'Myelopathy' }, go: () => setMode('myelopathy') }] });
+      }
+      const top = `<div class="sym-place"><div class="sym-place-head"><span><b>${L(SYM_TEXT.place)}${locColon()}</b>${names.join(state.lang === 'ja' ? '、' : ', ')}${sideLabel && sides.size > 1 ? `（${sideLabel}）` : ''}</span>${symBtn(L(SYM_TEXT.clear), symClear, 'loc-link')}</div>
+        ${def.finding ? `<p class="sym-note">${L(SYM_TEXT.painNote)}</p>` : ''}</div>` + symItemsHtml(items, 'urgent') + (def.region === 'axial' || !def.finding ? symItemsHtml(items, 'nerve') : '');
+      const bottom = symItemsHtml(items, 'central') + symItemsHtml(items, 'msk');
+      return { top, bottom, axial: !def.finding };
+    }
+
+    function drawTapMarks() {
+      document.querySelectorAll('#human-body-svg .tap-mark').forEach(n => n.remove());
+      (LOC.marks || []).forEach(m => {
+        if (!m.view) return;
+        const g = $(`fig-${m.view}`);
+        if (g) g.insertAdjacentHTML('beforeend', `<g class="tap-mark" pointer-events="none"><circle cx="${m.x}" cy="${m.y}" r="6.5" fill="#dc2626" fill-opacity="0.85" stroke="#fff" stroke-width="2"/><circle cx="${m.x}" cy="${m.y}" r="11" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.6"/></g>`);
+      });
+    }
+
+    // ---- STEP 1 の入口（病名がわからない／病名から調べる）----
+    function setEntry(kind) {
+      if (kind === 'sym') { setMode('localizer'); return; }
+      setMode(state.lastDisMode || 'radiculopathy');
+    }
+
+    // 候補の名前に添える、ひとことの説明
+    const SYM_PLAIN_CERV = { ja: '首の骨の間から出る神経の根元。頸椎症や椎間板ヘルニアで起こる', en: 'The nerve root leaving between the neck vertebrae; affected by cervical spondylosis or disc herniation' };
+    const SYM_PLAIN_LUMB = { ja: '腰の骨の間から出る神経の根元。腰椎椎間板ヘルニアや脊柱管狭窄症で起こる', en: 'The nerve root leaving between the lumbar vertebrae; affected by lumbar disc herniation or spinal stenosis' };
+    const SYM_PLAIN = {
+      C5: SYM_PLAIN_CERV, C6: SYM_PLAIN_CERV, C7: SYM_PLAIN_CERV, C8: SYM_PLAIN_CERV, T1: SYM_PLAIN_CERV,
+      L2: SYM_PLAIN_LUMB, L3: SYM_PLAIN_LUMB, L4: SYM_PLAIN_LUMB, L5: SYM_PLAIN_LUMB, S1: SYM_PLAIN_LUMB,
+      upper_trunk: { ja: '首から腕へ向かう神経の束（上のほう）。神経痛性筋萎縮症や外傷で起こる', en: 'The upper part of the nerve bundle from the neck to the arm; affected by neuralgic amyotrophy or trauma' },
+      lower_trunk: { ja: '首から腕へ向かう神経の束（下のほう）。胸郭出口症候群や肺尖部の腫瘍で起こる', en: 'The lower part of the nerve bundle from the neck to the arm; affected by thoracic outlet syndrome or apical lung tumors' },
+      axillary: { ja: '肩の脱臼や上腕の骨折で傷つきやすい神経', en: 'A nerve easily injured by shoulder dislocation or upper arm fracture' },
+      suprascapular: { ja: '肩甲骨のくぼみで圧迫されることがある神経', en: 'A nerve that can be compressed in a notch of the shoulder blade' },
+      long_thoracic: { ja: '肩甲骨を胸に押さえる筋（前鋸筋）の神経', en: 'The nerve to the muscle that holds the shoulder blade against the chest wall (serratus anterior)' },
+      musculocutaneous: { ja: '力こぶの筋と前腕外側の皮膚の神経', en: 'The nerve to the biceps and the skin of the outer forearm' },
+      radial: { ja: '上腕で圧迫されやすい神経（腕枕や深酒のあと）', en: 'A nerve easily compressed in the upper arm (after sleeping on the arm or heavy drinking)' },
+      pin: { ja: '前腕で圧迫される、指を伸ばす筋の神経', en: 'The nerve to the finger extensors, compressed in the forearm' },
+      cts: { ja: '手首で圧迫される神経（手根管症候群）。手のしびれで最も多い原因', en: 'The nerve compressed at the wrist (carpal tunnel syndrome); the most common cause of hand numbness' },
+      cubital: { ja: '肘の内側で圧迫される神経（肘部管症候群）', en: 'The nerve compressed at the inner elbow (cubital tunnel syndrome)' },
+      guyon: { ja: '手首の小指側で圧迫される神経（自転車のハンドルや杖など）', en: 'The nerve compressed at the little-finger side of the wrist (cycling, cane use)' },
+      meralgia: { ja: '脚の付け根で圧迫される、太もも外側の皮膚の神経（ベルト・肥満・妊娠など）', en: 'The skin nerve of the outer thigh, compressed at the groin (tight belts, obesity, pregnancy)' },
+      femoral: { ja: '太ももの前の筋と皮膚の神経。骨盤内の血腫や手術で起こる', en: 'The nerve to the front thigh muscles and skin; affected by pelvic hematoma or surgery' },
+      obturator: { ja: '骨盤の中を通る、太もも内側の神経', en: 'The inner thigh nerve that runs through the pelvis' },
+      sciatic: { ja: 'お尻から脚へ向かう太い神経。股関節の手術・殿部の注射・長時間の圧迫で起こる', en: 'The large nerve from the buttock to the leg; affected by hip surgery, buttock injections or prolonged pressure' },
+      peroneal: { ja: '膝の外側（腓骨頭）で圧迫される神経（脚を組む・長く寝たきり・急な体重減少）', en: 'The nerve compressed at the outer knee (leg crossing, bed rest, rapid weight loss)' },
+      deep_peroneal: { ja: 'すねの前を走る、総腓骨神経の枝', en: 'A branch of the common peroneal nerve running down the front of the shin' },
+      tarsal: { ja: '内くるぶしの後ろで圧迫される神経（足根管症候群）', en: 'The nerve compressed behind the inner ankle (tarsal tunnel syndrome)' }
+    };
+
+    function symMapCaption(c) {
+      const el = $('sym-map-caption');
+      if (!el) return;
+      if (!c) { el.textContent = ''; el.classList.add('hidden'); return; }
+      const n = L(c.name);
+      const t = c.kind === 'root' ? SYM_TEXT.capRoot(n) : (c.show && c.show.roots) ? SYM_TEXT.capSoft(n) : SYM_TEXT.capNerve(n);
+      el.innerHTML = `<b>${L(t)}</b><br><span>${L(SYM_TEXT.capHint)}</span>`;
+      el.classList.remove('hidden');
+    }
+
+    function symSpineState(root) {
+      document.body.classList.toggle('sym-spine-on', !!root);
+      const el = $('sym-spine-note');
+      if (el) el.textContent = root ? L(SYM_TEXT.spineNote(root)) : '';
+    }
 
   </script>
 </body>
