@@ -208,7 +208,7 @@
     .loc-st.on.loc-st-n { background: #0f766e; color: #fff; }
     .loc-st.on.loc-st-x { background: #dc2626; color: #fff; }
     .loc-st.on.loc-st-h { background: #7c2d12; color: #fff; }
-    .entry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .entry-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .entry-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #99f6e4; background: #fff; color: var(--text); font-size: 13px; font-weight: 800; text-align: left; }
     .entry-btn.active { background: #0f766e; border-color: #0f766e; color: #fff; }
     #dis-area { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #99f6e4; }
@@ -239,6 +239,30 @@
     body.sym-mode:not(.sym-spine-on) .col-spine { display: none; }
     @media (min-width: 1280px) { body.sym-mode:not(.sym-spine-on) .main-grid { grid-template-columns: 4.6fr 4fr; } }
     .loc-plain { margin: 3px 0 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+    .body-head-quiz { display: none; }
+    body.sym-mode.quiz-mode .body-head-sym { display: none; }
+    body.sym-mode .root-pills-section { display: none; }
+    body.quiz-mode:not(.quiz-answered) .periph-marker { display: none; }
+    @media (max-width: 899px) { body.quiz-mode .insets-grid { display: none; } }
+    body.sym-mode.quiz-mode .body-head-quiz { display: block; }
+    body.quiz-mode .tap-mark { display: none; }
+    .quiz-count { font-size: 11.5px; color: var(--text-muted); margin: 0 0 4px; }
+    .quiz-q { font-size: 13.5px; line-height: 1.7; margin: 0 0 10px; }
+    .quiz-choices { display: flex; flex-direction: column; gap: 6px; }
+    .quiz-choice { text-align: left; padding: 10px 12px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--border-light); background: #fff; font-size: 13px; font-weight: 700; color: var(--text); }
+    .quiz-choice:hover:not([disabled]) { border-color: #0f766e; background: #f0fdfa; }
+    .quiz-choice.right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-choice.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .quiz-choice.faded { opacity: 0.55; }
+    .quiz-result { margin-top: 10px; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.65; }
+    .quiz-result.ok { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .quiz-result.ng { background: #fff7ed; border: 1px solid #fed7aa; }
+    .quiz-result p { margin: 0 0 6px; }
+    .quiz-verdict { font-weight: 800; font-size: 13.5px; }
+    .quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+    .quiz-score { font-size: 11.5px; color: var(--text-muted); }
+    .quiz-done { margin: 10px 0 0; font-weight: 800; color: #0f766e; font-size: 13px; }
+    @media (max-width: 640px) { .entry-btn { font-size: 11.5px; padding: 6px 6px; flex-direction: column; gap: 2px; text-align: center; } }
     .body-head-sym { display: none; }
     body.sym-mode .body-head-normal { display: none; }
     body.sym-mode .body-head-sym { display: block; }
@@ -416,6 +440,7 @@
       <div class="entry-row">
         <button id="entry-sym" class="entry-btn" onclick="setEntry('sym')"><span aria-hidden="true">🔍</span><span data-i18n="entrySym"></span></button>
         <button id="entry-dis" class="entry-btn" onclick="setEntry('dis')"><span aria-hidden="true">📖</span><span data-i18n="entryDis"></span></button>
+        <button id="entry-quiz" class="entry-btn" onclick="setEntry('quiz')"><span aria-hidden="true">🧩</span><span data-i18n="entryQuiz"></span></button>
       </div>
       <div id="dis-area" class="hidden">
       <p class="step-panel-desc dark" data-i18n="step1Hint"></p>
@@ -522,6 +547,10 @@
           <p class="sym-hint-sub" data-i18n="symHintSub"></p>
           <p id="sym-map-caption" class="sym-map-caption hidden"></p>
         </div>
+        <div class="body-head-quiz">
+          <p id="quiz-head-text" class="sym-hint-main"></p>
+          <p id="quiz-head-sub" class="sym-hint-sub"></p>
+        </div>
         <div class="seg-group" aria-label="view">
           <button id="view-both-btn" class="seg-btn" onclick="setBodyView('both')" data-i18n="viewBoth"></button>
           <button id="view-front-btn" class="seg-btn" onclick="setBodyView('front')" data-i18n="viewFront"></button>
@@ -597,6 +626,7 @@
 
     <!-- 臨床解説 -->
     <aside id="loc-panel" class="card col-detail hidden"><div id="loc-panel-body"></div></aside>
+    <aside id="quiz-panel" class="card col-detail hidden"><div id="quiz-panel-body"></div></aside>
 
     <aside id="detail-panel" class="card col-detail">
       <div class="detail-header">
@@ -2075,10 +2105,13 @@
     Object.assign(I18N.ja, { symHint: '👆 痛い・しびれる場所をタップ', symHintSub: 'いくつ押してもかまいません。手・足・指は下の拡大図でも押せます。' });
     Object.assign(I18N.en, { symHint: '👆 Tap where it hurts or feels numb', symHintSub: 'Tap as many places as you like. Hands, feet and fingers can also be tapped in the close-ups below.' });
 
+    Object.assign(I18N.ja, { entryQuiz: 'クイズで練習', entrySym: '病名がわからない（症状から探す）' });
+    Object.assign(I18N.en, { entryQuiz: 'Practice quiz' });
+
     // =========================================================================
     // 設定
     // =========================================================================
-    const APP_VERSION = 'v2026-12-17b';
+    const APP_VERSION = 'v2026-12-17c';
     const REPO_URL = 'https://github.com/kariagepompadour/dermatome-spine-simulator';
     const README_URL = { ja: REPO_URL + '/blob/main/README.ja.md', en: REPO_URL + '/blob/main/README.md' };
     const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
@@ -2091,7 +2124,7 @@
         const ua = navigator.userAgent;
         const device = /iPhone|iPad|Android|Mobile/i.test(ua) ? 'スマホ/タブレット' : 'PC';
         const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Firefox\//.test(ua) ? 'Firefox' : 'その他';
-        const sel = { radiculopathy: state.selectedRoot, myelopathy: state.selectedMyelopathy, peripheral: state.selectedPeripheral, combined: state.selectedCombined, triage: state.selectedTriage + (state.selectedTriage === 'stroke' ? '/' + state.strokeVariant : ''), localizer: LOC.region + ':' + Object.entries(LOC.f).map(([k, v]) => k + '=' + v).join(',') }[state.mode];
+        const sel = { radiculopathy: state.selectedRoot, myelopathy: state.selectedMyelopathy, peripheral: state.selectedPeripheral, combined: state.selectedCombined, triage: state.selectedTriage + (state.selectedTriage === 'stroke' ? '/' + state.strokeVariant : ''), localizer: LOC.region + ':' + Object.entries(LOC.f).map(([k, v]) => k + '=' + v).join(','), quiz: 'Q' + (QZ.i + 1) }[state.mode];
         text = [
           `脊椎・神経根高位＆デルマトーム連動シミュレーター ${APP_VERSION}`,
           `言語: ${state.lang} / モード: ${state.mode} / 選択: ${sel} / 患側: ${getSide() || '-'} / ヘルニア型: ${state.hern} / 表示: ${state.bodyView}`,
@@ -2515,6 +2548,7 @@
       svgEl.addEventListener('click', e => {
         if (e.target.closest('.inset-btn')) return;
         if (state.mode === 'localizer') { hideTooltip(); symTap(e, svgEl); return; }
+        if (state.mode === 'quiz') return;
         const el = e.target.closest('[data-root],[data-periph]');
         if (!el) return;
         hideTooltip();
@@ -2573,6 +2607,7 @@
       const m = state.mode;
       if (m === 'radiculopathy' || m === 'peripheral') return { key: m, allowed: ['right', 'left', 'both'] };
       if (m === 'localizer') return { key: 'localizer', allowed: ['right', 'left'] };
+      if (m === 'quiz') return { fixed: 'right', note: '' };
       if (m === 'triage' && state.selectedTriage === 'stroke') return { key: 'stroke', allowed: ['right', 'left'], note: t('sideStroke') };
       if (m === 'combined') {
         const lat = CLINICAL_DATA.combined[state.selectedCombined].laterality;
@@ -2600,12 +2635,10 @@
     }
     function updateStepUI() {
       if (['radiculopathy', 'myelopathy', 'peripheral', 'combined'].includes(state.mode)) state.lastDisMode = state.mode;
-      const sym = state.mode === 'localizer';
-      $('entry-sym').classList.toggle('active', sym);
-      $('entry-dis').classList.toggle('active', !sym && state.mode !== 'triage');
-      $('entry-sym').setAttribute('aria-pressed', String(sym));
-      $('entry-dis').setAttribute('aria-pressed', String(!sym && state.mode !== 'triage'));
-      $('dis-area').classList.toggle('hidden', sym || state.mode === 'triage');
+      const sym = state.mode === 'localizer', quiz = state.mode === 'quiz';
+      const dis = !sym && !quiz && state.mode !== 'triage';
+      [['entry-sym', sym], ['entry-dis', dis], ['entry-quiz', quiz]].forEach(([id, on]) => { $(id).classList.toggle('active', on); $(id).setAttribute('aria-pressed', String(on)); });
+      $('dis-area').classList.toggle('hidden', !dis);
       const shown = displayStep();
       [0, 1].forEach(n => {
         const tab = $(`step-tab-${n}`);
@@ -3186,11 +3219,24 @@
       else if (m === 'combined') highlightCombined(state.selectedCombined);
       else if (m === 'triage') highlightTriage(state.selectedTriage);
       const isLoc = m === 'localizer';
-      document.body.classList.toggle('sym-mode', isLoc);
-      $('detail-panel').classList.toggle('hidden', isLoc);
+      const isQuiz = m === 'quiz';
+      document.body.classList.toggle('sym-mode', isLoc || isQuiz);
+      document.body.classList.toggle('quiz-mode', isQuiz);
+      if (!isQuiz) document.body.classList.remove('quiz-answered');
+      $('detail-panel').classList.toggle('hidden', isLoc || isQuiz);
       $('loc-panel').classList.toggle('hidden', !isLoc);
+      $('quiz-panel').classList.toggle('hidden', !isQuiz);
       $('loc-results').classList.toggle('hidden', !isLoc);
-      $('summary-strip').classList.toggle('hidden', isLoc);
+      $('summary-strip').classList.toggle('hidden', isLoc || isQuiz);
+      if (isQuiz) {
+        symSpineState(null);
+        renderQuiz();
+        const onq = document.querySelector('#human-body-svg .is-on, #human-body-svg .overlay:not(.hidden), #human-body-svg .periph-zone:not(.hidden)');
+        $('body-svg-wrapper').classList.toggle('dim', !!onq);
+        $('step0-alert').classList.add('hidden');
+        updateHernUI();
+        return;
+      }
       if (isLoc) {
         renderLocalizer();
         const on = document.querySelector('#human-body-svg .is-on, #human-body-svg .periph-zone:not(.hidden)');
@@ -4266,6 +4312,7 @@
     // ---- STEP 1 の入口（病名がわからない／病名から調べる）----
     function setEntry(kind) {
       if (kind === 'sym') { setMode('localizer'); return; }
+      if (kind === 'quiz') { setMode('quiz'); return; }
       setMode(state.lastDisMode || 'radiculopathy');
     }
 
@@ -4310,6 +4357,160 @@
       const el = $('sym-spine-note');
       if (el) el.textContent = root ? L(SYM_TEXT.spineNote(root)) : '';
     }
+
+    // =========================================================================
+    // クイズで練習：素の人体図に障害の分布を塗り、病変部位を当てる
+    // 神経解剖・神経診察の教科書でおなじみの代表的な問題を、このアプリの図で作り直したもの
+    // =========================================================================
+    const QUIZ_TEXT = {
+      entry: { ja: 'クイズで練習', en: 'Practice quiz' },
+      title: { ja: 'クイズで練習', en: 'Practice quiz' },
+      head: (i, n) => ({ ja: `🧩 第${i}問／全${n}問　この分布と所見の原因は？`, en: `🧩 Question ${i} of ${n}: what causes this distribution and these findings?` }),
+      headSub: { ja: '塗った範囲が症状の出ている場所です（右側の例）。', en: 'The shaded area shows where the symptoms are (right-side example).' },
+      noMap: { ja: '感覚障害はないので、図は塗っていません。', en: 'No sensory loss, so nothing is shaded.' },
+      correct: { ja: '⭕ 正解', en: '⭕ Correct' },
+      wrong: a => ({ ja: `❌ 不正解（正解は「${a}」）`, en: `❌ Not quite (answer: ${a})` }),
+      card: { ja: 'この病態のカードを開く →', en: 'Open the card for this condition →' },
+      next: { ja: '次の問題 →', en: 'Next question →' },
+      prev: { ja: '← 前の問題', en: '← Previous' },
+      score: (s, n) => ({ ja: `これまでの正解：${s}／${n}`, en: `Correct so far: ${s}/${n}` }),
+      done: (s, n) => ({ ja: `全${n}問が終わりました。正解は${s}問です。`, en: `All ${n} questions done. You got ${s} right.` }),
+      restart: { ja: '最初からやり直す', en: 'Start again' },
+      xsecHint: { ja: '答えたあと、脊髄の病気では人体図の下に脊髄の横断面も出ます。', en: 'After you answer, cord syndromes also show a cord cross-section below the body map.' }
+    };
+
+    // show：図の塗り方。card：解説のあとに開くカード
+    const QUIZ = [
+      { show: { periph: 'cts' }, card: () => selectPeripheral('cts'),
+        q: { ja: '50代の女性。右の母指から環指の母指側半分まで、手のひら側がしびれる。夜中にしびれで目が覚め、手を振ると楽になる。母指のつけ根（母指球）がやせてきた。', en: 'A woman in her 50s has numbness of the palmar thumb to the radial half of the ring finger on the right. It wakes her at night and improves when she shakes her hand. The thenar eminence is wasting.' },
+        choices: [['c6', { ja: 'C6神経根', en: 'C6 root' }], ['cts', { ja: '正中神経（手根管）', en: 'Median nerve (carpal tunnel)' }], ['ulnar', { ja: '尺骨神経（肘部管）', en: 'Ulnar nerve (elbow)' }], ['c7', { ja: 'C7神経根', en: 'C7 root' }]], answer: 'cts',
+        exp: { ja: '手のひら側の母指〜環指の母指側半分は正中神経の範囲です。夜間のしびれ、手を振ると楽になること、母指球の萎縮は手根管症候群の典型です。C6神経根なら前腕の外側にも広がり、上腕二頭筋・腕橈骨筋の反射が落ちます。', en: 'The palmar thumb to the radial half of the ring finger is median nerve territory. Night symptoms, relief by shaking the hand and thenar wasting are typical of carpal tunnel syndrome. A C6 root lesion also involves the lateral forearm and reduces the biceps and brachioradialis reflexes.' } },
+      { show: { periph: 'cubital' }, card: () => selectPeripheral('cubital'),
+        q: { ja: '右の小指と環指の小指側半分がしびれ、手の甲の小指側もしびれる。指を開く力（第1背側骨間筋）が弱い。肘の内側を叩くと小指に響く。', en: 'Numbness of the right little finger and ulnar half of the ring finger, including the little-finger side of the back of the hand. Finger abduction (first dorsal interosseous) is weak. Tapping the medial elbow tingles into the little finger.' },
+        choices: [['guyon', { ja: '尺骨神経（手首のGuyon管）', en: 'Ulnar nerve (Guyon canal)' }], ['c8', { ja: 'C8神経根', en: 'C8 root' }], ['cubital', { ja: '尺骨神経（肘部管）', en: 'Ulnar nerve (elbow)' }], ['median', { ja: '正中神経（手根管）', en: 'Median nerve (carpal tunnel)' }]], answer: 'cubital',
+        exp: { ja: '手の甲の小指側を受け持つ枝は手首より上で分かれるので、そこもしびれるなら肘など手首より上の障害です。Guyon管では手の甲は保たれます。前腕の内側までしびれるなら、C8神経根や下神経幹を考えます。', en: 'The branch to the back of the hand leaves above the wrist, so dorsal numbness points to a lesion above the wrist, such as at the elbow. A Guyon canal lesion spares the back of the hand. Numbness extending to the medial forearm suggests C8 or the lower trunk.' } },
+      { show: { periph: 'radial' }, card: () => selectPeripheral('radial'),
+        q: { ja: '右の手首が上がらない（下垂手）。手の甲の母指側が少ししびれる。肘を伸ばす力（上腕三頭筋）は正常。前の晩に深酒して、腕枕で寝た。', en: 'Right wrist drop with mild numbness on the back of the hand, thumb side. Elbow extension (triceps) is normal. He drank heavily and slept on his arm the night before.' },
+        choices: [['radial', { ja: '橈骨神経（上腕）', en: 'Radial nerve (upper arm)' }], ['c7', { ja: 'C7神経根', en: 'C7 root' }], ['pin', { ja: '後骨間神経', en: 'Posterior interosseous nerve' }], ['stroke', { ja: '脳卒中', en: 'Stroke' }]], answer: 'radial',
+        exp: { ja: '腕枕や深酒のあとの下垂手は、上腕の螺旋溝での橈骨神経の圧迫が典型です。上腕三頭筋への枝は圧迫部位より上で出るので保たれます。後骨間神経なら感覚障害はありません。突然の発症で顔や言葉の症状があれば、脳卒中を除外します。', en: 'Wrist drop after sleeping on the arm or heavy drinking is typical of radial nerve compression at the spiral groove. The branch to the triceps leaves above that point, so elbow extension is spared. A posterior interosseous lesion causes no sensory loss. With sudden onset plus facial or speech symptoms, rule out stroke.' } },
+      { show: { root: 'C6' }, card: () => selectRoot('C6'),
+        q: { ja: '右の母指と前腕の外側がしびれる。首を右に傾けて押すと腕に痛みが走る（Spurlingテスト陽性）。上腕二頭筋反射と腕橈骨筋反射が低下している。', en: 'Numbness of the right thumb and lateral forearm. Tilting the neck to the right and pressing sends pain down the arm (positive Spurling test). The biceps and brachioradialis reflexes are reduced.' },
+        choices: [['cts', { ja: '正中神経（手根管）', en: 'Median nerve (carpal tunnel)' }], ['c5', { ja: 'C5神経根', en: 'C5 root' }], ['c7', { ja: 'C7神経根', en: 'C7 root' }], ['c6', { ja: 'C6神経根', en: 'C6 root' }]], answer: 'c6',
+        exp: { ja: '母指から前腕外側に続くしびれはC6の皮膚分節です。反射の低下とSpurlingテスト陽性は神経根症を支持します。手根管症候群では、前腕のしびれや反射の低下は起こりません。', en: 'Numbness running from the thumb along the lateral forearm is the C6 dermatome. Reduced reflexes and a positive Spurling test support radiculopathy. Carpal tunnel syndrome does not cause forearm numbness or reflex loss.' } },
+      { show: { periph: 'peroneal' }, card: () => selectPeripheral('peroneal'),
+        q: { ja: '右の足の甲から下腿の外側がしびれ、足首が上がらない（下垂足）。足の内がえしと股関節の外転は正常。よく脚を組む。', en: 'Numbness from the top of the right foot to the lateral leg, with foot drop. Foot inversion and hip abduction are normal. He often crosses his legs.' },
+        choices: [['l5', { ja: 'L5神経根', en: 'L5 root' }], ['peroneal', { ja: '総腓骨神経（腓骨頭）', en: 'Common peroneal nerve (fibular head)' }], ['sciatic', { ja: '坐骨神経', en: 'Sciatic nerve' }], ['l4', { ja: 'L4神経根', en: 'L4 root' }]], answer: 'peroneal',
+        exp: { ja: '足の内がえし（後脛骨筋：脛骨神経）と股関節の外転（中殿筋：上殿神経）が正常なら、腓骨頭での総腓骨神経の圧迫です。L5神経根では、この2つも弱くなりえます。', en: 'Normal inversion (tibialis posterior, tibial nerve) and hip abduction (gluteus medius, superior gluteal nerve) point to compression of the common peroneal nerve at the fibular head. Both can be weak in an L5 root lesion.' } },
+      { show: { root: 'L5' }, card: () => selectRoot('L5'),
+        q: { ja: '腰痛のあと、右のお尻から下腿の外側、足の甲へ痛みとしびれが走る。母趾を反らす力と足の内がえしが弱い。SLRテスト陽性。', en: 'After low back pain, pain and numbness run from the right buttock down the lateral leg to the top of the foot. Great toe extension and foot inversion are weak. Straight leg raise is positive.' },
+        choices: [['peroneal', { ja: '総腓骨神経', en: 'Common peroneal nerve' }], ['s1', { ja: 'S1神経根', en: 'S1 root' }], ['l5', { ja: 'L5神経根', en: 'L5 root' }], ['l4', { ja: 'L4神経根', en: 'L4 root' }]], answer: 'l5',
+        exp: { ja: '足の内がえし（後脛骨筋）も弱いことは、腓骨神経麻痺ではなくL5神経根を示します。L4/5の後外側型の椎間板ヘルニアで障害されやすい根です。', en: 'Weak inversion (tibialis posterior) points to the L5 root rather than peroneal palsy. The L5 root is typically compressed by a posterolateral L4/5 disc herniation.' } },
+      { show: { root: 'S1' }, card: () => selectRoot('S1'),
+        q: { ja: 'お尻から太ももの裏、足の外側縁へ痛みが走る。右足だけのつま先立ちができず、右のアキレス腱反射が消えている。', en: 'Pain runs from the buttock down the back of the thigh to the lateral border of the foot. He cannot stand on tiptoe on the right, and the right ankle jerk is absent.' },
+        choices: [['s1', { ja: 'S1神経根', en: 'S1 root' }], ['l5', { ja: 'L5神経根', en: 'L5 root' }], ['tarsal', { ja: '脛骨神経（足根管）', en: 'Tibial nerve (tarsal tunnel)' }], ['peroneal', { ja: '総腓骨神経', en: 'Common peroneal nerve' }]], answer: 's1',
+        exp: { ja: '足の外側縁・小趾のしびれ、底屈の筋力低下、アキレス腱反射の消失は、S1神経根症の典型的な組み合わせです。足根管症候群では、底屈の筋力とアキレス腱反射は正常です。', en: 'Numbness of the lateral foot and little toe, weak plantar flexion and an absent ankle jerk are the classic S1 combination. Tarsal tunnel syndrome leaves plantar flexion and the ankle jerk normal.' } },
+      { show: { periph: 'meralgia' }, card: () => selectPeripheral('meralgia'),
+        q: { ja: '右の太ももの外側だけがピリピリする。筋力と反射は正常。最近太って、ベルトがきつい。', en: 'Tingling over the right lateral thigh only. Strength and reflexes are normal. He has gained weight and his belt is tight.' },
+        choices: [['l3', { ja: 'L3神経根', en: 'L3 root' }], ['femoral', { ja: '大腿神経', en: 'Femoral nerve' }], ['lfcn', { ja: '外側大腿皮神経', en: 'Lateral femoral cutaneous nerve' }], ['l2', { ja: 'L2神経根', en: 'L2 root' }]], answer: 'lfcn',
+        exp: { ja: '外側大腿皮神経は感覚だけの神経なので、筋力や反射は変わりません。脚の付け根（上前腸骨棘の内側）での圧迫で起こります（感覚異常性大腿痛）。', en: 'The lateral femoral cutaneous nerve is purely sensory, so strength and reflexes stay normal. It is compressed near the anterior superior iliac spine (meralgia paresthetica).' } },
+      { show: { triage: 'polyneuropathy' }, card: () => selectTriage('polyneuropathy'),
+        q: { ja: '糖尿病で長く治療中。両足の先から始まったしびれが、数年かけて膝の下まで上がり、最近は両手の指先もしびれる。両側のアキレス腱反射が消えている。', en: 'Long-standing diabetes. Numbness that began in both feet has crept up to below the knees over several years, and now the fingertips are numb too. Both ankle jerks are absent.' },
+        choices: [['l5bil', { ja: '両側のL5神経根症', en: 'Bilateral L5 radiculopathy' }], ['cauda', { ja: '馬尾症候群', en: 'Cauda equina syndrome' }], ['poly', { ja: '多発ニューロパチー（手袋靴下型）', en: 'Polyneuropathy (glove-and-stocking)' }], ['cord', { ja: '胸髄の障害', en: 'Thoracic cord lesion' }]], answer: 'poly',
+        exp: { ja: '左右対称で、長い神経の先端（足先）から始まり、手袋と靴下の範囲に広がるのは、長さ依存性の多発ニューロパチーです。単一の根や神経の分布とは一致しません。', en: 'Symmetric numbness starting at the ends of the longest nerves (the feet) and spreading in a glove-and-stocking pattern is a length-dependent polyneuropathy. It does not match any single root or nerve.' } },
+      { show: { myelo: 'T10_cord' }, card: () => selectMyelopathy('T10_cord'),
+        q: { ja: '数日で両脚に力が入らなくなり、へその高さから下の感覚が両側で落ちている。尿が出にくい。両脚の腱反射が亢進している。', en: 'Over a few days both legs became weak, with sensory loss on both sides from the level of the umbilicus down. He has difficulty passing urine. Leg reflexes are brisk.' },
+        choices: [['cauda', { ja: '馬尾症候群', en: 'Cauda equina syndrome' }], ['gbs', { ja: 'Guillain-Barré症候群', en: 'Guillain-Barré syndrome' }], ['l1', { ja: '両側のL1神経根症', en: 'Bilateral L1 radiculopathy' }], ['cord', { ja: '胸髄の横断性障害', en: 'Transverse thoracic cord lesion' }]], answer: 'cord',
+        exp: { ja: 'へそ（T10）の高さに感覚の境界があり、それより下の両側で運動・感覚・排尿が障害されるのは胸髄の横断性障害です。病変はT10髄節かそれより上にあり、背骨ではさらに上の高さになります。反射の亢進は上位運動ニューロンの障害を示し、反射が低下する馬尾症候群と区別できます。', en: 'A sensory level at the umbilicus (T10) with bilateral motor, sensory and bladder dysfunction below it is a transverse thoracic cord lesion. The lesion is at or above the T10 segment, which lies higher still in vertebral terms. Brisk reflexes indicate an upper motor neuron lesion, unlike cauda equina syndrome, where reflexes are reduced.' } },
+      { show: { myelo: 'brown_sequard' }, card: () => selectMyelopathy('brown_sequard'),
+        q: { ja: '背中を刺されたあと、右脚が動かず、右脚の振動覚・位置覚も落ちている。一方、左脚では、へそより少し下から下の痛覚・温度覚が落ちている。', en: 'After a stab wound to the back, the right leg is paralyzed with loss of vibration and position sense. On the left, pain and temperature sensation are lost from a little below the umbilicus down.' },
+        choices: [['bsr', { ja: '右の脊髄半側障害（Brown-Séquard症候群）', en: 'Right cord hemisection (Brown-Séquard)' }], ['bsl', { ja: '左の脊髄半側障害（Brown-Séquard症候群）', en: 'Left cord hemisection (Brown-Séquard)' }], ['asa', { ja: '前脊髄動脈症候群', en: 'Anterior spinal artery syndrome' }], ['l5', { ja: '右のL5神経根症', en: 'Right L5 radiculopathy' }]], answer: 'bsr',
+        exp: { ja: '運動と深部感覚（後索）の線維は、脊髄の中ではまだ交差していないので同じ側が障害されます。温痛覚（脊髄視床路）の線維はすでに交差しているので、反対側が障害されます。障害が右なら、右の運動麻痺・深部感覚の低下と、左の温痛覚の低下になります。', en: 'Motor and dorsal column fibers have not crossed yet within the cord, so they are affected on the same side. Pain and temperature fibers (spinothalamic tract) have already crossed, so the opposite side loses them. A right-sided lesion gives right weakness and proprioceptive loss with left pain/temperature loss.' } },
+      { show: { myelo: 'syrinx' }, card: () => selectMyelopathy('syrinx'),
+        q: { ja: '両肩から両腕にかけて、マントを羽織ったような範囲で痛みや熱さを感じにくく、やけどに気づかないことがある。触られた感じと振動覚は正常。', en: 'Over both shoulders and arms, in a cape-like area, pain and heat are hard to feel, and burns go unnoticed. Light touch and vibration are normal.' },
+        choices: [['csm', { ja: '頸椎症性脊髄症', en: 'Cervical spondylotic myelopathy' }], ['syrinx', { ja: '脊髄空洞症', en: 'Syringomyelia' }], ['ctsbil', { ja: '両側の手根管症候群', en: 'Bilateral carpal tunnel syndrome' }], ['poly', { ja: '多発ニューロパチー', en: 'Polyneuropathy' }]], answer: 'syrinx',
+        exp: { ja: '中心管のまわりの空洞が、前交連で交差している温痛覚の線維を両側とも断ちます。後索は保たれるので、触覚・振動覚は残ります（解離性感覚障害）。', en: 'A cavity around the central canal cuts the pain and temperature fibers crossing in the anterior commissure on both sides. The dorsal columns are spared, so touch and vibration remain (dissociated sensory loss).' } },
+      { show: { myelo: 'posterior_column' }, card: () => selectMyelopathy('posterior_column'),
+        q: { ja: '何年も前に胃の手術を受けた。暗い所でふらつき、目を閉じると倒れそうになる（Romberg徴候陽性）。両脚の振動覚と位置覚が落ちているが、痛覚は正常。', en: 'Gastrectomy years ago. Unsteady in the dark, and nearly falls with eyes closed (positive Romberg sign). Vibration and position sense are reduced in both legs, but pain sensation is normal.' },
+        choices: [['asa', { ja: '前脊髄動脈症候群', en: 'Anterior spinal artery syndrome' }], ['cerebellum', { ja: '小脳の障害', en: 'Cerebellar lesion' }], ['dc', { ja: '後索障害（ビタミンB12欠乏など）', en: 'Dorsal column disease (e.g., B12 deficiency)' }], ['s1bil', { ja: '両側のS1神経根症', en: 'Bilateral S1 radiculopathy' }]], answer: 'dc',
+        exp: { ja: '胃切除後のビタミンB12欠乏による亜急性連合性脊髄変性症では、後索（と側索）が障害されます。目を閉じると倒れるRomberg徴候は、小脳ではなく深部感覚の障害を示します。', en: 'B12 deficiency after gastrectomy causes subacute combined degeneration, affecting the dorsal (and lateral) columns. A positive Romberg sign indicates a proprioceptive problem, not a cerebellar one.' } },
+      { show: { myelo: 'anterior_cord' }, card: () => selectMyelopathy('anterior_cord'),
+        q: { ja: '大動脈の手術のあと、突然、両脚が動かなくなり、痛覚・温度覚も落ちた。しかし振動覚と位置覚は保たれている。', en: 'After aortic surgery, both legs suddenly became paralyzed with loss of pain and temperature sensation, but vibration and position sense are preserved.' },
+        choices: [['dc', { ja: '後索障害', en: 'Dorsal column disease' }], ['bs', { ja: 'Brown-Séquard症候群', en: 'Brown-Séquard syndrome' }], ['asa', { ja: '前脊髄動脈症候群', en: 'Anterior spinal artery syndrome' }], ['gbs', { ja: 'Guillain-Barré症候群', en: 'Guillain-Barré syndrome' }]], answer: 'asa',
+        exp: { ja: '前脊髄動脈は脊髄の前方約2/3を養います。運動の線維と温痛覚の線維が両側とも障害され、後脊髄動脈が養う後索だけが残ります。', en: 'The anterior spinal artery supplies roughly the anterior two-thirds of the cord. Motor and pain/temperature pathways are lost on both sides, while the dorsal columns, supplied by the posterior spinal arteries, are spared.' } },
+      { show: { myelo: 'cauda_equina' }, card: () => selectTriage('cauda_equina'),
+        q: { ja: '重い物を持ったあとから腰痛と両脚の痛み。お尻のまわり（自転車のサドルが当たる範囲）の感覚が落ち、尿が出ない。両側のアキレス腱反射が低下している。', en: 'Low back and bilateral leg pain after lifting something heavy. Sensation around the buttocks (where a bicycle saddle sits) is reduced, and he cannot pass urine. Both ankle jerks are reduced.' },
+        choices: [['cauda', { ja: '馬尾症候群', en: 'Cauda equina syndrome' }], ['cord', { ja: '胸髄の横断性障害', en: 'Transverse thoracic cord lesion' }], ['s1bil', { ja: '両側のS1神経根症', en: 'Bilateral S1 radiculopathy' }], ['poly', { ja: '多発ニューロパチー', en: 'Polyneuropathy' }]], answer: 'cauda',
+        exp: { ja: 'サドル領域の感覚低下と尿閉は馬尾症候群のサインです。神経根（下位運動ニューロン）の障害なので、反射は低下します。緊急MRIと手術の判断が必要です。', en: 'Saddle anesthesia with urinary retention is the hallmark of cauda equina syndrome. As a root (lower motor neuron) lesion, it reduces reflexes. It needs urgent MRI and a surgical decision.' } },
+      { show: { triage: 'gbs' }, card: () => selectTriage('gbs'),
+        q: { ja: 'かぜをひいた2週間後から、両脚、次いで両腕に力が入らなくなり、数日で歩けなくなった。腱反射はすべて消えている。しびれは軽い。', en: 'Two weeks after a cold, weakness began in both legs and then both arms, and within days he could not walk. All tendon reflexes are absent. Numbness is mild.' },
+        choices: [['cord', { ja: '胸髄の横断性障害', en: 'Transverse thoracic cord lesion' }], ['gbs', { ja: 'Guillain-Barré症候群', en: 'Guillain-Barré syndrome' }], ['poly', { ja: '慢性の多発ニューロパチー', en: 'Chronic polyneuropathy' }], ['als', { ja: '筋萎縮性側索硬化症（ALS）', en: 'Amyotrophic lateral sclerosis (ALS)' }]], answer: 'gbs',
+        exp: { ja: '先行感染のあと、数日〜数週で進む左右対称の弛緩性麻痺と、腱反射の消失はGuillain-Barré症候群の典型です。呼吸筋の麻痺に進むことがあるので、入院が必要です。', en: 'Symmetric flaccid weakness progressing over days to weeks after an infection, with absent reflexes, is typical of Guillain-Barré syndrome. It can progress to respiratory failure, so the patient needs admission.' } },
+      { show: { none: true }, card: null,
+        q: { ja: '数か月かけて右手の筋肉がやせて、力が入らなくなった。筋肉がピクピクしている（線維束性収縮）。一方、脚の腱反射は亢進している。しびれや感覚の低下はない。', en: 'Over several months the right hand muscles have wasted and weakened, with visible twitching (fasciculations). The leg reflexes are brisk. There is no numbness or sensory loss.' },
+        choices: [['c8', { ja: 'C8神経根症', en: 'C8 radiculopathy' }], ['csm', { ja: '頸椎症性脊髄症', en: 'Cervical spondylotic myelopathy' }], ['poly', { ja: '多発ニューロパチー', en: 'Polyneuropathy' }], ['als', { ja: '筋萎縮性側索硬化症（ALS）', en: 'Amyotrophic lateral sclerosis (ALS)' }]], answer: 'als',
+        exp: { ja: '感覚障害がなく、下位運動ニューロンの徴候（筋萎縮・線維束性収縮）と上位運動ニューロンの徴候（反射亢進）が並ぶのはALSの特徴です。頸椎症性脊髄症では、しびれや感覚障害を伴うことが多いです。感覚の地図に色がつかないこと自体が手がかりになります。', en: 'No sensory loss, with lower motor neuron signs (wasting, fasciculations) alongside upper motor neuron signs (brisk reflexes), is characteristic of ALS. Cervical spondylotic myelopathy usually brings numbness or sensory loss. The empty sensory map is itself the clue.' } },
+      { show: { stroke: 'cheiro' }, card: () => { selectTriage('stroke'); setStrokeVariant('cheiro'); },
+        q: { ja: '突然、右手の指先と右の口のまわりが同時にしびれた。力は入る。', en: 'Sudden numbness of the right fingertips and around the right side of the mouth at the same time. Strength is normal.' },
+        choices: [['cts', { ja: '手根管症候群', en: 'Carpal tunnel syndrome' }], ['cheiro', { ja: '手口感覚症候群（脳卒中）', en: 'Cheiro-oral syndrome (stroke)' }], ['c6', { ja: 'C6神経根症', en: 'C6 radiculopathy' }], ['trigeminal', { ja: '三叉神経の障害', en: 'Trigeminal nerve lesion' }]], answer: 'cheiro',
+        exp: { ja: '手と口のまわりの感覚は、脳（視床や脳幹）の中で隣り合っています。同時に突然しびれたら、手口感覚症候群として脳卒中を疑い、救急へ送ります。', en: 'Sensation from the hand and around the mouth lies side by side in the brain (thalamus and brainstem). Sudden simultaneous numbness of both suggests cheiro-oral syndrome: suspect stroke and send to the emergency department.' } }
+    ];
+
+    const QZ = { i: 0, picks: {} };
+
+    function quizScore() { return QUIZ.reduce((s, q, i) => s + (QZ.picks[i] === q.answer ? 1 : 0), 0); }
+
+    function quizHighlight(q) {
+      const s = q.show;
+      if (s.periph) highlightPeripheral(s.periph);
+      else if (s.root) zonesOf(s.root, ['right']).forEach(el => mark(el, 'derm-active'));
+      else if (s.myelo) highlightMyelopathy(s.myelo);
+      else if (s.triage) highlightTriage(s.triage);
+      else if (s.stroke) { const v = state.strokeVariant; state.strokeVariant = s.stroke; highlightTriage('stroke'); state.strokeVariant = v; }
+    }
+
+    function renderQuiz() {
+      const q = QUIZ[QZ.i];
+      const n = QUIZ.length;
+      const pick = QZ.picks[QZ.i];
+      quizHighlight(q);
+      document.body.classList.toggle('quiz-answered', !!pick);
+      // 答える前は、病名がわかってしまう脊髄の横断面は出さない
+      if (!pick) $('xsec-card').classList.add('hidden');
+      $('quiz-head-text').textContent = L(QUIZ_TEXT.head(QZ.i + 1, n));
+      $('quiz-head-sub').textContent = q.show.none ? L(QUIZ_TEXT.noMap) : L(QUIZ_TEXT.headSub);
+      const ansLabel = L(q.choices.find(c => c[0] === q.answer)[1]);
+      let h = `<h2 class="detail-title" style="margin-top:0;">${L(QUIZ_TEXT.title)}</h2>
+        <p class="quiz-count">${L(QUIZ_TEXT.head(QZ.i + 1, n)).replace(/^🧩 /, '')}</p>
+        <p class="quiz-q">${L(q.q)}</p><div class="quiz-choices">`;
+      h += q.choices.map(([id, label]) => {
+        let cls = 'quiz-choice';
+        if (pick) { if (id === q.answer) cls += ' right'; else if (id === pick) cls += ' wrong'; else cls += ' faded'; }
+        return `<button class="${cls}" ${pick ? 'disabled' : ''} onclick="quizPick('${id}')">${L(label)}</button>`;
+      }).join('') + '</div>';
+      if (pick) {
+        h += `<div class="quiz-result ${pick === q.answer ? 'ok' : 'ng'}"><p class="quiz-verdict">${pick === q.answer ? L(QUIZ_TEXT.correct) : L(QUIZ_TEXT.wrong(ansLabel))}</p><p>${L(q.exp)}</p>
+          ${q.card ? `<button class="small-btn" onclick="quizCard()">${L(QUIZ_TEXT.card)}</button>` : ''}</div>`;
+      } else if (q.show.myelo) {
+        h += `<p class="xsec-orient" style="margin-top:8px;">${L(QUIZ_TEXT.xsecHint)}</p>`;
+      }
+      const answered = Object.keys(QZ.picks).length;
+      h += `<div class="quiz-nav">
+        <button class="small-btn" ${QZ.i === 0 ? 'disabled' : ''} onclick="quizGo(-1)">${L(QUIZ_TEXT.prev)}</button>
+        <span class="quiz-score">${L(QUIZ_TEXT.score(quizScore(), answered))}</span>
+        ${QZ.i < n - 1 ? `<button class="small-btn" onclick="quizGo(1)">${L(QUIZ_TEXT.next)}</button>` : `<button class="small-btn" onclick="quizRestart()">${L(QUIZ_TEXT.restart)}</button>`}
+      </div>`;
+      if (answered === n) h += `<p class="quiz-done">${L(QUIZ_TEXT.done(quizScore(), n))}</p>`;
+      $('quiz-panel-body').innerHTML = h;
+    }
+
+    function quizPick(id) { if (QZ.picks[QZ.i]) return; QZ.picks[QZ.i] = id; renderAll(); }
+    function quizGo(d) {
+      QZ.i = Math.max(0, Math.min(QUIZ.length - 1, QZ.i + d));
+      renderAll();
+      if (window.innerWidth < 900) $('body-svg-wrapper').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    function quizRestart() { QZ.i = 0; QZ.picks = {}; renderAll(); }
+    function quizCard() { const q = QUIZ[QZ.i]; if (q.card) q.card(); }
 
   </script>
 </body>
